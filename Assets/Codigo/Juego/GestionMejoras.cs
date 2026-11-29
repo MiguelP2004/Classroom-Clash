@@ -141,11 +141,11 @@ public class GestionMejoras : MonoBehaviour
                 if (tipo == CodigoAlumno.TipoAlumno.Hielo && alumnoSeleccionado.zonaImpactoHielo > 0f)
                 {
                     string zonaMax = alumnoSeleccionado.zonaImpactoHielo.ToString("0.##", CultureInfo.InvariantCulture);
-                    lineasMax.Add($"ZONA HIELO: <color=#51DBFF><size=25>{zonaMax}</size></color>");
+                    lineasMax.Add($"AREA DE HIELO: <color=#51DBFF><size=25>{zonaMax}</size></color>");
                 }
                 else if (tipo == CodigoAlumno.TipoAlumno.Boomerang && alumnoSeleccionado.maxImpactosBoomerang > 0)
                 {
-                    lineasMax.Add($"IMPACTOS: <color=#51DBFF><size=25>{alumnoSeleccionado.maxImpactosBoomerang}</size></color>");
+                    lineasMax.Add($"NUMERO IMPACTOS: <color=#51DBFF><size=25>{alumnoSeleccionado.maxImpactosBoomerang}</size></color>");
                 }
                 else if (tipo == CodigoAlumno.TipoAlumno.Basket)
                 {
@@ -224,7 +224,7 @@ public class GestionMejoras : MonoBehaviour
                 {
                     string zonaActual = alumnoSeleccionado.zonaImpactoHielo.ToString("0.##", CultureInfo.InvariantCulture);
                     string zonaNueva = zonaSiguiente.ToString("0.##", CultureInfo.InvariantCulture);
-                    lineasMejora.Add($"ZONA HIELO: {zonaActual} -- <color=#FF5151><size=25>{zonaNueva}</size></color>");
+                    lineasMejora.Add($"AREA DE HIELO: {zonaActual} -- <color=#FF5151><size=25>{zonaNueva}</size></color>");
                 }
             }
             else if (tipo == CodigoAlumno.TipoAlumno.Boomerang)
@@ -232,7 +232,7 @@ public class GestionMejoras : MonoBehaviour
                 int impactosSiguiente = alumnoSeleccionado.ObtenerMaxImpactosSiguiente();
                 if (impactosSiguiente > 0 && impactosSiguiente != alumnoSeleccionado.maxImpactosBoomerang)
                 {
-                    lineasMejora.Add($"IMPACTOS: {alumnoSeleccionado.maxImpactosBoomerang} -- <color=#FF5151><size=25>{impactosSiguiente}</size></color>");
+                    lineasMejora.Add($"NUMERO IMPACTOS: {alumnoSeleccionado.maxImpactosBoomerang} -- <color=#FF5151><size=25>{impactosSiguiente}</size></color>");
                 }
             }
             else if (tipo == CodigoAlumno.TipoAlumno.Basket)

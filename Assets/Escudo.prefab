@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 399637395852605836}
   serializedVersion: 2
   m_LocalRotation: {x: 0.023995299, y: 0.9997121, z: 1.0642854e-10, w: -0.000000026101167}
-  m_LocalPosition: {x: 1.4, y: -0.295, z: -0}
-  m_LocalScale: {x: 0.9056882, y: 1.1859286, z: 1}
+  m_LocalPosition: {x: 1.441, y: -0.338, z: 0}
+  m_LocalScale: {x: 0.93489856, y: 1.1669538, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8028480169799255185}
@@ -394,7 +394,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45caad9711e72d24eb1dc191acb0bad2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::codigoExamen
-  vida: 35
+  vida: 30
   velocidad: 0.75
   energiaRecibida: 10
   restarVidas: 2

@@ -10,21 +10,16 @@ public class ControladorJuego : MonoBehaviour
 {
     public static ControladorJuego instancia;
 
-    [Header("Energía")]
     public float energia = 50f;
     public TextMeshProUGUI textoEnergia; 
     private float tamañoAgrandado = 1.35f;
     private int ultimaEnergiaMostrada = -1;
-
-    [Header("Vidas")]
     public int vidas = 12;
     public TextMeshProUGUI textoVidas;
-
-    [Header("Bajas")]
     public int bajas = 0;
     public TextMeshProUGUI textoBajas;
+    public TextMeshProUGUI textoNivel;
 
-    [Header("Cámara")]
     public Camera camaraPrincipal;
     [HideInInspector] public bool camaraBloqueadaPorTutorial = false;
     
@@ -91,6 +86,7 @@ public class ControladorJuego : MonoBehaviour
         ActualizarTextoEnergia();
         ActualizarTextoVidas();
         ActualizarTextoBajas();
+        ActualizarTextoNivel();
         
         if (camaraPrincipal == null) camaraPrincipal = Camera.main;
         if (camaraPrincipal != null) posicionObjetivoCamara = camaraPrincipal.transform.position;
@@ -532,6 +528,13 @@ public class ControladorJuego : MonoBehaviour
     private void ActualizarTextoBajas()
     {
         if (textoBajas != null) textoBajas.text = bajas.ToString();
+    }
+    private void ActualizarTextoNivel()
+    {
+        if (textoNivel != null)
+        {
+            textoNivel.text = "NIVEL <color=#51DBFF>" + MenuPrincipal.nivelElegido + "</color>";
+        }
     }
 
     private void ActivarGameOver()
