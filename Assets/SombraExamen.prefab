@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7949797389299273687}
   - component: {fileID: 739417696785267012}
   m_Layer: 0
-  m_Name: Sombra
+  m_Name: SombraExamen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

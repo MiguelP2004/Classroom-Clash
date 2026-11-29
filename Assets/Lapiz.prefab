@@ -166,7 +166,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.85762787, y: 2.5696998}
+  m_Size: {x: 1, y: 3}
   m_EdgeRadius: 0
 --- !u!114 &-8989677986251406300
 MonoBehaviour:
@@ -183,11 +183,24 @@ MonoBehaviour:
   velocidad: 13
   "da\xF1o": 1
   esHielo: 0
+  prefabParticulasZonaHielo: {fileID: 0}
+  radioZonaHielo: 0
+  esBoomerang: 0
+  maxImpactosPorTramo: 3
+  esBasket: 0
+  radioZonaBasket: 1.5
+  danoAreaBasket: 1.5
+  duracionAturdimientoBasket: 0.5
+  prefabParticulasZonaBasket: {fileID: 0}
+  prefabSombra: {fileID: 618877210029439292, guid: a047c66425ca9e4409bd437937be1928, type: 3}
   prefabImpacto: {fileID: 2240418902598651553, guid: e93f42a4524e4ac4ea9afda92f7555ef, type: 3}
   golpes:
   - {fileID: 8300000, guid: e4df6e295c942f54f8474e161aab2859, type: 3}
   - {fileID: 8300000, guid: 439ff5b317e82b849931e4c887a226ac, type: 3}
   - {fileID: 8300000, guid: a3183ecdddc89e045a0a4b52b8c68a9e, type: 3}
+  escudo:
+  - {fileID: 8300000, guid: 21f1343cde38bbb47bf74e48c340ff68, type: 3}
+  - {fileID: 8300000, guid: b941eb51ba6944b40b8e44e5b5d465ae, type: 3}
   disparos:
   - {fileID: 8300000, guid: 72ed7ec1ba846b9409cc6850ca371db6, type: 3}
   - {fileID: 8300000, guid: 8a0065c09a2e3a44684fbeb128f2ec03, type: 3}

@@ -219,7 +219,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.04, y: 3.15, z: 0}
-  m_LocalScale: {x: 0.14703491, y: 0.12533161, z: 0}
+  m_LocalScale: {x: 0.14703491, y: 0.12533161, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8028480169799255185}
@@ -406,6 +406,11 @@ MonoBehaviour:
   tiempoDesvanecer: 0.5
   particulasHielo: {fileID: 313485168567640525}
   sonidoCongelacion: {fileID: 8300000, guid: f5e701be3e48b184c96c0ace8e85bff3, type: 3}
+  esCientifico: 0
+  prefabParticulasTeleport: {fileID: 0}
+  sonidoTeleport: {fileID: 0}
+  esEscudo: 0
+  esInvisible: 0
   prefabSombra: {fileID: 618877210029439292, guid: f9ba77707a29c2b45a8d359edeba7bb2, type: 3}
   distanciaRecorrida: 0
 --- !u!61 &-6117750600930581100

@@ -11,6 +11,7 @@ public class codigoExamen : MonoBehaviour
     private float velocidadOriginal;
     private bool estaMuriendo = false;
     public float energiaRecibida = 3f;
+    public int restarVidas = 1;
 
     [Header("Vida")]
     public GameObject canvasBarraVida;
@@ -41,6 +42,9 @@ public class codigoExamen : MonoBehaviour
     public bool esCientifico = false;
     public GameObject prefabParticulasTeleport;
     public AudioClip sonidoTeleport;
+
+    [Header("Escudo")]
+    public bool esEscudo = false;
 
     [HideInInspector] public bool esInvisible = false;
 
@@ -216,7 +220,7 @@ public class codigoExamen : MonoBehaviour
             if (rutinaCientifico != null) StopCoroutine(rutinaCientifico);
             if (ControladorJuego.instancia != null)
             {
-                ControladorJuego.instancia.RestarVida(1);
+                ControladorJuego.instancia.RestarVida(restarVidas);
             }
             if (GestorTutorial.instancia != null)
             {
@@ -299,7 +303,7 @@ public class codigoExamen : MonoBehaviour
             ReproducirSonidoTeleport();
             EstablecerVisibilidad(false);
 
-            AvanzarPorRuta(5f + Random.Range(0f, 1f)); // Avanza entre 5 y 6 unidades de distancia
+            AvanzarPorRuta(5f + Random.Range(0f, 1f));
 
             float tiempoOculto = 0f;
             while (tiempoOculto < 1f)
@@ -490,7 +494,8 @@ public class codigoExamen : MonoBehaviour
 
     public void AplicarCongelacion()
     {
-        if (estaMuriendo || esInvisible) return;
+        // El enemigo Escudo es inmune tanto al impacto directo como al área de hielo
+        if (estaMuriendo || esInvisible || esEscudo) return;
 
         tiempoRestanteCongelacion = 8f; 
 

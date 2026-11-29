@@ -29,14 +29,19 @@ public class CodigoLapiz : MonoBehaviour
     [HideInInspector] public float duracionAturdimientoBasket = 0.5f;
     public GameObject prefabParticulasZonaBasket;
 
+    [Header("Sombra")]
+    public GameObject prefabSombra;
+
     [Header("Efectos y Sonidos")]
     public GameObject prefabImpacto;
     public AudioClip[] golpes;
+    public AudioClip[] escudo;
     public AudioClip[] disparos;
 
     private Transform objetivo;
     private codigoExamen scriptObjetivo;
     private bool haImpactado = false;
+    private SombraProyectil scriptSombra;
 
     // Variables internas Boomerang
     private enum FaseBoomerang { Ida, CurvaVuelta, Vuelta }
@@ -66,6 +71,18 @@ public class CodigoLapiz : MonoBehaviour
 
     void Start()
     {
+        if (prefabSombra != null)
+        {
+            SpriteRenderer srProyectil = GetComponentInChildren<SpriteRenderer>();
+            GameObject miSombra = Instantiate(prefabSombra, transform.position, Quaternion.identity);
+            scriptSombra = miSombra.GetComponent<SombraProyectil>();
+
+            if (scriptSombra != null)
+            {
+                scriptSombra.Inicializar(this.transform, srProyectil);
+            }
+        }
+
         if (MenuPrincipal.instancia == null && disparos.Length > 0)
         {
             AudioClip disparo = disparos[Random.Range(0, disparos.Length)];
@@ -131,6 +148,14 @@ public class CodigoLapiz : MonoBehaviour
 
             transform.Rotate(0, 0, -90f);
             Destroy(gameObject, tiempoDeVida);
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (scriptSombra != null)
+        {
+            Destroy(scriptSombra.gameObject);
         }
     }
 
@@ -530,7 +555,7 @@ public class CodigoLapiz : MonoBehaviour
                 }
 
                 InstanciarEfectoImpacto(transform.position);
-                ReproducirSonidoGolpe();
+                ReproducirSonidoGolpe(enemigo);
 
                 Destroy(gameObject);
             }
@@ -573,7 +598,7 @@ public class CodigoLapiz : MonoBehaviour
         enemigo.RecibirImpacto(daño);
 
         InstanciarEfectoImpacto(Vector3.Lerp(transform.position, enemigo.transform.position, 0.5f));
-        ReproducirSonidoGolpe();
+        ReproducirSonidoGolpe(enemigo);
 
         if (faseBoomerang == FaseBoomerang.Ida)
         {
@@ -677,20 +702,29 @@ public class CodigoLapiz : MonoBehaviour
         }
     }
 
-    private void ReproducirSonidoGolpe()
+    private void ReproducirSonidoGolpe(codigoExamen enemigoImpactado)
     {
-        if (MenuPrincipal.instancia == null && golpes.Length > 0)
+        if (MenuPrincipal.instancia != null) return;
+
+        AudioClip[] clipsAUsar = golpes;
+
+        if (enemigoImpactado != null && enemigoImpactado.esEscudo && escudo != null && escudo.Length > 0)
         {
-            AudioClip golpe = golpes[Random.Range(0, golpes.Length)];
+            clipsAUsar = escudo;
+        }
+
+        if (clipsAUsar != null && clipsAUsar.Length > 0)
+        {
+            AudioClip clip = clipsAUsar[Random.Range(0, clipsAUsar.Length)];
 
             GameObject audioTemporal = new GameObject("Sonido_Golpe");
             AudioSource fuenteAudio = audioTemporal.AddComponent<AudioSource>();
-            fuenteAudio.clip = golpe;
+            fuenteAudio.clip = clip;
             fuenteAudio.spatialBlend = 0f;
             fuenteAudio.volume = ControladorJuego.volumenSFXGuardado;
 
             fuenteAudio.Play();
-            Destroy(audioTemporal, golpe.length + 0.1f);
+            Destroy(audioTemporal, clip.length + 0.1f);
         }
     }
 

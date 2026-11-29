@@ -9851,7 +9851,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.2018722, y: 0.20298485, z: 1}
+  m_LocalScale: {x: 0.19321188, y: 0.1942768, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2943434216007049480}
@@ -10013,11 +10013,15 @@ MonoBehaviour:
   danoAreaBasket: 1.5
   duracionAturdimientoBasket: 0.5
   prefabParticulasZonaBasket: {fileID: 2091053850403160443}
+  prefabSombra: {fileID: 618877210029439292, guid: a047c66425ca9e4409bd437937be1928, type: 3}
   prefabImpacto: {fileID: 2240418902598651553, guid: e93f42a4524e4ac4ea9afda92f7555ef, type: 3}
   golpes:
   - {fileID: 8300000, guid: e4df6e295c942f54f8474e161aab2859, type: 3}
   - {fileID: 8300000, guid: 439ff5b317e82b849931e4c887a226ac, type: 3}
   - {fileID: 8300000, guid: a3183ecdddc89e045a0a4b52b8c68a9e, type: 3}
+  escudo:
+  - {fileID: 8300000, guid: 21f1343cde38bbb47bf74e48c340ff68, type: 3}
+  - {fileID: 8300000, guid: b941eb51ba6944b40b8e44e5b5d465ae, type: 3}
   disparos:
   - {fileID: 8300000, guid: ea1f6b7a4bdb1db41a515a3240460f1a, type: 3}
   - {fileID: 8300000, guid: f61f316912d7cce4b9f773a61241790e, type: 3}

@@ -116,7 +116,7 @@ MonoBehaviour:
   danoProyectil: 3
   zonaImpactoHielo: 0
   maxImpactosBoomerang: 0
-  radioZonaBasket: 1.3
+  radioZonaBasket: 1
   danoAreaBasket: 1.5
   duracionAturdimientoBasket: 0.5
   rangoMejorado: 3
@@ -124,7 +124,7 @@ MonoBehaviour:
   danoMejorado: 4
   zonaImpactoHieloMejorada: 0
   maxImpactosBoomerangMejorado: 0
-  radioZonaBasketMejorado: 1.4
+  radioZonaBasketMejorado: 1.2
   danoAreaBasketMejorado: 2
   duracionAturdimientoBasketMejorada: 0.5
   costeMejora: 80
@@ -133,12 +133,13 @@ MonoBehaviour:
   danoMejoradoNivel3: 5
   zonaImpactoHieloMejoradaNivel3: 0
   maxImpactosBoomerangNivel3: 0
-  radioZonaBasketNivel3: 1.5
+  radioZonaBasketNivel3: 1.4
   danoAreaBasketNivel3: 2.5
   duracionAturdimientoBasketNivel3: 0.5
   costeMejoraNivel3: 100
   velocidadBrilloSeleccion: 5
-  colorBrilloSeleccion: {r: 1, g: 1, b: 0, a: 1}
+  intensidadBrilloSeleccion: 2.1
+  intensidadBrilloMejora: 2.4
   estaColocado: 0
   seleccionado: 0
   nivelActual: 1

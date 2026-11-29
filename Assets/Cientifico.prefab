@@ -4937,7 +4937,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.033, y: 2.42, z: 0}
-  m_LocalScale: {x: 1.1919849, y: 1.4843649, z: 0.020712622}
+  m_LocalScale: {x: 1.1919849, y: 1.4843649, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8028480169799255185}
@@ -10342,6 +10342,7 @@ MonoBehaviour:
   esCientifico: 1
   prefabParticulasTeleport: {fileID: 239644582713897303}
   sonidoTeleport: {fileID: 8300000, guid: 0fba5207cffb91d49b2333005b5473b4, type: 3}
+  esEscudo: 0
   esInvisible: 0
   prefabSombra: {fileID: 618877210029439292, guid: f9ba77707a29c2b45a8d359edeba7bb2, type: 3}
   distanciaRecorrida: 0
@@ -10543,7 +10544,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.070968725, w: 0.9974786}
   m_LocalPosition: {x: 0.78, y: -0.78, z: 0}
-  m_LocalScale: {x: 0.59234303, y: 0.7351147, z: 0.009097585}
+  m_LocalScale: {x: 0.59234303, y: 0.7351147, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8028480169799255185}

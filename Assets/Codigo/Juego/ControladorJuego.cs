@@ -274,7 +274,7 @@ public class ControladorJuego : MonoBehaviour
         }
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
 
-        int progresoActual = Mathf.Max(2, PlayerPrefs.GetInt("NivelActual", 2));
+        int progresoActual = Mathf.Max(3, PlayerPrefs.GetInt("NivelActual", 3));
         PlayerPrefs.SetInt("NivelActual", progresoActual);
         PlayerPrefs.Save();
 
