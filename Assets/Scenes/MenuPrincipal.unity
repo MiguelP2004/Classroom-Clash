@@ -2566,6 +2566,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControladorCursor
   cursorMano: {fileID: 2800000, guid: 40b98b6728011f044b51a5960b485772, type: 3}
+  cursorJuego: {fileID: 2800000, guid: b9e620750303fd14486ff388ee07de5a, type: 3}
+  tamanoCursorJuego: 75
+  puntoClickJuego: {x: 0.5, y: 0.5}
 --- !u!4 &738693877
 Transform:
   m_ObjectHideFlags: 0
@@ -2619,11 +2622,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 158521659}
+  - {fileID: 1905929764}
   - {fileID: 129124156}
-  - {fileID: 822953475}
   - {fileID: 1024861898}
   - {fileID: 1590529232}
-  - {fileID: 1905929764}
+  - {fileID: 822953475}
   m_Father: {fileID: 2035113018}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

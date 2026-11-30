@@ -2993,6 +2993,7 @@ GameObject:
   - component: {fileID: 795622270}
   - component: {fileID: 795622269}
   - component: {fileID: 795622268}
+  - component: {fileID: 795622272}
   m_Layer: 5
   m_Name: Hielo
   m_TagString: Untagged
@@ -3143,6 +3144,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 795622266}
   m_CullTransparentMesh: 1
+--- !u!114 &795622272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 795622266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdbd798e3fdf9e4ba34c3d3ca85c191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambiarCursorBoton
 --- !u!1 &812923201
 GameObject:
   m_ObjectHideFlags: 0
@@ -3154,6 +3167,7 @@ GameObject:
   - component: {fileID: 812923202}
   - component: {fileID: 812923204}
   - component: {fileID: 812923203}
+  - component: {fileID: 812923205}
   m_Layer: 5
   m_Name: PanelGameOver
   m_TagString: Untagged
@@ -3221,6 +3235,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 812923201}
   m_CullTransparentMesh: 1
+--- !u!114 &812923205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812923201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdbd798e3fdf9e4ba34c3d3ca85c191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambiarCursorBoton
 --- !u!1 &816676975
 GameObject:
   m_ObjectHideFlags: 0
@@ -3371,6 +3397,7 @@ GameObject:
   - component: {fileID: 830989767}
   - component: {fileID: 830989766}
   - component: {fileID: 830989769}
+  - component: {fileID: 830989770}
   m_Layer: 5
   m_Name: MejoraProfe
   m_TagString: Untagged
@@ -3521,6 +3548,18 @@ MonoBehaviour:
   compradoPermanente: 0
   tiempoCooldown: 20
   imagenCooldown: {fileID: 1010232757}
+--- !u!114 &830989770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830989764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdbd798e3fdf9e4ba34c3d3ca85c191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambiarCursorBoton
 --- !u!1 &890825888
 GameObject:
   m_ObjectHideFlags: 0
@@ -3844,6 +3883,7 @@ GameObject:
   - component: {fileID: 938603289}
   - component: {fileID: 938603288}
   - component: {fileID: 938603287}
+  - component: {fileID: 938603291}
   m_Layer: 5
   m_Name: Pausa
   m_TagString: Untagged
@@ -4004,6 +4044,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 938603285}
   m_CullTransparentMesh: 1
+--- !u!114 &938603291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938603285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdbd798e3fdf9e4ba34c3d3ca85c191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambiarCursorBoton
 --- !u!1 &965750568
 GameObject:
   m_ObjectHideFlags: 0
@@ -4449,6 +4501,7 @@ GameObject:
   - component: {fileID: 1049020641}
   - component: {fileID: 1049020640}
   - component: {fileID: 1049020639}
+  - component: {fileID: 1049020643}
   m_Layer: 5
   m_Name: Boomerang
   m_TagString: Untagged
@@ -4599,6 +4652,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1049020637}
   m_CullTransparentMesh: 1
+--- !u!114 &1049020643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049020637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdbd798e3fdf9e4ba34c3d3ca85c191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambiarCursorBoton
 --- !u!1 &1054146996
 GameObject:
   m_ObjectHideFlags: 0
@@ -10564,6 +10629,7 @@ GameObject:
   - component: {fileID: 1197180330}
   - component: {fileID: 1197180329}
   - component: {fileID: 1197180332}
+  - component: {fileID: 1197180333}
   m_Layer: 5
   m_Name: Basico
   m_TagString: Untagged
@@ -10714,6 +10780,18 @@ MonoBehaviour:
   compradoPermanente: 0
   tiempoCooldown: 10
   imagenCooldown: {fileID: 965750570}
+--- !u!114 &1197180333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1197180327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdbd798e3fdf9e4ba34c3d3ca85c191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambiarCursorBoton
 --- !u!1 &1203356545
 GameObject:
   m_ObjectHideFlags: 0
@@ -11813,6 +11891,7 @@ GameObject:
   - component: {fileID: 1392868666}
   - component: {fileID: 1392868665}
   - component: {fileID: 1392868668}
+  - component: {fileID: 1392868669}
   m_Layer: 5
   m_Name: Basura
   m_TagString: Untagged
@@ -11962,6 +12041,18 @@ MonoBehaviour:
   compradoPermanente: 0
   tiempoCooldown: 0
   imagenCooldown: {fileID: 0}
+--- !u!114 &1392868669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1392868663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdbd798e3fdf9e4ba34c3d3ca85c191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambiarCursorBoton
 --- !u!1 &1417902844
 GameObject:
   m_ObjectHideFlags: 0
@@ -12256,6 +12347,7 @@ GameObject:
   - component: {fileID: 1452563311}
   - component: {fileID: 1452563313}
   - component: {fileID: 1452563312}
+  - component: {fileID: 1452563314}
   m_Layer: 5
   m_Name: MejorasAlumnos
   m_TagString: Untagged
@@ -12326,6 +12418,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1452563310}
   m_CullTransparentMesh: 1
+--- !u!114 &1452563314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452563310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdbd798e3fdf9e4ba34c3d3ca85c191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambiarCursorBoton
 --- !u!1 &1480988161
 GameObject:
   m_ObjectHideFlags: 0
@@ -13523,6 +13627,7 @@ GameObject:
   - component: {fileID: 1813445324}
   - component: {fileID: 1813445323}
   - component: {fileID: 1813445322}
+  - component: {fileID: 1813445326}
   m_Layer: 5
   m_Name: "Ca\xF1on"
   m_TagString: Untagged
@@ -13673,6 +13778,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1813445320}
   m_CullTransparentMesh: 1
+--- !u!114 &1813445326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1813445320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdbd798e3fdf9e4ba34c3d3ca85c191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambiarCursorBoton
 --- !u!1 &1844685566
 GameObject:
   m_ObjectHideFlags: 0
@@ -14007,6 +14124,7 @@ GameObject:
   - component: {fileID: 1948230782}
   - component: {fileID: 1948230784}
   - component: {fileID: 1948230783}
+  - component: {fileID: 1948230785}
   m_Layer: 5
   m_Name: PanelBarrido
   m_TagString: Untagged
@@ -14078,6 +14196,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1948230781}
   m_CullTransparentMesh: 1
+--- !u!114 &1948230785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1948230781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdbd798e3fdf9e4ba34c3d3ca85c191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambiarCursorBoton
 --- !u!1 &1949458534
 GameObject:
   m_ObjectHideFlags: 0
