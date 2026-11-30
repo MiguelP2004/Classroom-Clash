@@ -1,27 +1,35 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class ControladorCursor : MonoBehaviour
 {
     public static ControladorCursor instancia;
-
-    [Header("Cursores")]
     public Texture2D cursorMano;
     public Texture2D cursorJuego;
 
-    [Header("Configuracion")]
     private int tamanoCursor = 95;
     private Vector2 puntoClickRelativo = new Vector2(0.75f, 0.1f);
 
-    public int tamanoCursorJuego = 75;
+    private int tamanoCursorJuego = 95;
     public Vector2 puntoClickJuego = new Vector2(0.5f, 0.5f);
+    private float opacidadCursorJuego = 0.7f;
 
     private Texture2D texturaFinal;
     private Texture2D cursorActual;
+    private float opacidadActual = -1f;
 
     private bool estaSobreBoton = false;
     private bool esEscenaJuego = false;
     private bool colocandoAlumno = false;
+    private bool estaPausado = false;
+
+    private EventSystem ultimoEventSystem;
+    private PointerEventData datosPuntero;
+    private readonly List<RaycastResult> resultadosRaycast = new List<RaycastResult>();
 
     void Awake()
     {
@@ -34,9 +42,23 @@ public class ControladorCursor : MonoBehaviour
         instancia = this;
         DontDestroyOnLoad(gameObject);
 
+        esEscenaJuego = SceneManager.GetActiveScene().name == "Juego";
+        estaPausado = Time.timeScale == 0f;
         SceneManager.sceneLoaded += AlCargarEscena;
 
-        AplicarCursor(cursorMano);
+        ActualizarCursor();
+    }
+
+    void Update()
+    {
+        bool pausadoAhora = Time.timeScale == 0f;
+        if (pausadoAhora != estaPausado)
+        {
+            estaPausado = pausadoAhora;
+            ActualizarCursor();
+        }
+
+        DetectarCursorSobreBoton();
     }
 
     void OnApplicationFocus(bool tieneFoco)
@@ -49,6 +71,11 @@ public class ControladorCursor : MonoBehaviour
 
     void OnDestroy()
     {
+        if (instancia == this)
+        {
+            SceneManager.sceneLoaded -= AlCargarEscena;
+        }
+
         if (texturaFinal != null)
         {
             Destroy(texturaFinal);
@@ -59,8 +86,54 @@ public class ControladorCursor : MonoBehaviour
     {
         esEscenaJuego = escena.name == "Juego";
         estaSobreBoton = false;
+        colocandoAlumno = false;
+        estaPausado = Time.timeScale == 0f;
 
         ActualizarCursor();
+    }
+
+    private void DetectarCursorSobreBoton()
+    {
+        if (EventSystem.current == null || Mouse.current == null)
+        {
+            if (estaSobreBoton) SalirBoton();
+            return;
+        }
+
+        if (datosPuntero == null || ultimoEventSystem != EventSystem.current)
+        {
+            ultimoEventSystem = EventSystem.current;
+            datosPuntero = new PointerEventData(ultimoEventSystem);
+        }
+
+        datosPuntero.position = Mouse.current.position.ReadValue();
+        resultadosRaycast.Clear();
+        EventSystem.current.RaycastAll(datosPuntero, resultadosRaycast);
+
+        bool sobreBotonAhora = false;
+
+        if (resultadosRaycast.Count > 0 && resultadosRaycast[0].module is GraphicRaycaster)
+        {
+            GameObject objetoTope = resultadosRaycast[0].gameObject;
+            if (objetoTope != null)
+            {
+                Selectable selectable = objetoTope.GetComponentInParent<Selectable>();
+                if (selectable != null && selectable.gameObject.activeInHierarchy)
+                {
+                    sobreBotonAhora = true;
+                }
+                else if (objetoTope.GetComponentInParent<IPointerClickHandler>() != null)
+                {
+                    sobreBotonAhora = true;
+                }
+            }
+        }
+
+        if (sobreBotonAhora != estaSobreBoton)
+        {
+            if (sobreBotonAhora) EntrarBoton();
+            else SalirBoton();
+        }
     }
 
     public void EntrarBoton()
@@ -77,7 +150,7 @@ public class ControladorCursor : MonoBehaviour
 
     private void ActualizarCursor()
     {
-        if (colocandoAlumno)
+        if (colocandoAlumno || estaPausado)
         {
             AplicarCursor(cursorMano);
         }
@@ -93,17 +166,23 @@ public class ControladorCursor : MonoBehaviour
 
     private void AplicarCursor(Texture2D cursor)
     {
-        if (cursorMano == null) return;
-        
-        int tamano = esEscenaJuego && !estaSobreBoton
+        if (cursor == null) return;
+
+        bool usandoCursorJuego = (cursor == cursorJuego);
+
+        int tamano = usandoCursorJuego
             ? tamanoCursorJuego
             : tamanoCursor;
 
-        Vector2 puntoClick = esEscenaJuego && !estaSobreBoton
+        Vector2 puntoClick = usandoCursorJuego
             ? puntoClickJuego
             : puntoClickRelativo;
 
-        if (cursorActual != cursor || texturaFinal == null)
+        float opacidad = usandoCursorJuego
+            ? opacidadCursorJuego
+            : 1f;
+
+        if (cursorActual != cursor || texturaFinal == null || !Mathf.Approximately(opacidadActual, opacidad))
         {
             if (texturaFinal != null)
             {
@@ -112,10 +191,12 @@ public class ControladorCursor : MonoBehaviour
 
             texturaFinal = RedimensionarTextura(
                 cursor,
-                Mathf.Max(16, tamano)
+                Mathf.Max(16, tamano),
+                opacidad
             );
 
             cursorActual = cursor;
+            opacidadActual = opacidad;
         }
 
         Vector2 hotspot = new Vector2(
@@ -127,7 +208,7 @@ public class ControladorCursor : MonoBehaviour
         Cursor.SetCursor(texturaFinal, hotspot, CursorMode.ForceSoftware);
     }
 
-    private Texture2D RedimensionarTextura(Texture2D origen, int tamanoMax)
+    private Texture2D RedimensionarTextura(Texture2D origen, int tamanoMax, float opacidad)
     {
         float escala = (float)tamanoMax / Mathf.Max(origen.width, origen.height);
         int nuevoAncho = Mathf.Max(1, Mathf.RoundToInt(origen.width * escala));
@@ -145,7 +226,9 @@ public class ControladorCursor : MonoBehaviour
             for (int x = 0; x < nuevoAncho; x++)
             {
                 float u = (x + 0.5f) / nuevoAncho;
-                pixeles[y * nuevoAncho + x] = origen.GetPixelBilinear(u, v);
+                Color pixel = origen.GetPixelBilinear(u, v);
+                pixel.a *= opacidad;
+                pixeles[y * nuevoAncho + x] = pixel;
             }
         }
 

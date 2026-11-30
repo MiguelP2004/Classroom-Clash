@@ -2567,7 +2567,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ControladorCursor
   cursorMano: {fileID: 2800000, guid: 40b98b6728011f044b51a5960b485772, type: 3}
   cursorJuego: {fileID: 2800000, guid: b9e620750303fd14486ff388ee07de5a, type: 3}
-  tamanoCursorJuego: 75
   puntoClickJuego: {x: 0.5, y: 0.5}
 --- !u!4 &738693877
 Transform:
@@ -2578,7 +2577,7 @@ Transform:
   m_GameObject: {fileID: 738693875}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.83133, y: -0.99801, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
