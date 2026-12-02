@@ -165,7 +165,7 @@ public class GestorColocacion : MonoBehaviour
         botonSeleccionado = botonQueLlama;
         if (botonSeleccionado != null) botonSeleccionado.forzadoActivo = true;
 
-        ControladorCursor.instancia.EmpezarColocarDefensa();
+        if (ControladorCursor.instancia != null) ControladorCursor.instancia.EmpezarColocarDefensa();
     }
 
     public void IniciarBorrado()
@@ -212,7 +212,7 @@ public class GestorColocacion : MonoBehaviour
         objetoEnRaton.GetComponent<CodigoAlumno>().estaColocado = true;
         objetoEnRaton = null; 
         modoActual = ModoGestor.Nada;
-        ControladorCursor.instancia.TerminarColocarDefensa();
+        if (ControladorCursor.instancia != null) ControladorCursor.instancia.TerminarColocarDefensa();
 
         ControladorJuego.instancia.GastarEnergia(costeActualSeleccionado);
         if (colocar != null)
@@ -300,7 +300,7 @@ public class GestorColocacion : MonoBehaviour
         objetoEnRaton = null;
         botonSeleccionado = null; 
         modoActual = ModoGestor.Nada;
-        ControladorCursor.instancia.TerminarColocarDefensa();
+        if (ControladorCursor.instancia != null) ControladorCursor.instancia.TerminarColocarDefensa();
     }
 
     private void RestaurarColorAlumno()
