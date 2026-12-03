@@ -3,17 +3,19 @@ using UnityEngine;
 public class MostrarRango : MonoBehaviour
 {
     [Header("Configuración del Aura")]
-    public Color colorAura = new Color(1f, 0.3f, 0.1f, 1f); 
+    public Color colorAura = new Color(1f, 0.3f, 0.1f, 1f);
     public float grosor = 0.025f;
 
     private LineRenderer[] lineas = new LineRenderer[3];
-    private CodigoAlumno scriptAlumno; 
+    private CodigoAlumno scriptAlumno;
+    private CodigoBomba scriptBomba;
     private int segmentos = 50;
     private bool enMenuPrincipal = false;
 
     void Awake()
     {
         scriptAlumno = GetComponent<CodigoAlumno>();
+        scriptBomba = GetComponent<CodigoBomba>();
 
         if (Object.FindAnyObjectByType<MenuPrincipal>() != null)
         {
@@ -38,28 +40,39 @@ public class MostrarRango : MonoBehaviour
             lr.endWidth = grosor;
             lr.sortingOrder = 20000;
             lr.positionCount = segmentos;
-            
+
             lineas[i] = lr;
         }
     }
 
     void Update()
     {
-        if (enMenuPrincipal || scriptAlumno == null) return;
+        if (enMenuPrincipal || (scriptAlumno == null && scriptBomba == null)) return;
 
-        bool debeMostrar = (!scriptAlumno.estaColocado) || (scriptAlumno.seleccionado);
+        bool debeMostrar = false;
+        float radioBase = 0f;
+
+        if (scriptAlumno != null)
+        {
+            debeMostrar = (!scriptAlumno.estaColocado) || (scriptAlumno.seleccionado);
+            radioBase = scriptAlumno.rangoAtaque;
+        }
+        else if (scriptBomba != null)
+        {
+            debeMostrar = !scriptBomba.estaColocada;
+            radioBase = scriptBomba.radioExplosion;
+        }
 
         for (int i = 0; i < 3; i++)
         {
             if (lineas[i] != null)
             {
-                lineas[i].enabled = debeMostrar; // Encendemos o apagamos el dibujo
+                lineas[i].enabled = debeMostrar;
             }
         }
 
         if (!debeMostrar) return;
 
-        float radioBase = scriptAlumno.rangoAtaque; 
         float tiempo = Time.unscaledTime;
 
         for (int i = 0; i < 3; i++)
@@ -73,7 +86,7 @@ public class MostrarRango : MonoBehaviour
             float alfa = Mathf.Lerp(0.1f, 0.6f, (Mathf.Sin(tiempo * 3f + desfase) + 1f) / 2f);
             Color colorActual = colorAura;
             colorActual.a = alfa;
-            
+
             lineas[i].startColor = colorActual;
             lineas[i].endColor = colorActual;
 

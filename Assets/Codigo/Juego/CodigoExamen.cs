@@ -134,6 +134,12 @@ public class codigoExamen : MonoBehaviour
         indicePuntoActual = 0;
     }
 
+    public void EstablecerVelocidad(float nuevaVelocidad)
+    {
+        velocidad = nuevaVelocidad;
+        velocidadOriginal = nuevaVelocidad;
+    }
+
     private void EstablecerAnimacionEspecial(bool activa)
     {
         haciendoAnimacion = activa;
@@ -550,7 +556,7 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    public void RecibirImpacto(float danoRecibido)
+    public void RecibirImpacto(float danoRecibido, bool esExplosion = false)
     {
         if (estaMuriendo || esInvisible) return;
 
@@ -565,17 +571,25 @@ public class codigoExamen : MonoBehaviour
         else
         {
             estaMuriendo = true;
-            gameObject.tag = "Untagged"; 
+            gameObject.tag = "Untagged";
 
+            if (todosLosColliders != null)
+            {
+                for (int i = 0; i < todosLosColliders.Length; i++)
+                {
+                    if (todosLosColliders[i] != null) todosLosColliders[i].enabled = false;
+                }
+            }
+
+            // Corta cualquier rutina o animación (Científico incluido) y lo deja tieso en ese frame
             if (rutinaCientifico != null) StopCoroutine(rutinaCientifico);
             if (miAnimator != null) miAnimator.enabled = false;
-            
+
             CodigoTrofeo.posicionUltimaBaja = transform.position;
 
             if (canvasBarraVida != null) canvasBarraVida.SetActive(false);
-            if (particulasHielo != null) particulasHielo.Stop();
-            if (rutinaGolpe != null) StopCoroutine(rutinaGolpe); 
-            
+            if (rutinaGolpe != null) StopCoroutine(rutinaGolpe);
+
             if (ControladorJuego.instancia != null)
             {
                 float reduccion = (generador != null) ? Mathf.Clamp01(generador.reduccionEnergia) : 0f;
@@ -591,7 +605,33 @@ public class codigoExamen : MonoBehaviour
             {
                 generador.EnemigoEliminado();
             }
-            StartCoroutine(EfectoDesvanecer());
+
+            if (esExplosion)
+            {
+                // Ignora el hielo: limpia partículas y tinte azul al instante
+                congelado = false;
+                if (particulasHielo != null)
+                {
+                    particulasHielo.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    particulasHielo.Clear(true);
+                }
+
+                // Se queda tieso y chamuscado
+                for (int i = 0; i < todosLosSprites.Length; i++)
+                {
+                    if (todosLosSprites[i] != null)
+                    {
+                        todosLosSprites[i].color = new Color(0.25f, 0.25f, 0.25f, coloresBase[i].a);
+                    }
+                }
+
+                StartCoroutine(EfectoMuerteChamuscado());
+            }
+            else
+            {
+                if (particulasHielo != null) particulasHielo.Stop();
+                StartCoroutine(EfectoDesvanecer());
+            }
         }
     }
 
@@ -664,6 +704,12 @@ public class codigoExamen : MonoBehaviour
             yield return null;
         }
 
+        Destroy(gameObject);
+    }
+
+    IEnumerator EfectoMuerteChamuscado()
+    {
+        yield return new WaitForSeconds(2f);
         Destroy(gameObject);
     }
 }

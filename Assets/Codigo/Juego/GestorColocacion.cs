@@ -11,7 +11,8 @@ public class GestorColocacion : MonoBehaviour
     public GameObject alumnoHieloPrefab;
     public GameObject alumnoBoomerangPrefab;
     public GameObject alumnoCañonPrefab;
-    public Sprite spriteBasura; 
+    public GameObject bombaPrefab;
+    public Sprite spriteBasura;
     public int costeAlumno1 = 20;
 
     [Header("Restricción de Camino")]
@@ -19,9 +20,10 @@ public class GestorColocacion : MonoBehaviour
     public float radioOcupacionAlumno = 0.35f;
 
     private ModoGestor modoActual = ModoGestor.Nada;
-    private GameObject objetoEnRaton; 
+    private GameObject objetoEnRaton;
     private EfectoBoton botonSeleccionado;
     private int costeActualSeleccionado = 20;
+    private bool colocandoBomba = false;
 
     private CodigoAlumno alumnoEnPuntoDeMira;
     private Color colorOriginalAlumno = Color.white;
@@ -95,6 +97,13 @@ public class GestorColocacion : MonoBehaviour
             return false;
         }
 
+        // La bomba SOLO se puede plantar directamente sobre el camino
+        if (colocandoBomba)
+        {
+            if (colliderCamino == null) return false;
+            return colliderCamino.OverlapPoint(posicion);
+        }
+
         if (colliderCamino != null)
         {
             Vector2 puntoMasCercano = colliderCamino.ClosestPoint(posicion);
@@ -128,7 +137,7 @@ public class GestorColocacion : MonoBehaviour
 
         int costeRequerido = (botonQueLlama != null && botonQueLlama.coste > 0) ? botonQueLlama.coste : costeAlumno1;
         if (!ControladorJuego.instancia.PuedeComprar(costeRequerido)) return;
-        
+
         if (seleccionar != null)
         {
             AudioSource.PlayClipAtPoint(seleccionar, Camera.main.transform.position, ControladorJuego.volumenSFXGuardado);
@@ -142,26 +151,35 @@ public class GestorColocacion : MonoBehaviour
 
         CancelarAccion();
 
+        bool esBomba = false;
         GameObject prefabAInstanciar = alumnoPrefab;
-        if (botonQueLlama != null) {
-            if (botonQueLlama.name.ToLower().Contains("hielo") && alumnoHieloPrefab != null)
+        if (botonQueLlama != null)
+        {
+            string nombreBoton = botonQueLlama.name.ToLower();
+            if (nombreBoton.Contains("hielo") && alumnoHieloPrefab != null)
             {
                 prefabAInstanciar = alumnoHieloPrefab;
-            } 
-            else if (botonQueLlama.name.ToLower().Contains("boomerang") && alumnoBoomerangPrefab != null)
+            }
+            else if (nombreBoton.Contains("boomerang") && alumnoBoomerangPrefab != null)
             {
                 prefabAInstanciar = alumnoBoomerangPrefab;
-            } 
-            else if (botonQueLlama.name.ToLower().Contains("cañon") && alumnoCañonPrefab != null)
+            }
+            else if (nombreBoton.Contains("cañon") && alumnoCañonPrefab != null)
             {
                 prefabAInstanciar = alumnoCañonPrefab;
+            }
+            else if (nombreBoton.Contains("bomba") && bombaPrefab != null)
+            {
+                prefabAInstanciar = bombaPrefab;
+                esBomba = true;
             }
         }
 
         objetoEnRaton = Instantiate(prefabAInstanciar);
         modoActual = ModoGestor.Colocando;
+        colocandoBomba = esBomba;
         costeActualSeleccionado = costeRequerido;
-        
+
         botonSeleccionado = botonQueLlama;
         if (botonSeleccionado != null) botonSeleccionado.forzadoActivo = true;
 
@@ -173,7 +191,7 @@ public class GestorColocacion : MonoBehaviour
         CodigoProfe.BloquearDisparoHastaSoltar();
 
         if (ControladorJuego.instancia != null && ControladorJuego.instancia.esGameOver) return;
-        
+
         if (seleccionar != null)
         {
             AudioSource.PlayClipAtPoint(seleccionar, Camera.main.transform.position, ControladorJuego.volumenSFXGuardado);
@@ -185,7 +203,7 @@ public class GestorColocacion : MonoBehaviour
             return;
         }
 
-        CancelarAccion(); 
+        CancelarAccion();
 
         if (spriteBasura != null)
         {
@@ -209,9 +227,22 @@ public class GestorColocacion : MonoBehaviour
         SpriteRenderer sr = objetoEnRaton.GetComponent<SpriteRenderer>();
         if (sr != null) sr.color = Color.white;
 
-        objetoEnRaton.GetComponent<CodigoAlumno>().estaColocado = true;
-        objetoEnRaton = null; 
+        bool eraBomba = colocandoBomba;
+
+        if (eraBomba)
+        {
+            CodigoBomba scriptBomba = objetoEnRaton.GetComponent<CodigoBomba>();
+            if (scriptBomba != null) scriptBomba.ActivarBomba();
+        }
+        else
+        {
+            CodigoAlumno scriptAlumno = objetoEnRaton.GetComponent<CodigoAlumno>();
+            if (scriptAlumno != null) scriptAlumno.estaColocado = true;
+        }
+
+        objetoEnRaton = null;
         modoActual = ModoGestor.Nada;
+        colocandoBomba = false;
         if (ControladorCursor.instancia != null) ControladorCursor.instancia.TerminarColocarDefensa();
 
         ControladorJuego.instancia.GastarEnergia(costeActualSeleccionado);
@@ -220,7 +251,7 @@ public class GestorColocacion : MonoBehaviour
             AudioSource.PlayClipAtPoint(colocar, Camera.main.transform.position, ControladorJuego.volumenSFXGuardado);
         }
 
-        if (GestorTutorial.instancia != null) GestorTutorial.instancia.RegistrarAlumnoColocado();
+        if (!eraBomba && GestorTutorial.instancia != null) GestorTutorial.instancia.RegistrarAlumnoColocado();
 
         if (botonSeleccionado != null)
         {
@@ -253,13 +284,13 @@ public class GestorColocacion : MonoBehaviour
         {
             if (alumnoEnPuntoDeMira != alumnoTocado)
             {
-                RestaurarColorAlumno(); 
-                
+                RestaurarColorAlumno();
+
                 alumnoEnPuntoDeMira = alumnoTocado;
                 SpriteRenderer sr = alumnoEnPuntoDeMira.GetComponent<SpriteRenderer>();
-                
-                colorOriginalAlumno = sr.color; 
-                sr.color = Color.red; 
+
+                colorOriginalAlumno = sr.color;
+                sr.color = Color.red;
             }
 
             if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -267,13 +298,13 @@ public class GestorColocacion : MonoBehaviour
                 CodigoProfe.BloquearDisparoHastaSoltar();
                 Destroy(alumnoEnPuntoDeMira.gameObject);
                 alumnoEnPuntoDeMira = null;
-                CancelarAccion(); 
-                
+                CancelarAccion();
+
                 if (colocar != null)
                 {
                     AudioSource.PlayClipAtPoint(colocar, Camera.main.transform.position, ControladorJuego.volumenSFXGuardado);
                 }
-                
+
                 if (GestorTutorial.instancia != null) GestorTutorial.instancia.RegistrarAlumnoBorrado();
             }
         }
@@ -285,7 +316,7 @@ public class GestorColocacion : MonoBehaviour
 
     public void CancelarAccion()
     {
-        if (botonSeleccionado != null) 
+        if (botonSeleccionado != null)
         {
             botonSeleccionado.ForzarDeseleccion();
             if (UnityEngine.EventSystems.EventSystem.current != null)
@@ -293,13 +324,14 @@ public class GestorColocacion : MonoBehaviour
                 UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
             }
         }
-        
+
         if (objetoEnRaton != null) Destroy(objetoEnRaton);
         RestaurarColorAlumno();
-        
+
         objetoEnRaton = null;
-        botonSeleccionado = null; 
+        botonSeleccionado = null;
         modoActual = ModoGestor.Nada;
+        colocandoBomba = false;
         if (ControladorCursor.instancia != null) ControladorCursor.instancia.TerminarColocarDefensa();
     }
 

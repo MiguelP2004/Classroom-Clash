@@ -495,7 +495,7 @@ public class generacionExamenes : MonoBehaviour
         return examenBasico;
     }
 
-    public void GenerarUnExamen(GameObject prefabElegido)
+    public void GenerarUnExamen(GameObject prefabElegido, float velocidadForzada = -1f)
     {
         if (prefabElegido == null) return;
 
@@ -513,6 +513,11 @@ public class generacionExamenes : MonoBehaviour
             if (rutaCamino != null)
             {
                 script.AsignarRuta(rutaCamino);
+            }
+
+            if (velocidadForzada > 0f)
+            {
+                script.EstablecerVelocidad(velocidadForzada);
             }
         }
     }

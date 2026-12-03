@@ -11,6 +11,7 @@ public class GestorTutorial : MonoBehaviour
     public EfectoBoton botonAlumno;
     public EfectoBoton botonMejoraProfe;
     public EfectoBoton botonBasura;
+    public EfectoBoton botonBomba;
     public generacionExamenes generadorExamenes;
     public CodigoProfe profe;
     public GameObject objetoTrofeo;
@@ -37,6 +38,8 @@ public class GestorTutorial : MonoBehaviour
     private string msgComprarMejora = "VAMOS A PROBAR LA PRIMERA\n<color=#51DBFF><size=60>MEJORA DEL PROFESOR</size></color>\nCOMPRALA PARA OBTENER SU <color=#F3FF00><size=60>DISPARO DOBLE!!</size></color>";
     private string msgProbarMejora = "<color=#F3FF00><size=60>VAMOS A PROBARLO!</size></color>";
     private string msgExplicacionMejora = "LAS <color=#51DBFF><size=60>MEJORAS DEL PROFESOR</size></color> SON PERMANENTES Y MULTIPLICAN TU POTENCIA DE DISPARO PARA FRENAR GRANDES OLEADAS";
+    private string msgUsarBomba = "<color=#FF5151><size=60>NO PUEDE SER, SON DEMASIADOS!!</size></color>\nMENOS MAL QUE TENEMOS LA <color=#F3FF00><size=60>BOMBA</size></color> PARA PODER ACABAR CON ELLOS";
+    private string msgExplicacionBomba = "<color=#F3FF00><size=60>BUEN TRABAJO!!</size></color>\nUTILIZA LOS <color=#51DBFF><size=60>UTENSILIOS DEL PROFESOR</size></color> CUANDO ESTES EN APUROS!!";
     private string msgFinal = "<color=#F3FF00><size=60>ENHORABUENA</size></color>\nHAS APRENDIDO LO BASICO\nCUIDADO QUE SE ACERCAN MAS <color=#FF5151><size=60>EXAMENES!</size></color>\nPON EN PRACTICA TUS HABILIDADES!";
     private string msgVictoria = "<color=#F3FF00><size=60>ENHORABUENA</size></color>\nHAS TERMINADO EL TUTORIAL!!";
     private string msgVictoriaNivel = "<color=#F3FF00><size=60>ZONA DESPEJADA</size></color>\nNO PARECEN HABER MAS ENEMIGOS...";
@@ -88,6 +91,7 @@ public class GestorTutorial : MonoBehaviour
         if (botonAlumno != null) botonAlumno.bloqueadoPorTutorial = false;
         if (botonMejoraProfe != null) botonMejoraProfe.bloqueadoPorTutorial = false;
         if (botonBasura != null) botonBasura.bloqueadoPorTutorial = false;
+        if (botonBomba != null) botonBomba.bloqueadoPorTutorial = false;
         if (profe != null) profe.bloqueadoPorTutorial = false;
         if (ControladorJuego.instancia != null) ControladorJuego.instancia.camaraBloqueadaPorTutorial = false;
 
@@ -129,6 +133,7 @@ public class GestorTutorial : MonoBehaviour
         if (botonAlumno != null) botonAlumno.bloqueadoPorTutorial = true;
         if (botonMejoraProfe != null) botonMejoraProfe.bloqueadoPorTutorial = true;
         if (botonBasura != null) botonBasura.bloqueadoPorTutorial = true;
+        if (botonBomba != null) botonBomba.bloqueadoPorTutorial = true;
         if (profe != null) profe.bloqueadoPorTutorial = true;
         if (ControladorJuego.instancia != null) ControladorJuego.instancia.camaraBloqueadaPorTutorial = true;
 
@@ -267,7 +272,53 @@ public class GestorTutorial : MonoBehaviour
         yield return StartCoroutine(OcultarTexto());
         yield return new WaitForSeconds(1.5f);
 
-        // 10. Batalla Final del Tutorial
+        // 10. Oleada apretada (8 enemigos: Escudo, Pesado...) + Prueba de la Bomba
+        examenesMuertos = 0;
+        for (int i = 0; i < 8; i++)
+        {
+            if (generadorExamenes != null)
+            {
+                if (i % 2 == 0)
+                {
+                    generadorExamenes.GenerarUnExamen(generadorExamenes.examenEscudo);
+                }
+                else
+                {
+                    generadorExamenes.GenerarUnExamen(generadorExamenes.examenPesado, 0.75f);
+                }
+            }
+            if (i < 7) yield return new WaitForSeconds(0.3f);
+        }
+
+        if (botonBomba != null) botonBomba.bloqueadoPorTutorial = false;
+
+        if (flechaIndicacion != null && botonBomba != null)
+        {
+            flechaIndicacion.SetActive(true);
+            Vector3 pos = flechaIndicacion.transform.localPosition;
+            pos.x = botonBomba.transform.localPosition.x;
+            flechaIndicacion.transform.localPosition = pos;
+        }
+
+        yield return StartCoroutine(MostrarTexto(msgUsarBomba, Color.white));
+        yield return new WaitUntil(() => examenesMuertos >= 8);
+
+        if (flechaIndicacion != null) flechaIndicacion.SetActive(false);
+        if (botonBomba != null) botonBomba.bloqueadoPorTutorial = true;
+
+        yield return StartCoroutine(OcultarTexto());
+        yield return new WaitForSeconds(1f);
+
+        yield return StartCoroutine(MostrarTexto(msgExplicacionBomba, Color.white));
+        if (textoTutorial != null)
+        {
+            textoTutorial.transform.localScale = new Vector3(tamañoZoomExito, tamañoZoomExito, 1f);
+        }
+        yield return new WaitForSeconds(4.5f);
+        yield return StartCoroutine(OcultarTexto());
+        yield return new WaitForSeconds(1.5f);
+
+        // 11. Batalla Final del Tutorial
         yield return StartCoroutine(MostrarTexto(msgFinal, Color.white));
         textoTutorial.transform.localScale = new Vector3(tamañoZoomExito, tamañoZoomExito, 1f);
         yield return new WaitForSeconds(4.5f);
@@ -281,6 +332,7 @@ public class GestorTutorial : MonoBehaviour
 
         if (botonAlumno != null) botonAlumno.bloqueadoPorTutorial = false;
         if (botonBasura != null) botonBasura.bloqueadoPorTutorial = false;
+        if (botonBomba != null) botonBomba.bloqueadoPorTutorial = false;
         yield return new WaitForSeconds(1f);
 
         if (generadorExamenes != null) generadorExamenes.generacionActiva = true;
@@ -290,7 +342,6 @@ public class GestorTutorial : MonoBehaviour
 
         yield return new WaitUntil(() => GameObject.FindGameObjectsWithTag("Examen").Length == 0);
 
-        // ¡MODIFICADO! Usamos la rutina unificada para el final del nivel
         yield return StartCoroutine(MostrarVictoria());
     }
 

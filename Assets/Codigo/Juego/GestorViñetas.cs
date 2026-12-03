@@ -17,18 +17,20 @@ public class gestorViñetas : MonoBehaviour
     }
 
     public TextMeshProUGUI textoViñeta;
-    private Vector2 offsetViñeta = new Vector2(120f, 145f);
+    private Vector2 offsetViñeta = new Vector2(117f, 140f);
     private float distanciaSubida = 12f;
     private float velocidadAparicion = 2.5f;
+    private float limiteXVolteo = 750f;
 
     public List<DatosBotonViñeta> botones = new List<DatosBotonViñeta>
     {
         new DatosBotonViñeta { titulo = "BASICO", descripcion = "ALUMNO BASICO QUE DISPARA A LOS ENEMIGOS A SU ALCANCE" },
         new DatosBotonViñeta { titulo = "HIELO", descripcion = "DISPARA BOLIS CONGELADOS QUE RALENTIZAN A LOS EXAMENES" },
         new DatosBotonViñeta { titulo = "BOOMERANG", descripcion = "LANZA AVIONES DE PAPEL QUE GOLPEAN A LA IDA Y A LA VUELTA" },
-        new DatosBotonViñeta { titulo = "CANON", descripcion = "DISPARA BALONES QUE ATURDEN Y HACEN DAÑO EN AREA" },
+        new DatosBotonViñeta { titulo = "CANON", descripcion = "DISPARA BALONES QUE ATURDEN E IMPACTAN EN TODO UN AREA" },
         new DatosBotonViñeta { titulo = "MEJORA PROFE", descripcion = "DESBLOQUEA EL DISPARO DOBLE PERMANENTE DEL PROFESOR" },
-        new DatosBotonViñeta { titulo = "BASURA", descripcion = "RECOGE UN ALUMNO DEL AULA PARA REORGANIZAR TUS DEFENSAS" }
+        new DatosBotonViñeta { titulo = "BASURA", descripcion = "RECOGE UN ALUMNO DEL AULA PARA REORGANIZAR TUS DEFENSAS" },
+        new DatosBotonViñeta { titulo = "BOMBA", descripcion = "EXPLOTA EN UN AREA ENTERA, USO INSTANTANEO" }
     };
 
     private RectTransform miRect;
@@ -37,6 +39,7 @@ public class gestorViñetas : MonoBehaviour
 
     private DatosBotonViñeta botonActual;
     private Vector2 posicionObjetivo;
+    private bool estaVolteada = false;
     private bool tienePosicionValida = false;
     private float progreso = 0f;
 
@@ -70,14 +73,14 @@ public class gestorViñetas : MonoBehaviour
             if (botonDetectado != botonActual)
             {
                 botonActual = botonDetectado;
-                posicionObjetivo = CalcularPosicionSobreBoton(botonActual.boton);
+                ActualizarPosicionYVolteo(botonActual.boton);
                 tienePosicionValida = true;
                 ActualizarTexto(botonActual);
                 progreso = 0f;
             }
             else
             {
-                posicionObjetivo = CalcularPosicionSobreBoton(botonActual.boton);
+                ActualizarPosicionYVolteo(botonActual.boton);
             }
 
             progreso = Mathf.MoveTowards(progreso, 1f, Time.unscaledDeltaTime * velocidadAparicion);
@@ -95,6 +98,12 @@ public class gestorViñetas : MonoBehaviour
         {
             float yActual = Mathf.Lerp(posicionObjetivo.y - distanciaSubida, posicionObjetivo.y, t);
             miRect.localPosition = new Vector3(posicionObjetivo.x, yActual, 0f);
+            miRect.localRotation = estaVolteada ? Quaternion.Euler(0f, -180f, 0f) : Quaternion.identity;
+
+            if (textoViñeta != null)
+            {
+                textoViñeta.rectTransform.localRotation = estaVolteada ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity;
+            }
         }
     }
 
@@ -130,15 +139,31 @@ public class gestorViñetas : MonoBehaviour
         return null;
     }
 
-    private Vector2 CalcularPosicionSobreBoton(RectTransform botonRect)
+    private void ActualizarPosicionYVolteo(RectTransform botonRect)
     {
+        Vector2 posBase;
+
         if (padreRect != null)
         {
             Vector3 posLocal = padreRect.InverseTransformPoint(botonRect.position);
-            return new Vector2(posLocal.x, posLocal.y) + offsetViñeta;
+            posBase = new Vector2(posLocal.x, posLocal.y);
+        }
+        else
+        {
+            posBase = botonRect.anchoredPosition;
         }
 
-        return botonRect.anchoredPosition + offsetViñeta;
+        Vector2 posNormal = posBase + offsetViñeta;
+        estaVolteada = posNormal.x > limiteXVolteo;
+
+        if (estaVolteada)
+        {
+            posicionObjetivo = new Vector2(posBase.x - offsetViñeta.x, posBase.y + offsetViñeta.y);
+        }
+        else
+        {
+            posicionObjetivo = posNormal;
+        }
     }
 
     private void ActualizarTexto(DatosBotonViñeta datos)
