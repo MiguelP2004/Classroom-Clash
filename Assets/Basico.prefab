@@ -4899,7 +4899,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5140,6 +5140,7 @@ MonoBehaviour:
   vida: 5
   velocidad: 1.1
   energiaRecibida: 2
+  restarVidas: 1
   canvasBarraVida: {fileID: 2882683708302377588}
   imagenRellenoVida: {fileID: 8316832064828660014}
   colorVidaLleno: {r: 0, g: 1, b: 0, a: 1}
@@ -5150,6 +5151,11 @@ MonoBehaviour:
   tiempoDesvanecer: 0.5
   particulasHielo: {fileID: 5193381102562341163}
   sonidoCongelacion: {fileID: 8300000, guid: f5e701be3e48b184c96c0ace8e85bff3, type: 3}
+  esCientifico: 0
+  prefabParticulasTeleport: {fileID: 0}
+  sonidoTeleport: {fileID: 0}
+  esEscudo: 0
+  esInvisible: 0
   prefabSombra: {fileID: 618877210029439292, guid: f9ba77707a29c2b45a8d359edeba7bb2, type: 3}
   distanciaRecorrida: 0
 --- !u!61 &-6117750600930581100

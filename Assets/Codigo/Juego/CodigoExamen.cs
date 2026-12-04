@@ -57,6 +57,10 @@ public class codigoExamen : MonoBehaviour
     private EdgeCollider2D ruta;
     private int indicePuntoActual = 0;
     private Vector3 desvioCamino;
+    private float escalaOriginalX;
+    private float escalaOriginalBarraX = 1f;
+    private bool mirandoAtras = false;
+    private float rotacionZAnimacion = 0f;
 
     private SpriteRenderer[] todosLosSprites;
     private Collider2D[] todosLosColliders;
@@ -75,6 +79,8 @@ public class codigoExamen : MonoBehaviour
         vidaMaxima = vida;
         velocidadOriginal = velocidad;
         tagOriginal = gameObject.tag;
+        escalaOriginalX = transform.localScale.x;
+        if (canvasBarraVida != null) escalaOriginalBarraX = canvasBarraVida.transform.localScale.x;
 
         desvioCamino = new Vector3(Random.Range(-0.1f, 0.1f), Random.Range(-0.2f, 0.2f), 0f);
 
@@ -140,10 +146,43 @@ public class codigoExamen : MonoBehaviour
         velocidadOriginal = nuevaVelocidad;
     }
 
+    private void ActualizarOrientacion(Vector3 desplazamiento)
+    {
+        float dist = desplazamiento.magnitude;
+        if (dist <= 0.0001f) return;
+        float dirX = desplazamiento.x / dist;
+
+        if (dirX < -0.15f && !mirandoAtras)
+        {
+            mirandoAtras = true;
+            AplicarOrientacion();
+        }
+        else if (dirX > 0.15f && mirandoAtras)
+        {
+            mirandoAtras = false;
+            AplicarOrientacion();
+        }
+    }
+
+    private void AplicarOrientacion()
+    {
+        Vector3 escala = transform.localScale;
+        escala.x = mirandoAtras ? -escalaOriginalX : escalaOriginalX;
+        transform.localScale = escala;
+
+        if (canvasBarraVida != null)
+        {
+            Vector3 escalaBarra = canvasBarraVida.transform.localScale;
+            escalaBarra.x = mirandoAtras ? -escalaOriginalBarraX : escalaOriginalBarraX;
+            canvasBarraVida.transform.localScale = escalaBarra;
+        }
+    }
+
     private void EstablecerAnimacionEspecial(bool activa)
     {
         haciendoAnimacion = activa;
         tiempoBalanceo = 0f;
+        rotacionZAnimacion = 0f;
         transform.rotation = Quaternion.identity;
     }
 
@@ -206,7 +245,10 @@ public class codigoExamen : MonoBehaviour
 
             Vector3 posAnterior = transform.position;
             transform.position = Vector3.MoveTowards(transform.position, puntoDestino, velocidad * Time.deltaTime);
-            distanciaRecorrida += Vector3.Distance(posAnterior, transform.position);
+            Vector3 desplazamiento = transform.position - posAnterior;
+            distanciaRecorrida += desplazamiento.magnitude;
+
+            ActualizarOrientacion(desplazamiento);
 
             if (Vector2.Distance(transform.position, puntoDestino) < 0.05f)
             {
@@ -218,6 +260,7 @@ public class codigoExamen : MonoBehaviour
             Vector3 movimiento = Vector3.right * velocidad * Time.deltaTime;
             transform.Translate(movimiento, Space.World);
             distanciaRecorrida += movimiento.magnitude;
+            ActualizarOrientacion(movimiento);
         }
 
         if (transform.position.x > 9.3f)
@@ -249,7 +292,11 @@ public class codigoExamen : MonoBehaviour
         {
             tiempoBalanceo += Time.deltaTime;
             float anguloActual = inclinacionMaxima * Mathf.Sin(tiempoBalanceo * velocidadBalanceo);
-            transform.rotation = Quaternion.Euler(0, 0, anguloActual);
+            transform.rotation = Quaternion.Euler(0, 0, mirandoAtras ? -anguloActual : anguloActual);
+        }
+        else if (haciendoAnimacion && mirandoAtras)
+        {
+            transform.localRotation = Quaternion.Euler(0f, 0f, -rotacionZAnimacion);
         }
 
         if (canvasBarraVida != null && canvasBarraVida.activeSelf)
@@ -284,7 +331,7 @@ public class codigoExamen : MonoBehaviour
                 miAnimator.speed = 1f;
                 miAnimator.Play("Teleport", 0, 0f);
                 miAnimator.Update(0f);
-
+                rotacionZAnimacion = transform.localEulerAngles.z;
                 duracionAnim = ObtenerDuracionAnimacion("Teleport");
                 miAnimator.speed = 0f;
 
@@ -299,6 +346,7 @@ public class codigoExamen : MonoBehaviour
 
                     miAnimator.Play("Teleport", 0, Mathf.Clamp01(progreso));
                     miAnimator.Update(0f);
+                    rotacionZAnimacion = transform.localEulerAngles.z;
                 }
             }
 
@@ -332,6 +380,7 @@ public class codigoExamen : MonoBehaviour
                 miAnimator.speed = 0f;
                 miAnimator.Play("Teleport", 0, 1f);
                 miAnimator.Update(0f);
+                rotacionZAnimacion = transform.localEulerAngles.z;
 
                 float progreso = 1f;
                 while (progreso > 0f)
@@ -344,6 +393,7 @@ public class codigoExamen : MonoBehaviour
 
                     miAnimator.Play("Teleport", 0, Mathf.Clamp01(progreso));
                     miAnimator.Update(0f);
+                    rotacionZAnimacion = transform.localEulerAngles.z;
                 }
 
                 miAnimator.enabled = false;
@@ -450,6 +500,7 @@ public class codigoExamen : MonoBehaviour
                 }
 
                 distanciaRecorrida += Vector3.Distance(transform.position, nuevaPos);
+                ActualizarOrientacion(nuevaPos - transform.position);
                 transform.position = nuevaPos;
                 distanciaRestante = 0f;
             }
