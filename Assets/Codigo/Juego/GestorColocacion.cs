@@ -218,6 +218,7 @@ public class GestorColocacion : MonoBehaviour
         if (botonSeleccionado != null) botonSeleccionado.forzadoActivo = true;
 
         modoActual = ModoGestor.Borrando;
+        if (ControladorCursor.instancia != null) ControladorCursor.instancia.EmpezarColocarDefensa();
     }
 
     private void ColocarAlumno()

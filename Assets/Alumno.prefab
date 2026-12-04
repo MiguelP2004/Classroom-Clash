@@ -138,7 +138,8 @@ MonoBehaviour:
   duracionAturdimientoBasketNivel3: 0
   costeMejoraNivel3: 60
   velocidadBrilloSeleccion: 5
-  colorBrilloSeleccion: {r: 1, g: 1, b: 0, a: 1}
+  intensidadBrilloSeleccion: 2.1
+  intensidadBrilloMejora: 2.4
   estaColocado: 0
   seleccionado: 0
   nivelActual: 1
@@ -310,7 +311,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4.4, y: 2.7}
+  m_Size: {x: 6, y: 4}
   m_EdgeRadius: 0
 --- !u!114 &1561439698371988768
 MonoBehaviour:
