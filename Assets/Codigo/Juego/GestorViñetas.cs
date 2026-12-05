@@ -30,7 +30,8 @@ public class gestorViñetas : MonoBehaviour
         new DatosBotonViñeta { titulo = "CANON", descripcion = "DISPARA BALONES QUE ATURDEN E IMPACTAN EN TODO UN AREA" },
         new DatosBotonViñeta { titulo = "MEJORA PROFE", descripcion = "DESBLOQUEA EL DISPARO DOBLE PERMANENTE DEL PROFESOR" },
         new DatosBotonViñeta { titulo = "BASURA", descripcion = "RECOGE UN ALUMNO DEL AULA PARA REORGANIZAR TUS DEFENSAS" },
-        new DatosBotonViñeta { titulo = "BOMBA", descripcion = "EXPLOTA EN UN AREA ENTERA, USO INSTANTANEO" }
+        new DatosBotonViñeta { titulo = "BOMBA", descripcion = "EXPLOTA EN UN AREA ENTERA, USO INSTANTANEO" },
+        new DatosBotonViñeta { titulo = "NEVERA", descripcion = "CONGELA A LOS ENEMIGOS EN SU AREA, USO INSTANTANEO" }
     };
 
     private RectTransform miRect;

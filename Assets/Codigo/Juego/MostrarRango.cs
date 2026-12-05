@@ -9,6 +9,7 @@ public class MostrarRango : MonoBehaviour
     private LineRenderer[] lineas = new LineRenderer[3];
     private CodigoAlumno scriptAlumno;
     private CodigoBomba scriptBomba;
+    private CodigoNevera scriptNevera;
     private int segmentos = 50;
     private bool enMenuPrincipal = false;
 
@@ -16,6 +17,7 @@ public class MostrarRango : MonoBehaviour
     {
         scriptAlumno = GetComponent<CodigoAlumno>();
         scriptBomba = GetComponent<CodigoBomba>();
+        scriptNevera = GetComponent<CodigoNevera>();
 
         if (Object.FindAnyObjectByType<MenuPrincipal>() != null)
         {
@@ -47,7 +49,7 @@ public class MostrarRango : MonoBehaviour
 
     void Update()
     {
-        if (enMenuPrincipal || (scriptAlumno == null && scriptBomba == null)) return;
+        if (enMenuPrincipal || (scriptAlumno == null && scriptBomba == null && scriptNevera == null)) return;
 
         bool debeMostrar = false;
         float radioBase = 0f;
@@ -61,6 +63,11 @@ public class MostrarRango : MonoBehaviour
         {
             debeMostrar = !scriptBomba.estaColocada;
             radioBase = scriptBomba.radioExplosion;
+        }
+        else if (scriptNevera != null)
+        {
+            debeMostrar = !scriptNevera.estaColocada;
+            radioBase = scriptNevera.radioCongelacion;
         }
 
         for (int i = 0; i < 3; i++)

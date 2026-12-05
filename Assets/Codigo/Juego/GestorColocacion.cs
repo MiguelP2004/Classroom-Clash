@@ -12,6 +12,7 @@ public class GestorColocacion : MonoBehaviour
     public GameObject alumnoBoomerangPrefab;
     public GameObject alumnoCañonPrefab;
     public GameObject bombaPrefab;
+    public GameObject neveraPrefab;
     public Sprite spriteBasura;
     public int costeAlumno1 = 20;
 
@@ -24,6 +25,7 @@ public class GestorColocacion : MonoBehaviour
     private EfectoBoton botonSeleccionado;
     private int costeActualSeleccionado = 20;
     private bool colocandoBomba = false;
+    private bool colocandoNevera = false;
 
     private CodigoAlumno alumnoEnPuntoDeMira;
     private Color colorOriginalAlumno = Color.white;
@@ -97,8 +99,8 @@ public class GestorColocacion : MonoBehaviour
             return false;
         }
 
-        // La bomba SOLO se puede plantar directamente sobre el camino
-        if (colocandoBomba)
+        // La bomba y la nevera SOLO se pueden plantar directamente sobre el camino
+        if (colocandoBomba || colocandoNevera)
         {
             if (colliderCamino == null) return false;
             return colliderCamino.OverlapPoint(posicion);
@@ -152,6 +154,7 @@ public class GestorColocacion : MonoBehaviour
         CancelarAccion();
 
         bool esBomba = false;
+        bool esNevera = false;
         GameObject prefabAInstanciar = alumnoPrefab;
         if (botonQueLlama != null)
         {
@@ -173,11 +176,17 @@ public class GestorColocacion : MonoBehaviour
                 prefabAInstanciar = bombaPrefab;
                 esBomba = true;
             }
+            else if (nombreBoton.Contains("nevera") && neveraPrefab != null)
+            {
+                prefabAInstanciar = neveraPrefab;
+                esNevera = true;
+            }
         }
 
         objetoEnRaton = Instantiate(prefabAInstanciar);
         modoActual = ModoGestor.Colocando;
         colocandoBomba = esBomba;
+        colocandoNevera = esNevera;
         costeActualSeleccionado = costeRequerido;
 
         botonSeleccionado = botonQueLlama;
@@ -229,11 +238,17 @@ public class GestorColocacion : MonoBehaviour
         if (sr != null) sr.color = Color.white;
 
         bool eraBomba = colocandoBomba;
+        bool eraNevera = colocandoNevera;
 
         if (eraBomba)
         {
             CodigoBomba scriptBomba = objetoEnRaton.GetComponent<CodigoBomba>();
             if (scriptBomba != null) scriptBomba.ActivarBomba();
+        }
+        else if (eraNevera)
+        {
+            CodigoNevera scriptNevera = objetoEnRaton.GetComponent<CodigoNevera>();
+            if (scriptNevera != null) scriptNevera.ActivarNevera();
         }
         else
         {
@@ -244,6 +259,7 @@ public class GestorColocacion : MonoBehaviour
         objetoEnRaton = null;
         modoActual = ModoGestor.Nada;
         colocandoBomba = false;
+        colocandoNevera = false;
         if (ControladorCursor.instancia != null) ControladorCursor.instancia.TerminarColocarDefensa();
 
         ControladorJuego.instancia.GastarEnergia(costeActualSeleccionado);
@@ -252,7 +268,7 @@ public class GestorColocacion : MonoBehaviour
             AudioSource.PlayClipAtPoint(colocar, Camera.main.transform.position, ControladorJuego.volumenSFXGuardado);
         }
 
-        if (!eraBomba && GestorTutorial.instancia != null) GestorTutorial.instancia.RegistrarAlumnoColocado();
+        if (!eraBomba && !eraNevera && GestorTutorial.instancia != null) GestorTutorial.instancia.RegistrarAlumnoColocado();
 
         if (botonSeleccionado != null)
         {
@@ -333,6 +349,7 @@ public class GestorColocacion : MonoBehaviour
         botonSeleccionado = null;
         modoActual = ModoGestor.Nada;
         colocandoBomba = false;
+        colocandoNevera = false;
         if (ControladorCursor.instancia != null) ControladorCursor.instancia.TerminarColocarDefensa();
     }
 

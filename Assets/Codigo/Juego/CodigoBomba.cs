@@ -4,15 +4,12 @@ using System.Collections.Generic;
 
 public class CodigoBomba : MonoBehaviour
 {
-    [Header("Configuración de Explosión")]
-    public float tiempoEsperaInicial = 0.7f;
-    public float tiempoParaExplotar = 1f;
-    public float radioExplosion = 2.5f;
-    public float danoExplosion = 40f;
-
-    [Header("Animación de Temblor")]
-    public float anguloMaximo = 25f;
-    public float velocidadAgitacion = 45f;
+    private float tiempoEsperaInicial = 0.7f;
+    private float tiempoParaExplotar = 1f;
+    public float radioExplosion = 1.8f;
+    private float danoExplosion = 40f;
+    private float anguloMaximo = 25f;
+    private float velocidadAgitacion = 45f;
 
     [Header("Efectos Visuales")]
     public GameObject prefabParticulasExplosion;

@@ -271,7 +271,7 @@ public class generacionExamenes : MonoBehaviour
                     yield return new WaitForSeconds(1.6f);
 
                     yield return StartCoroutine(GenerarEscoltaMixta(
-                        examenEscudo, 2,
+                        examenEscudo, 3,
                         new[] { examenBasico, examenPesado, examenVeloz, examenCientifico },
                         new[] { 0.18f, 0.28f, 0.30f, 0.24f }, 12, 0.48f, 0.55f, 0.38f));
                     break;
@@ -279,7 +279,7 @@ public class generacionExamenes : MonoBehaviour
                 case 6:
                     reduccionEnergia = 0.30f;
 
-                    for (int bloque = 0; bloque < 3; bloque++)
+                    for (int bloque = 0; bloque < 4; bloque++)
                     {
                         int tactica = Random.Range(0, 3);
 

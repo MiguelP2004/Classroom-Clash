@@ -5189,7 +5189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0efee3a39f28c3b4c854de18b3cb108a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
-  offset: 1.5
+  offset: 1.9
   ignorarEjeY: 0
 --- !u!114 &5399467028895343241
 MonoBehaviour:
@@ -5203,12 +5203,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ef98f224222b864685c59d4a19ce21b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CodigoBomba
-  tiempoEsperaInicial: 0.7
-  tiempoParaExplotar: 1
-  radioExplosion: 2
-  danoExplosion: 40
-  anguloMaximo: 25
-  velocidadAgitacion: 45
+  radioExplosion: 1.8
   prefabParticulasExplosion: {fileID: 3016297526736484374}
   explosion: {fileID: 8300000, guid: 28502bb2ca5906e4f9fa98f4bbc8e5b3, type: 3}
   tiktak: {fileID: 8300000, guid: e069c81a56db7fb4cba323091b70deb0, type: 3}

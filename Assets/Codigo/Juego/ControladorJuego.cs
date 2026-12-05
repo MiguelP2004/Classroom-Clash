@@ -54,6 +54,13 @@ public class ControladorJuego : MonoBehaviour
     public GameObject panelGameOver;
     public GameObject panelTransicion;
     public AudioClip sonidoGameOver;
+
+    [Header("Efecto Nevera")]
+    public GameObject panelCongelacion;
+    public float duracionFadeCongelacion = 0.5f;
+    private Image imagenCongelacion;
+    private Color colorBaseCongelacion;
+    private Coroutine rutinaCongelacion;
     
     private float duracionFadeOscurecer = 1f;
     private float duracionFadeAclarar = 0.8f;
@@ -94,6 +101,17 @@ public class ControladorJuego : MonoBehaviour
         Time.timeScale = 1f;
         if (panelPausa != null) panelPausa.SetActive(false);
         if (panelGameOver != null) panelGameOver.SetActive(false);
+
+        if (panelCongelacion != null)
+        {
+            imagenCongelacion = panelCongelacion.GetComponent<Image>();
+            if (imagenCongelacion != null)
+            {
+                colorBaseCongelacion = imagenCongelacion.color;
+                imagenCongelacion.raycastTarget = false;
+            }
+            panelCongelacion.SetActive(false);
+        }
 
         if (panelBarrido != null)
         {
@@ -188,6 +206,45 @@ public class ControladorJuego : MonoBehaviour
         {
             textoBajas.transform.localScale = Vector3.Lerp(textoBajas.transform.localScale, Vector3.one, Time.unscaledDeltaTime * 15f);
         }
+    }
+
+    public void MostrarEfectoCongelacion()
+    {
+        if (panelCongelacion == null || imagenCongelacion == null) return;
+
+        if (rutinaCongelacion != null) StopCoroutine(rutinaCongelacion);
+        rutinaCongelacion = StartCoroutine(RutinaFadeCongelacion());
+    }
+
+    private IEnumerator RutinaFadeCongelacion()
+    {
+        panelCongelacion.SetActive(true);
+        imagenCongelacion.color = colorBaseCongelacion;
+
+        float tiempo = 0f;
+        while (tiempo < duracionFadeCongelacion)
+        {
+            tiempo += Time.deltaTime;
+            float t = Mathf.Clamp01(tiempo / duracionFadeCongelacion);
+            float alphaSuave = Mathf.SmoothStep(colorBaseCongelacion.a, 0f, t);
+
+            imagenCongelacion.color = new Color(
+                colorBaseCongelacion.r,
+                colorBaseCongelacion.g,
+                colorBaseCongelacion.b,
+                alphaSuave
+            );
+            yield return null;
+        }
+
+        imagenCongelacion.color = new Color(
+            colorBaseCongelacion.r,
+            colorBaseCongelacion.g,
+            colorBaseCongelacion.b,
+            0f
+        );
+        panelCongelacion.SetActive(false);
+        rutinaCongelacion = null;
     }
 
     public void CambiarVolumenFX(float nuevoValor)

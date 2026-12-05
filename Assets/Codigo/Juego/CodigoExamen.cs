@@ -36,6 +36,13 @@ public class codigoExamen : MonoBehaviour
     private Color colorCongelado = new Color(0f, 171f / 255f, 1f, 1f);
     private static int ultimoFrameSonidoCongelacion = -1;
 
+    [Header("Congelación Total (Nevera)")]
+    public GameObject bloqueHielo;
+    public GameObject prefabParticulasRomperHielo;
+    private float tiempoRestanteCongelacionTotal = 0f;
+    private Vector3 offsetBloqueHielo;
+    private float escalaOriginalBloqueX = 1f;
+
     private float tiempoRestanteAturdimiento = 0f;
 
     [Header("Científico")]
@@ -81,6 +88,19 @@ public class codigoExamen : MonoBehaviour
         tagOriginal = gameObject.tag;
         escalaOriginalX = transform.localScale.x;
         if (canvasBarraVida != null) escalaOriginalBarraX = canvasBarraVida.transform.localScale.x;
+
+        // Autodetecta bloqueHielo si no se asignó manualmente y guarda su offset/escala antes de desactivarlo
+        if (bloqueHielo == null)
+        {
+            Transform tBloque = transform.Find("bloqueHielo");
+            if (tBloque != null) bloqueHielo = tBloque.gameObject;
+        }
+        if (bloqueHielo != null)
+        {
+            offsetBloqueHielo = bloqueHielo.transform.position - transform.position;
+            escalaOriginalBloqueX = bloqueHielo.transform.localScale.x;
+            bloqueHielo.SetActive(false); // Desactivado antes de GetComponentsInChildren para excluirlo de todosLosSprites
+        }
 
         desvioCamino = new Vector3(Random.Range(-0.1f, 0.1f), Random.Range(-0.2f, 0.2f), 0f);
 
@@ -176,6 +196,22 @@ public class codigoExamen : MonoBehaviour
             escalaBarra.x = mirandoAtras ? -escalaOriginalBarraX : escalaOriginalBarraX;
             canvasBarraVida.transform.localScale = escalaBarra;
         }
+
+        if (bloqueHielo != null)
+        {
+            Vector3 escalaBloque = bloqueHielo.transform.localScale;
+            escalaBloque.x = mirandoAtras ? -escalaOriginalBloqueX : escalaOriginalBloqueX;
+            bloqueHielo.transform.localScale = escalaBloque;
+        }
+    }
+
+    private void ActualizarTransformBloqueHielo()
+    {
+        if (bloqueHielo == null || !bloqueHielo.activeSelf) return;
+
+        // Se mantiene siempre recto y clavado en los pies del padre, ignorando su rotación
+        bloqueHielo.transform.rotation = Quaternion.identity;
+        bloqueHielo.transform.position = transform.position + offsetBloqueHielo;
     }
 
     private void EstablecerAnimacionEspecial(bool activa)
@@ -214,8 +250,17 @@ public class codigoExamen : MonoBehaviour
     {
         if (estaMuriendo) return;
 
-        // Gestión del Hielo
-        if (congelado)
+        // Gestión de Congelación Total (Nevera)
+        if (tiempoRestanteCongelacionTotal > 0f)
+        {
+            tiempoRestanteCongelacionTotal -= Time.deltaTime;
+            if (tiempoRestanteCongelacionTotal <= 0f)
+            {
+                TerminarCongelacionTotal();
+            }
+        }
+        // Gestión del Hielo (ralentización): solo descuenta cuando termina la congelación total
+        else if (congelado)
         {
             tiempoRestanteCongelacion -= Time.deltaTime;
             if (tiempoRestanteCongelacion <= 0f)
@@ -233,6 +278,9 @@ public class codigoExamen : MonoBehaviour
             tiempoRestanteAturdimiento -= Time.deltaTime;
             return;
         }
+
+        // Si está con congelación total no puede moverse
+        if (tiempoRestanteCongelacionTotal > 0f) return;
 
         // Se para obligatoriamente durante cualquier animación especial
         if (haciendoAnimacion) return;
@@ -288,7 +336,7 @@ public class codigoExamen : MonoBehaviour
     {
         if (estaMuriendo || esInvisible) return;
 
-        if (!haciendoAnimacion && tiempoRestanteAturdimiento <= 0f)
+        if (!haciendoAnimacion && tiempoRestanteAturdimiento <= 0f && tiempoRestanteCongelacionTotal <= 0f)
         {
             tiempoBalanceo += Time.deltaTime;
             float anguloActual = inclinacionMaxima * Mathf.Sin(tiempoBalanceo * velocidadBalanceo);
@@ -303,6 +351,8 @@ public class codigoExamen : MonoBehaviour
         {
             canvasBarraVida.transform.rotation = Quaternion.identity;
         }
+
+        ActualizarTransformBloqueHielo();
     }
 
     private IEnumerator RutinaCientifico()
@@ -315,7 +365,16 @@ public class codigoExamen : MonoBehaviour
             while (transcurrido < tiempoEspera)
             {
                 if (estaMuriendo) yield break;
-                transcurrido += Time.deltaTime;
+                if (tiempoRestanteCongelacionTotal <= 0f)
+                {
+                    transcurrido += Time.deltaTime;
+                }
+                yield return null;
+            }
+
+            while (tiempoRestanteCongelacionTotal > 0f)
+            {
+                if (estaMuriendo) yield break;
                 yield return null;
             }
 
@@ -340,6 +399,9 @@ public class codigoExamen : MonoBehaviour
                 {
                     yield return null;
                     if (estaMuriendo) yield break;
+
+                    // Si está congelado total, la animación queda pausada exactamente en este frame
+                    if (tiempoRestanteCongelacionTotal > 0f) continue;
 
                     float factorVel = congelado ? 0.6f : 1f;
                     progreso += (Time.deltaTime * factorVel) / duracionAnim;
@@ -388,6 +450,9 @@ public class codigoExamen : MonoBehaviour
                     yield return null;
                     if (estaMuriendo) yield break;
 
+                    // Si está congelado total, la animación queda pausada exactamente en este frame
+                    if (tiempoRestanteCongelacionTotal > 0f) continue;
+
                     float factorVel = congelado ? 0.6f : 1f;
                     progreso -= (Time.deltaTime * factorVel) / duracionAnim;
 
@@ -435,6 +500,11 @@ public class codigoExamen : MonoBehaviour
         {
             bool debeMostrarBarra = visible && (vida < vidaMaxima) && (vida > 0f);
             canvasBarraVida.SetActive(debeMostrarBarra);
+        }
+
+        if (!visible && bloqueHielo != null)
+        {
+            bloqueHielo.SetActive(false);
         }
 
         if (particulasHielo != null)
@@ -525,6 +595,28 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
+    private void InstanciarParticulasRomperHielo(Vector3 posicion)
+    {
+        if (prefabParticulasRomperHielo == null) return;
+
+        GameObject efecto = Instantiate(prefabParticulasRomperHielo, posicion, Quaternion.identity);
+        ParticleSystem[] sistemas = efecto.GetComponentsInChildren<ParticleSystem>();
+
+        float tiempoDestruccion = 2f;
+        if (sistemas.Length > 0)
+        {
+            tiempoDestruccion = 0f;
+            foreach (ParticleSystem ps in sistemas)
+            {
+                ps.Play();
+                float duracion = ps.main.duration + ps.main.startLifetime.constantMax + 0.5f;
+                if (duracion > tiempoDestruccion) tiempoDestruccion = duracion;
+            }
+        }
+
+        Destroy(efecto, tiempoDestruccion);
+    }
+
     private void ReproducirSonidoTeleport()
     {
         if (MenuPrincipal.instancia == null && sonidoTeleport != null)
@@ -549,10 +641,41 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    public void AplicarCongelacion()
+    public void AplicarCongelacionTotal(float duracion)
     {
-        // El enemigo Escudo es inmune tanto al impacto directo como al área de hielo
-        if (estaMuriendo || esInvisible || esEscudo) return;
+        if (estaMuriendo || esInvisible) return;
+
+        // Aplica el efecto ralentizado habitual a todos los exámenes, incluyendo al Escudo
+        AplicarCongelacion(true);
+
+        if (duracion > tiempoRestanteCongelacionTotal)
+        {
+            tiempoRestanteCongelacionTotal = duracion;
+        }
+
+        if (bloqueHielo != null)
+        {
+            if (!bloqueHielo.activeSelf) bloqueHielo.SetActive(true);
+            ActualizarTransformBloqueHielo();
+        }
+    }
+
+    private void TerminarCongelacionTotal()
+    {
+        tiempoRestanteCongelacionTotal = 0f;
+
+        if (bloqueHielo != null && bloqueHielo.activeSelf)
+        {
+            Vector3 posEfecto = bloqueHielo.transform.position;
+            bloqueHielo.SetActive(false);
+            InstanciarParticulasRomperHielo(posEfecto);
+        }
+    }
+
+    public void AplicarCongelacion(bool ignorarEscudo = false)
+    {
+        // El enemigo Escudo es inmune al hielo normal, pero la Nevera sí puede ralentizarlo/congelarlo
+        if (estaMuriendo || esInvisible || (esEscudo && !ignorarEscudo)) return;
 
         tiempoRestanteCongelacion = 8f; 
 
@@ -623,6 +746,12 @@ public class codigoExamen : MonoBehaviour
         {
             estaMuriendo = true;
             gameObject.tag = "Untagged";
+
+            // Si muere mientras estaba en congelación total, rompe/oculta el bloque de hielo
+            if (tiempoRestanteCongelacionTotal > 0f || (bloqueHielo != null && bloqueHielo.activeSelf))
+            {
+                TerminarCongelacionTotal();
+            }
 
             if (todosLosColliders != null)
             {
