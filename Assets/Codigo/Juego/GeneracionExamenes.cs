@@ -15,7 +15,12 @@ public class generacionExamenes : MonoBehaviour
     [Header("Aparición y Ruta")]
     public float posX_Aparicion = -8.5f;
     public float posY_Aparicion = 0.2f;
-    public EdgeCollider2D rutaCamino;
+    [Header("Rutas de los niveles")]
+    public EdgeCollider2D rutaNivel1;
+    public EdgeCollider2D rutaNivel2;
+    public EdgeCollider2D rutaNivel3;
+
+    //private EdgeCollider2D rutaCamino;
 
     [Header("Interfaz de oleadas")]
     public GameObject panelOleadas;
@@ -510,9 +515,24 @@ public class generacionExamenes : MonoBehaviour
         {
             script.AsignarGenerador(this);
 
-            if (rutaCamino != null)
+            EdgeCollider2D rutaSeleccionada = rutaNivel1;
+
+            if (MenuPrincipal.nivelElegido == 2)
             {
-                script.AsignarRuta(rutaCamino);
+                rutaSeleccionada = rutaNivel2;
+            }
+            else if (MenuPrincipal.nivelElegido >= 3)
+            {
+                rutaSeleccionada = rutaNivel3;
+            }
+
+            if (rutaSeleccionada != null)
+            {
+                script.AsignarRuta(rutaSeleccionada);
+            }
+            else
+            {
+                Debug.LogError("No se ha asignado la ruta del nivel " + MenuPrincipal.nivelElegido);
             }
 
             if (velocidadForzada > 0f)

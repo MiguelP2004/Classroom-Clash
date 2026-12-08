@@ -30,6 +30,7 @@ public class ControladorCursor : MonoBehaviour
     private EventSystem ultimoEventSystem;
     private PointerEventData datosPuntero;
     private readonly List<RaycastResult> resultadosRaycast = new List<RaycastResult>();
+    private bool estaSobreTrofeo;
 
     void Awake()
     {
@@ -55,10 +56,10 @@ public class ControladorCursor : MonoBehaviour
         if (pausadoAhora != estaPausado)
         {
             estaPausado = pausadoAhora;
-            ActualizarCursor();
         }
 
         DetectarCursorSobreBoton();
+        ActualizarCursor();
     }
 
     void OnApplicationFocus(bool tieneFoco)
@@ -94,45 +95,56 @@ public class ControladorCursor : MonoBehaviour
 
     private void DetectarCursorSobreBoton()
     {
-        if (EventSystem.current == null || Mouse.current == null)
+        estaSobreBoton = false;
+        estaSobreTrofeo = false;
+
+        // Detectar botones
+        if (EventSystem.current != null)
         {
-            if (estaSobreBoton) SalirBoton();
-            return;
-        }
+            PointerEventData pointerData =
+                new PointerEventData(EventSystem.current);
 
-        if (datosPuntero == null || ultimoEventSystem != EventSystem.current)
-        {
-            ultimoEventSystem = EventSystem.current;
-            datosPuntero = new PointerEventData(ultimoEventSystem);
-        }
+            pointerData.position = Input.mousePosition;
 
-        datosPuntero.position = Mouse.current.position.ReadValue();
-        resultadosRaycast.Clear();
-        EventSystem.current.RaycastAll(datosPuntero, resultadosRaycast);
+            List<RaycastResult> resultados =
+                new List<RaycastResult>();
 
-        bool sobreBotonAhora = false;
+            EventSystem.current.RaycastAll(pointerData, resultados);
 
-        if (resultadosRaycast.Count > 0 && resultadosRaycast[0].module is GraphicRaycaster)
-        {
-            GameObject objetoTope = resultadosRaycast[0].gameObject;
-            if (objetoTope != null)
+            foreach (RaycastResult resultado in resultados)
             {
-                Selectable selectable = objetoTope.GetComponentInParent<Selectable>();
-                if (selectable != null && selectable.gameObject.activeInHierarchy)
+                if (resultado.gameObject.GetComponentInParent<Selectable>() != null ||
+                    resultado.gameObject.GetComponentInParent<IPointerClickHandler>() != null)
                 {
-                    sobreBotonAhora = true;
-                }
-                else if (objetoTope.GetComponentInParent<IPointerClickHandler>() != null)
-                {
-                    sobreBotonAhora = true;
+                    estaSobreBoton = true;
+                    break;
                 }
             }
         }
 
-        if (sobreBotonAhora != estaSobreBoton)
+        // Detectar el trofeo
+        if (Camera.main != null)
         {
-            if (sobreBotonAhora) EntrarBoton();
-            else SalirBoton();
+            Vector3 posicionRaton = Input.mousePosition;
+
+            Ray rayo = Camera.main.ScreenPointToRay(posicionRaton);
+
+            RaycastHit2D[] impactos = Physics2D.GetRayIntersectionAll(rayo);
+
+            foreach (RaycastHit2D impacto in impactos)
+            {
+                if (impacto.collider != null)
+                {
+                    Transform objetoDetectado = impacto.collider.transform;
+
+                    if (objetoDetectado.CompareTag("Tag 2 Trofeo") ||
+                        objetoDetectado.root.CompareTag("Tag 2 Trofeo"))
+                    {
+                        estaSobreTrofeo = true;
+                        break;
+                    }
+                }
+            }
         }
     }
 
@@ -154,7 +166,7 @@ public class ControladorCursor : MonoBehaviour
         {
             AplicarCursor(cursorMano);
         }
-        else if (esEscenaJuego && !estaSobreBoton)
+        else if (esEscenaJuego && !estaSobreBoton && !estaSobreTrofeo)
         {
             AplicarCursor(cursorJuego);
         }

@@ -17,7 +17,12 @@ public class GestorColocacion : MonoBehaviour
     public int costeAlumno1 = 20;
 
     [Header("Restricción de Camino")]
-    public Collider2D colliderCamino;
+    public Collider2D caminoNivel1;
+    public Collider2D caminoNivel2;
+    public Collider2D caminoNivel3;
+
+    private Collider2D colliderCaminoActual;
+
     public float radioOcupacionAlumno = 0.35f;
 
     private ModoGestor modoActual = ModoGestor.Nada;
@@ -36,6 +41,24 @@ public class GestorColocacion : MonoBehaviour
     void Awake()
     {
         if (instancia == null) instancia = this;
+
+        if (MenuPrincipal.nivelElegido <= 1)
+        {
+            colliderCaminoActual = caminoNivel1;
+        }
+        else if (MenuPrincipal.nivelElegido == 2)
+        {
+            colliderCaminoActual = caminoNivel2;
+        }
+        else
+        {
+            colliderCaminoActual = caminoNivel3;
+        }
+
+        if (colliderCaminoActual == null)
+        {
+            Debug.LogError("No se ha asignado el collider del camino para este nivel.");
+        }
     }
 
     public bool EstaOcupado()
@@ -102,13 +125,13 @@ public class GestorColocacion : MonoBehaviour
         // La bomba y la nevera SOLO se pueden plantar directamente sobre el camino
         if (colocandoBomba || colocandoNevera)
         {
-            if (colliderCamino == null) return false;
-            return colliderCamino.OverlapPoint(posicion);
+            if (colliderCaminoActual == null) return false;
+            return colliderCaminoActual.OverlapPoint(posicion);
         }
 
-        if (colliderCamino != null)
+        if (colliderCaminoActual != null)
         {
-            Vector2 puntoMasCercano = colliderCamino.ClosestPoint(posicion);
+            Vector2 puntoMasCercano = colliderCaminoActual.ClosestPoint(posicion);
             if (Vector2.Distance(posicion, puntoMasCercano) < radioOcupacionAlumno)
             {
                 return false;
