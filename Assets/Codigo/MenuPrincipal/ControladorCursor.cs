@@ -182,17 +182,11 @@ public class ControladorCursor : MonoBehaviour
 
         bool usandoCursorJuego = (cursor == cursorJuego);
 
-        int tamano = usandoCursorJuego
-            ? tamanoCursorJuego
-            : tamanoCursor;
+        int tamano = usandoCursorJuego ? tamanoCursorJuego : tamanoCursor;
 
-        Vector2 puntoClick = usandoCursorJuego
-            ? puntoClickJuego
-            : puntoClickRelativo;
+        Vector2 puntoClick = usandoCursorJuego ? puntoClickJuego : puntoClickRelativo;
 
-        float opacidad = usandoCursorJuego
-            ? opacidadCursorJuego
-            : 1f;
+        float opacidad = usandoCursorJuego ? opacidadCursorJuego : 1f;
 
         if (cursorActual != cursor || texturaFinal == null || !Mathf.Approximately(opacidadActual, opacidad))
         {
