@@ -11,6 +11,11 @@ public class CodigoProfe : MonoBehaviour
     public GameObject proyectilPrefab;
     public float cadenciaFuego = 0.5f;
 
+    [Header("Posición según el nivel")]
+    public Vector3 posicionNivel1;
+    public Vector3 posicionNivel2;
+    public Vector3 posicionNivel3;
+
     [Header("Mejora x2")]
     public Sprite spriteMejorado; 
     public GameObject prefabFlechaMejora;
@@ -51,6 +56,24 @@ public class CodigoProfe : MonoBehaviour
 
     void Start()
     {
+        switch (MenuPrincipal.nivelElegido)
+        {
+            case 1:
+                transform.position = posicionNivel1;
+                break;
+
+            case 2:
+                transform.position = posicionNivel2;
+                break;
+
+            case 3:
+                transform.position = posicionNivel3;
+                break;
+
+            default:
+                transform.position = posicionNivel1;
+                break;
+        }
         posicionOriginal = transform.position;
         escalaOriginal = transform.localScale;
         miSpriteRenderer = GetComponent<SpriteRenderer>();

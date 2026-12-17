@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class GestorFondosNivel : MonoBehaviour
 {
+    [Header("Escenario por Nivel")]
     public GameObject fondoNivel1;
     public GameObject fondoNivel2;
     public GameObject fondoNivel3;
@@ -21,18 +22,27 @@ public class GestorFondosNivel : MonoBehaviour
         switch (MenuPrincipal.nivelElegido)
         {
             case 1:
-                fondoNivel1.SetActive(true);
+                ActivarEscenario(fondoNivel1);
                 break;
+
             case 2:
-                fondoNivel2.SetActive(true);
+                ActivarEscenario(fondoNivel2);
                 break;
+
             case 3:
-                fondoNivel3.SetActive(true);
+                ActivarEscenario(fondoNivel3);
                 break;
+
             default:
-                fondoNivel1.SetActive(true);
-                Debug.LogWarning("Nivel no reconocido. Se activa el fondo del nivel 1.");
+                ActivarEscenario(fondoNivel1);
+                Debug.LogWarning("Nivel no reconocido. Se activa el nivel 1.");
                 break;
         }
+    }
+
+    private void ActivarEscenario(GameObject escenario)
+    {
+        if (escenario != null)
+            escenario.SetActive(true);
     }
 }
