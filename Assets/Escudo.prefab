@@ -4999,6 +4999,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: 3
+  offsetY: 0
   ignorarEjeY: 1
 --- !u!1 &2882683708302377588
 GameObject:
@@ -5116,6 +5117,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: 1.5
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!1 &3475319479728349559
 GameObject:
@@ -5397,7 +5399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::codigoExamen
   vida: 30
-  velocidad: 0.75
+  velocidad: 0.7
   energiaRecibida: 10
   restarVidas: 2
   canvasBarraVida: {fileID: 2882683708302377588}
@@ -5406,8 +5408,6 @@ MonoBehaviour:
   colorVidaVacio: {r: 1, g: 0, b: 0, a: 1}
   inclinacionMaxima: 5
   velocidadBalanceo: 2
-  duracionGolpe: 0.15
-  tiempoDesvanecer: 0.5
   particulasHielo: {fileID: 313485168567640525}
   sonidoCongelacion: {fileID: 8300000, guid: f5e701be3e48b184c96c0ace8e85bff3, type: 3}
   bloqueHielo: {fileID: 3475319479728349559}
@@ -5416,6 +5416,11 @@ MonoBehaviour:
   prefabParticulasTeleport: {fileID: 0}
   sonidoTeleport: {fileID: 0}
   esEscudo: 1
+  esGigante: 0
+  offsetAlturaCamino: 0
+  sonidoAparicionGigante: {fileID: 0}
+  sonidoInicioGolpeGigante: {fileID: 0}
+  sonidoImpactoGolpeGigante: {fileID: 0}
   esInvisible: 0
   prefabSombra: {fileID: 618877210029439292, guid: f9ba77707a29c2b45a8d359edeba7bb2, type: 3}
   distanciaRecorrida: 0
@@ -5478,6 +5483,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: 1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!210 &-7993125269938713588
 SortingGroup:

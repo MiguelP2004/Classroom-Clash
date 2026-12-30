@@ -9,7 +9,7 @@ public class EfectoBoton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public static EfectoBoton ultimoNivelSeleccionado;
 
     [Header("Configuración")]
-    public int coste = 20;
+    public int coste = 0;
     public bool esMenu = false; 
     public int nivelAparece = 1;
     
@@ -34,6 +34,7 @@ public class EfectoBoton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     [Header("Cooldown")]
     public float tiempoCooldown = 5f;
+    public float cooldownInicial = 0f;
     public Image imagenCooldown; 
     
     private bool ratonEncima = false;
@@ -41,6 +42,7 @@ public class EfectoBoton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     
     private bool enCooldown = false;
     private float temporizador = 0f;
+    private float duracionCooldownActual = 1f;
     private Button miBoton;
     private Image miImagenBase;
     private TextMeshProUGUI miTextoHijo;
@@ -79,6 +81,11 @@ public class EfectoBoton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         transform.localScale = new Vector3(tamañoNormal, tamañoNormal, 0f);
         VerificarVisibilidadEnPartida();
         VerificarBloqueoNivel();
+
+        if (gameObject.activeSelf && !esMenu && !esNivel && !esBotonEmpezar && MenuPrincipal.instancia == null && cooldownInicial > 0f)
+        {
+            IniciarCooldownConDuracion(cooldownInicial);
+        }
     }
 
     void OnEnable()
@@ -131,7 +138,7 @@ public class EfectoBoton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         if (esNivel)
         {
-            int progresoActual = Mathf.Max(2, PlayerPrefs.GetInt("NivelActual", 2));
+            int progresoActual = Mathf.Max(4, PlayerPrefs.GetInt("NivelActual", 4));
             nivelBloqueado = (numeroDeNivel > progresoActual);
             bool nivelSuperado = (progresoActual > numeroDeNivel);
 
@@ -220,13 +227,21 @@ public class EfectoBoton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         }
         else if (enCooldown)
         {
-            temporizador -= Time.deltaTime;
-            
-            if (imagenCooldown != null) imagenCooldown.fillAmount = temporizador / tiempoCooldown;
+            if (!bloqueadoPorPausa && !bloqueadoPorTransicion && !bloqueadoPorTutorial)
+            {
+                temporizador -= Time.deltaTime;
+            }
+
+            float duracionSegura = Mathf.Max(0.01f, duracionCooldownActual);
+            if (imagenCooldown != null) imagenCooldown.fillAmount = Mathf.Clamp01(temporizador / duracionSegura);
             colorEstado = new Color(0.8f, 0.8f, 0.8f, 1f);
             if (miBoton != null) miBoton.interactable = false;
 
-            if (temporizador <= 0f) enCooldown = false;
+            if (temporizador <= 0f)
+            {
+                enCooldown = false;
+                if (imagenCooldown != null) imagenCooldown.fillAmount = 0f;
+            }
         }
         else 
         {
@@ -346,8 +361,16 @@ public class EfectoBoton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public void IniciarCooldown()
     {
+        IniciarCooldownConDuracion(tiempoCooldown);
+    }
+
+    public void IniciarCooldownConDuracion(float duracion)
+    {
+        if (duracion <= 0f) return;
+
         enCooldown = true;
-        temporizador = tiempoCooldown;
+        duracionCooldownActual = duracion;
+        temporizador = duracion;
         
         if (miBoton != null) miBoton.interactable = false; 
         if (imagenCooldown != null) imagenCooldown.fillAmount = 1f; 

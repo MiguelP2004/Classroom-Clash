@@ -9,6 +9,7 @@ public class generacionExamenes : MonoBehaviour
     public GameObject examenVeloz;
     public GameObject examenCientifico;
     public GameObject examenEscudo;
+    public GameObject examenGigante;
     [HideInInspector] public bool generacionActiva = false;
     [HideInInspector] public float reduccionEnergia = 0f;
 
@@ -87,9 +88,13 @@ public class generacionExamenes : MonoBehaviour
         {
             yield return StartCoroutine(GenerarOleadasNivel2());
         }
-        else
+        else if (MenuPrincipal.nivelElegido == 3)
         {
             yield return StartCoroutine(GenerarOleadasNivel3());
+        }
+        else
+        {
+            yield return StartCoroutine(GenerarOleadasNivel4());
         }
     }
 
@@ -343,6 +348,207 @@ public class generacionExamenes : MonoBehaviour
         yield return StartCoroutine(FinalizarNivelConVictoria());
     }
 
+    private IEnumerator GenerarOleadasNivel4()
+    {
+        const int totalOleadas = 8;
+
+        for (int oleada = 1; oleada <= totalOleadas; oleada++)
+        {
+            yield return StartCoroutine(PrepararInicioOleada(oleada, totalOleadas));
+
+            switch (oleada)
+            {
+                case 1:
+                    reduccionEnergia = 0f;
+                    yield return StartCoroutine(GenerarRachaOrganica(examenBasico, 5, 0.85f));
+                    yield return new WaitForSeconds(2.0f);
+                    yield return StartCoroutine(GenerarAlternado(examenBasico, examenPesado, 6, 0.80f));
+                    break;
+
+                case 2:
+                    // Veloces y Científicos entran ya en la oleada 2
+                    reduccionEnergia = 0f;
+                    yield return StartCoroutine(GenerarAlternado(examenPesado, examenBasico, 6, 0.66f));
+                    yield return new WaitForSeconds(1.8f);
+                    yield return StartCoroutine(GenerarRachaOrganica(examenVeloz, 6, 0.38f));
+                    yield return new WaitForSeconds(1.6f);
+                    yield return StartCoroutine(GenerarRachaOrganica(examenCientifico, 3, 0.72f));
+                    yield return new WaitForSeconds(1.5f);
+                    yield return StartCoroutine(GenerarMezclaPonderada(
+                        new[] { examenBasico, examenPesado, examenVeloz, examenCientifico },
+                        new[] { 0.30f, 0.30f, 0.25f, 0.15f }, 8, 0.56f));
+                    break;
+
+                case 3:
+                    // Escudos entran en la oleada 3 (exactamente 3 en toda la oleada)
+                    reduccionEnergia = 0f;
+                    yield return StartCoroutine(GenerarEscoltaMixta(
+                        examenEscudo, 1,
+                        new[] { examenBasico, examenPesado },
+                        new[] { 0.55f, 0.45f }, 6, 0.60f, 0.65f, 0.48f));
+
+                    yield return new WaitForSeconds(1.8f);
+                    yield return StartCoroutine(GenerarRachaOrganica(examenVeloz, 6, 0.36f));
+
+                    yield return new WaitForSeconds(1.4f);
+                    yield return StartCoroutine(GenerarAlternado(examenPesado, examenCientifico, 6, 0.60f));
+
+                    yield return new WaitForSeconds(1.7f);
+                    yield return StartCoroutine(GenerarEscoltaMixta(
+                        examenEscudo, 2,
+                        new[] { examenBasico, examenPesado, examenVeloz, examenCientifico },
+                        new[] { 0.25f, 0.28f, 0.27f, 0.20f }, 8, 0.65f, 0.60f, 0.48f));
+                    break;
+
+                case 4:
+                    // Presentación del Gigante: 1 solo -> 9s de margen -> resto de oleada -> 1 Gigante al final
+                    reduccionEnergia = 0.10f;
+
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(9f);
+
+                    yield return StartCoroutine(GenerarEscoltaMixta(
+                        examenEscudo, 2,
+                        new[] { examenBasico, examenPesado, examenVeloz },
+                        new[] { 0.30f, 0.40f, 0.30f }, 7, 0.58f, 0.65f, 0.46f));
+
+                    yield return new WaitForSeconds(1.8f);
+                    yield return StartCoroutine(GenerarAlternado(examenCientifico, examenVeloz, 8, 0.42f));
+
+                    yield return new WaitForSeconds(1.7f);
+                    yield return StartCoroutine(GenerarEscoltaMixta(
+                        examenEscudo, 2,
+                        new[] { examenPesado, examenCientifico, examenBasico },
+                        new[] { 0.35f, 0.35f, 0.30f }, 7, 0.55f, 0.60f, 0.46f));
+
+                    yield return new WaitForSeconds(1.8f);
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    break;
+
+                case 5:
+                    // Gigantes ya integrados con el resto de la oleada (2 Gigantes)
+                    reduccionEnergia = 0.20f;
+
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(1.1f);
+                    yield return StartCoroutine(GenerarMezclaPonderada(
+                        new[] { examenBasico, examenPesado, examenVeloz, examenCientifico },
+                        new[] { 0.20f, 0.32f, 0.28f, 0.20f }, 8, 0.46f));
+
+                    yield return new WaitForSeconds(1.8f);
+                    yield return StartCoroutine(GenerarEscoltaPura(examenEscudo, 3, examenCientifico, 5, 0.50f, 0.60f, 0.50f));
+
+                    yield return new WaitForSeconds(1.6f);
+                    GameObject acompanante5 = (Random.value < 0.5f) ? examenPesado : examenVeloz;
+                    yield return StartCoroutine(GenerarAlternado(examenEscudo, acompanante5, 8, 0.45f));
+
+                    yield return new WaitForSeconds(1.7f);
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(1.0f);
+                    yield return StartCoroutine(GenerarEscoltaMixta(
+                        examenEscudo, 2,
+                        new[] { examenPesado, examenVeloz, examenCientifico },
+                        new[] { 0.32f, 0.36f, 0.32f }, 8, 0.48f, 0.55f, 0.38f));
+                    break;
+
+                case 6:
+                    // 3 Gigantes bien espaciados
+                    reduccionEnergia = 0.25f;
+
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(1.0f);
+                    yield return StartCoroutine(GenerarEscoltaMixta(
+                        examenEscudo, 2,
+                        new[] { examenVeloz, examenCientifico, examenPesado },
+                        new[] { 0.38f, 0.34f, 0.28f }, 9, 0.46f, 0.55f, 0.36f));
+
+                    yield return new WaitForSeconds(2.0f);
+
+                    yield return StartCoroutine(GenerarAlternado(examenEscudo, examenPesado, 8, 0.44f));
+                    yield return new WaitForSeconds(1.0f);
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(0.9f);
+                    yield return StartCoroutine(GenerarAlternado(examenCientifico, examenVeloz, 8, 0.35f));
+
+                    yield return new WaitForSeconds(2.0f);
+
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(0.9f);
+                    yield return StartCoroutine(GenerarEscoltaMixta(
+                        examenEscudo, 3,
+                        new[] { examenBasico, examenPesado, examenVeloz, examenCientifico },
+                        new[] { 0.15f, 0.28f, 0.30f, 0.27f }, 10, 0.44f, 0.55f, 0.34f));
+                    break;
+
+                case 7:
+                    // 3 Gigantes con presión alta de Escudos y Veloces
+                    reduccionEnergia = 0.30f;
+
+                    yield return StartCoroutine(GenerarEscoltaMixta(
+                        examenEscudo, 3,
+                        new[] { examenPesado, examenCientifico, examenVeloz },
+                        new[] { 0.34f, 0.34f, 0.32f }, 10, 0.42f, 0.55f, 0.34f));
+                    yield return new WaitForSeconds(1.2f);
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(0.8f);
+                    yield return StartCoroutine(GenerarRachaOrganica(examenVeloz, 8, 0.27f));
+
+                    yield return new WaitForSeconds(2.0f);
+
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(0.9f);
+                    yield return StartCoroutine(GenerarAlternado(examenEscudo, examenCientifico, 10, 0.38f));
+
+                    yield return new WaitForSeconds(1.6f);
+
+                    yield return StartCoroutine(GenerarEscoltaPura(examenEscudo, 3, examenPesado, 7, 0.42f, 0.50f, 0.38f));
+                    yield return new WaitForSeconds(1.0f);
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(0.8f);
+                    yield return StartCoroutine(GenerarMezclaPonderada(
+                        new[] { examenBasico, examenPesado, examenVeloz, examenCientifico, examenEscudo },
+                        new[] { 0.10f, 0.26f, 0.28f, 0.24f, 0.12f }, 14, 0.32f));
+                    break;
+
+                case 8:
+                    // Oleada final: 4 Gigantes
+                    reduccionEnergia = 0.30f;
+
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(1.0f);
+                    yield return StartCoroutine(GenerarEscoltaMixta(
+                        examenEscudo, 3,
+                        new[] { examenPesado, examenCientifico, examenBasico },
+                        new[] { 0.42f, 0.38f, 0.20f }, 11, 0.40f, 0.55f, 0.34f));
+
+                    yield return new WaitForSeconds(2.0f);
+
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(0.8f);
+                    yield return StartCoroutine(GenerarEscoltaPura(examenEscudo, 3, examenVeloz, 10, 0.38f, 0.45f, 0.25f));
+                    yield return new WaitForSeconds(1.3f);
+                    yield return StartCoroutine(GenerarAlternado(examenEscudo, examenCientifico, 10, 0.38f));
+
+                    yield return new WaitForSeconds(2.2f);
+
+                    // Cierre épico: 2 Gigantes escalonados + avalancha final
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(3.0f);
+                    GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
+                    yield return new WaitForSeconds(1.0f);
+                    yield return StartCoroutine(GenerarEscoltaMixta(
+                        examenEscudo, 4,
+                        new[] { examenPesado, examenVeloz, examenCientifico, examenEscudo, examenBasico },
+                        new[] { 0.26f, 0.26f, 0.26f, 0.14f, 0.08f }, 20, 0.38f, 0.50f, 0.29f));
+                    break;
+            }
+
+            yield return StartCoroutine(EsperarFinOleada());
+        }
+
+        yield return StartCoroutine(FinalizarNivelConVictoria());
+    }
+
     private IEnumerator PrepararInicioOleada(int oleada, int totalOleadas)
     {
         if (textoOleada != null)
@@ -521,7 +727,7 @@ public class generacionExamenes : MonoBehaviour
             {
                 rutaSeleccionada = rutaNivel2;
             }
-            else if (MenuPrincipal.nivelElegido >= 3)
+            else if (MenuPrincipal.nivelElegido == 3)
             {
                 rutaSeleccionada = rutaNivel3;
             }

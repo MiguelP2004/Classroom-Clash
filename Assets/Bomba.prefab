@@ -4924,7 +4924,6 @@ GameObject:
   - component: {fileID: 4291482824124201970}
   - component: {fileID: 1561439698371988768}
   - component: {fileID: 5399467028895343241}
-  - component: {fileID: 2434055907949599702}
   m_Layer: 0
   m_Name: Bomba
   m_TagString: Untagged
@@ -5208,19 +5207,6 @@ MonoBehaviour:
   explosion: {fileID: 8300000, guid: 28502bb2ca5906e4f9fa98f4bbc8e5b3, type: 3}
   tiktak: {fileID: 8300000, guid: e069c81a56db7fb4cba323091b70deb0, type: 3}
   estaColocada: 0
---- !u!210 &2434055907949599702
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1783917996244953036}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_SortAtRoot: 0
-  m_Sort3DAs2D: 0
 --- !u!1 &3016297526736484374
 GameObject:
   m_ObjectHideFlags: 0

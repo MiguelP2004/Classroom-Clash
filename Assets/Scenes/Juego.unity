@@ -186,6 +186,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 0
+  cooldownInicial: 0
   imagenCooldown: {fileID: 0}
 --- !u!114 &9045587
 MonoBehaviour:
@@ -327,8 +328,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -82.7}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -78.85}
+  m_SizeDelta: {x: 0, y: 7.699997}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &42100743
 MonoBehaviour:
@@ -377,8 +378,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -496,6 +497,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 0
+  cooldownInicial: 0
   imagenCooldown: {fileID: 0}
 --- !u!114 &113873829
 MonoBehaviour:
@@ -775,6 +777,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -4
+  offsetY: 0
   ignorarEjeY: 1
 --- !u!212 &118624234
 SpriteRenderer:
@@ -1120,6 +1123,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &161599739
 BoxCollider2D:
@@ -1290,6 +1294,7 @@ MonoBehaviour:
   examenVeloz: {fileID: 5661411276649858762, guid: 09deac0411fee6f44b71e9ed88ba2956, type: 3}
   examenCientifico: {fileID: 5661411276649858762, guid: 1c4937e842412a842a00bd63262979bd, type: 3}
   examenEscudo: {fileID: 5661411276649858762, guid: 1c405aa293fbdad45abb5feaa8b8844f, type: 3}
+  examenGigante: {fileID: 5661411276649858762, guid: 68500856f201c8d4d89ace904f92b250, type: 3}
   generacionActiva: 0
   reduccionEnergia: 0
   posX_Aparicion: -14.6
@@ -1347,6 +1352,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &222279567
 BoxCollider2D:
@@ -1589,6 +1595,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &257265834
 BoxCollider2D:
@@ -1695,6 +1702,183 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &284555463
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 284555464}
+  - component: {fileID: 284555469}
+  - component: {fileID: 284555468}
+  - component: {fileID: 284555467}
+  - component: {fileID: 284555466}
+  - component: {fileID: 284555465}
+  m_Layer: 5
+  m_Name: Extintor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &284555464
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 284555463}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1833968387}
+  - {fileID: 770074345}
+  m_Father: {fileID: 1170872420}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 200, y: -430}
+  m_SizeDelta: {x: 118, y: 111}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &284555465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 284555463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fdbd798e3fdf9e4ba34c3d3ca85c191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambiarCursorBoton
+--- !u!114 &284555466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 284555463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4b593d7f0a4319459100c1e4db0be1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EfectoBoton
+  coste: 55
+  esMenu: 0
+  nivelAparece: 4
+  esNivel: 0
+  numeroDeNivel: 1
+  esBotonEmpezar: 0
+  spriteNivelCompletado: {fileID: 0}
+  spriteNivelCompletadoIlu: {fileID: 0}
+  sonidoBoton: {fileID: 0}
+  sonidoError: {fileID: 8300000, guid: f7e415fc8bc223840bfe892e256d284e, type: 3}
+  beep: {fileID: 0}
+  bloqueadoPorTutorial: 0
+  forzadoActivo: 0
+  compradoPermanente: 0
+  tiempoCooldown: 10
+  cooldownInicial: 0
+  imagenCooldown: {fileID: 770074346}
+--- !u!114 &284555467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 284555463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 2
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 2422545073841345946, guid: 0c03a2c2fa75c774cbcee8befb48e763, type: 3}
+    m_PressedSprite: {fileID: 2422545073841345946, guid: 0c03a2c2fa75c774cbcee8befb48e763, type: 3}
+    m_SelectedSprite: {fileID: 2422545073841345946, guid: 0c03a2c2fa75c774cbcee8befb48e763, type: 3}
+    m_DisabledSprite: {fileID: 5916746377382686356, guid: cd65e212519303944aa22ce7e13e73bb, type: 3}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 284555468}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1008751281}
+        m_TargetAssemblyTypeName: GestorColocacion, Assembly-CSharp
+        m_MethodName: IniciarColocacion
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 284555466}
+          m_ObjectArgumentAssemblyTypeName: EfectoBoton, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &284555468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 284555463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 5916746377382686356, guid: cd65e212519303944aa22ce7e13e73bb, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &284555469
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 284555463}
+  m_CullTransparentMesh: 1
 --- !u!1 &304479442
 GameObject:
   m_ObjectHideFlags: 0
@@ -1761,6 +1945,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 0
+  cooldownInicial: 0
   imagenCooldown: {fileID: 0}
 --- !u!114 &304479445
 MonoBehaviour:
@@ -2028,6 +2213,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 40
+  cooldownInicial: 40
   imagenCooldown: {fileID: 427575211}
 --- !u!114 &347163564
 MonoBehaviour:
@@ -2232,8 +2418,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -82.7}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -78.85}
+  m_SizeDelta: {x: 0, y: 7.699997}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &427180078
 MonoBehaviour:
@@ -2718,8 +2904,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -82.7}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -78.85}
+  m_SizeDelta: {x: 0, y: 7.699997}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &506241208
 MonoBehaviour:
@@ -2768,8 +2954,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -2888,6 +3074,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 0
+  cooldownInicial: 0
   imagenCooldown: {fileID: 0}
 --- !u!114 &538180242
 MonoBehaviour:
@@ -3300,6 +3487,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &638287158
 BoxCollider2D:
@@ -3665,6 +3853,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -3
+  offsetY: 0
   ignorarEjeY: 1
 --- !u!212 &664047144
 SpriteRenderer:
@@ -3772,6 +3961,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &666248285
 BoxCollider2D:
@@ -4180,6 +4370,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 746618804}
   m_CullTransparentMesh: 1
+--- !u!1 &770074344
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 770074345}
+  - component: {fileID: 770074347}
+  - component: {fileID: 770074346}
+  m_Layer: 5
+  m_Name: Cooldown
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &770074345
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 770074344}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 284555464}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 118, y: 111}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &770074346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 770074344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.6666667}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 5916746377382686356, guid: cd65e212519303944aa22ce7e13e73bb, type: 3}
+  m_Type: 3
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 2
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &770074347
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 770074344}
+  m_CullTransparentMesh: 1
 --- !u!1 &795622266
 GameObject:
   m_ObjectHideFlags: 0
@@ -4219,7 +4484,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -230, y: -430.8}
+  m_AnchoredPosition: {x: -250, y: -430}
   m_SizeDelta: {x: 118, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &795622268
@@ -4249,6 +4514,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 10
+  cooldownInicial: 0
   imagenCooldown: {fileID: 1932407265}
 --- !u!114 &795622269
 MonoBehaviour:
@@ -4481,8 +4747,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -82.7}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -78.85}
+  m_SizeDelta: {x: 0, y: 7.699997}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &816676977
 MonoBehaviour:
@@ -4531,8 +4797,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -4623,7 +4889,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 320, y: -430.8}
+  m_AnchoredPosition: {x: 450, y: -430}
   m_SizeDelta: {x: 118, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &830989766
@@ -4747,6 +5013,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 20
+  cooldownInicial: 0
   imagenCooldown: {fileID: 1010232757}
 --- !u!114 &830989770
 MonoBehaviour:
@@ -5137,6 +5404,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 0
+  cooldownInicial: 0
   imagenCooldown: {fileID: 0}
 --- !u!114 &938603288
 MonoBehaviour:
@@ -5303,6 +5571,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &965372546
 BoxCollider2D:
@@ -5654,6 +5923,7 @@ MonoBehaviour:
   alumnoHieloPrefab: {fileID: 1783917996244953036, guid: b1a8b5ac942e5ab48b01240c6cf6bcfb, type: 3}
   alumnoBoomerangPrefab: {fileID: 1783917996244953036, guid: b2588a07c3713d2469e327561d002f38, type: 3}
   "alumnoCa\xF1onPrefab": {fileID: 1783917996244953036, guid: f5f62efa04028194389b35e1057814fe, type: 3}
+  alumnoExtintorPrefab: {fileID: 1783917996244953036, guid: 4f2404d35f0557d408a0910cf1b5b13b, type: 3}
   bombaPrefab: {fileID: 1783917996244953036, guid: 5ef60919b7da2ba4ea72e2b02387cb54, type: 3}
   neveraPrefab: {fileID: 1783917996244953036, guid: 683ace4e8f648624585cbd8a2f40bb51, type: 3}
   spriteBasura: {fileID: -2468813701931291171, guid: 52de3a69820f8f54bbcc8ff2ac75d45e, type: 3}
@@ -5785,6 +6055,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -5
+  offsetY: 0
   ignorarEjeY: 1
 --- !u!212 &1011905485
 SpriteRenderer:
@@ -5995,7 +6266,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -80, y: -430.8}
+  m_AnchoredPosition: {x: -100, y: -430}
   m_SizeDelta: {x: 118, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1049020639
@@ -6025,6 +6296,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 10
+  cooldownInicial: 0
   imagenCooldown: {fileID: 1075204230}
 --- !u!114 &1049020640
 MonoBehaviour:
@@ -6473,6 +6745,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 0
+  cooldownInicial: 0
   imagenCooldown: {fileID: 0}
 --- !u!114 &1072670966
 MonoBehaviour:
@@ -6687,6 +6960,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &1078388930
 BoxCollider2D:
@@ -11705,6 +11979,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -5
+  offsetY: 0
   ignorarEjeY: 1
 --- !u!212 &1117993205
 SpriteRenderer:
@@ -11907,6 +12182,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 0
+  cooldownInicial: 0
   imagenCooldown: {fileID: 0}
 --- !u!114 &1148615358
 MonoBehaviour:
@@ -12113,6 +12389,7 @@ RectTransform:
   - {fileID: 795622267}
   - {fileID: 1049020638}
   - {fileID: 1813445321}
+  - {fileID: 284555464}
   - {fileID: 830989765}
   - {fileID: 1392868664}
   - {fileID: 1359080967}
@@ -12314,7 +12591,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -380, y: -430.8}
+  m_AnchoredPosition: {x: -400, y: -430}
   m_SizeDelta: {x: 118, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1197180329
@@ -12438,6 +12715,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 10
+  cooldownInicial: 0
   imagenCooldown: {fileID: 965750570}
 --- !u!114 &1197180333
 MonoBehaviour:
@@ -12498,6 +12776,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &1198015708
 BoxCollider2D:
@@ -13254,6 +13533,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 40
+  cooldownInicial: 40
   imagenCooldown: {fileID: 2111632980}
 --- !u!114 &1359080970
 MonoBehaviour:
@@ -13416,6 +13696,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 0
+  cooldownInicial: 0
   imagenCooldown: {fileID: 0}
 --- !u!114 &1360576901
 MonoBehaviour:
@@ -13783,6 +14064,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &1374329507
 BoxCollider2D:
@@ -13923,8 +14205,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000015258789, y: 12.400002}
-  m_SizeDelta: {x: -57.1184, y: -109.4767}
+  m_AnchoredPosition: {x: 0.000045776367, y: 12.400002}
+  m_SizeDelta: {x: -60.9233, y: -109.4767}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1384270822
 MonoBehaviour:
@@ -14065,6 +14347,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: 10
+  offsetY: 0
   ignorarEjeY: 1
 --- !u!212 &1391283889
 SpriteRenderer:
@@ -14252,7 +14535,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 470, y: -430.8}
+  m_AnchoredPosition: {x: 600, y: -430}
   m_SizeDelta: {x: 118, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1392868665
@@ -14376,6 +14659,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 0
+  cooldownInicial: 0
   imagenCooldown: {fileID: 0}
 --- !u!114 &1392868669
 MonoBehaviour:
@@ -14597,26 +14881,27 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: 0}
   m_EdgeRadius: 0.35
   m_Points:
-  - {x: -8.186385, y: 0.16552666}
-  - {x: -7.7560987, y: 0.16527879}
-  - {x: -7.497207, y: 0.16272074}
-  - {x: -7.1891413, y: 0.16454728}
-  - {x: -6.843787, y: 0.17547092}
-  - {x: -6.527328, y: 0.18501058}
-  - {x: -6.134574, y: 0.23957047}
-  - {x: -5.8135004, y: 0.28037804}
-  - {x: -5.4071608, y: 0.30683947}
-  - {x: -5.2173166, y: 0.31710106}
-  - {x: -5.077121, y: 0.29353586}
-  - {x: -4.9596915, y: 0.26974303}
-  - {x: -4.8465834, y: 0.22973967}
-  - {x: -4.6590447, y: 0.10557966}
-  - {x: -4.558728, y: 0.016593741}
-  - {x: -4.5069523, y: -0.060921818}
-  - {x: -4.393433, y: -0.27194095}
-  - {x: -4.379708, y: -0.49810106}
-  - {x: -4.4325533, y: -0.67989266}
-  - {x: -4.5453515, y: -0.8503251}
+  - {x: -8.193123, y: 0.21542357}
+  - {x: -7.668504, y: 0.18191111}
+  - {x: -7.4433026, y: 0.17270014}
+  - {x: -7.1116533, y: 0.18450604}
+  - {x: -6.7662992, y: 0.18877675}
+  - {x: -6.4767923, y: 0.21827517}
+  - {x: -6.0705624, y: 0.27283502}
+  - {x: -5.7023225, y: 0.32029554}
+  - {x: -5.417268, y: 0.33345112}
+  - {x: -5.180257, y: 0.33040687}
+  - {x: -4.999634, y: 0.30018875}
+  - {x: -4.9024177, y: 0.27972242}
+  - {x: -4.775834, y: 0.22973967}
+  - {x: -4.6403575, y: 0.16169271}
+  - {x: -4.554605, y: 0.08894734}
+  - {x: -4.474503, y: -0.036629647}
+  - {x: -4.422727, y: -0.14075685}
+  - {x: -4.374917, y: -0.2682845}
+  - {x: -4.3611917, y: -0.49992925}
+  - {x: -4.443663, y: -0.7073158}
+  - {x: -4.539797, y: -0.85946614}
   - {x: -4.719264, y: -1.083701}
   - {x: -4.797745, y: -1.2421556}
   - {x: -4.817762, y: -1.3874894}
@@ -14784,6 +15069,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -3
+  offsetY: 0
   ignorarEjeY: 1
 --- !u!212 &1419858636
 SpriteRenderer:
@@ -15207,6 +15493,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &1552113955
 BoxCollider2D:
@@ -15484,8 +15771,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -82.7}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -78.85}
+  m_SizeDelta: {x: 0, y: 7.699997}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1560021122
 MonoBehaviour:
@@ -15534,8 +15821,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -16118,6 +16405,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &1769146106
 BoxCollider2D:
@@ -16345,6 +16633,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -5
+  offsetY: 0
   ignorarEjeY: 1
 --- !u!212 &1806792291
 SpriteRenderer:
@@ -16464,7 +16753,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 70, y: -430.8}
+  m_AnchoredPosition: {x: 50, y: -430}
   m_SizeDelta: {x: 118, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1813445322
@@ -16494,6 +16783,7 @@ MonoBehaviour:
   forzadoActivo: 0
   compradoPermanente: 0
   tiempoCooldown: 10
+  cooldownInicial: 0
   imagenCooldown: {fileID: 1210142439}
 --- !u!114 &1813445323
 MonoBehaviour:
@@ -16601,6 +16891,143 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fdbd798e3fdf9e4ba34c3d3ca85c191, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CambiarCursorBoton
+--- !u!1 &1833968386
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1833968387}
+  - component: {fileID: 1833968389}
+  - component: {fileID: 1833968388}
+  m_Layer: 5
+  m_Name: Texto
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1833968387
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833968386}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 284555464}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -78.85}
+  m_SizeDelta: {x: 0, y: 7.699997}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1833968388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833968386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 55
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 6015cbcffa3e7a44da88a8aacb8c3c49, type: 2}
+  m_sharedMaterial: {fileID: 7911857864314645245, guid: 6015cbcffa3e7a44da88a8aacb8c3c49, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 30
+  m_fontSizeBase: 30
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 0
+  m_fontSizeMax: 0
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1833968389
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833968386}
+  m_CullTransparentMesh: 1
 --- !u!1 &1840020881
 GameObject:
   m_ObjectHideFlags: 0
@@ -16635,8 +17062,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -82.7}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -78.85}
+  m_SizeDelta: {x: 0, y: 7.699997}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1840020883
 MonoBehaviour:
@@ -16685,8 +17112,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -16847,8 +17274,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -82.7}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -78.85}
+  m_SizeDelta: {x: 0, y: 7.699997}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1853355965
 MonoBehaviour:
@@ -16997,6 +17424,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &1855677078
 BoxCollider2D:
@@ -17261,6 +17689,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &1932888963
 BoxCollider2D:
@@ -17483,6 +17912,9 @@ MonoBehaviour:
   - boton: {fileID: 347163561}
     titulo: NEVERA
     descripcion: CONGELA A LOS ENEMIGOS EN SU AREA, USO INSTANTANEO
+  - boton: {fileID: 284555464}
+    titulo: ESTINTOR
+    descripcion: DISPARA HUMO QUE IMPACTA CONSTANTEMENTE EN UN AREA REDUCIDA
 --- !u!225 &1934781958
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -18059,8 +18491,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -82.7}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -78.85}
+  m_SizeDelta: {x: 0, y: 7.699997}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2146500187
 MonoBehaviour:
@@ -18109,8 +18541,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0

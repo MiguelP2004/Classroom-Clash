@@ -136,7 +136,11 @@ public class GestionMejoras : MonoBehaviour
 
                 lineasMax.Add($"ALCANCE: <color=#51DBFF><size=25>{alcanceMax}</size></color>");
                 lineasMax.Add($"CADENCIA: <color=#51DBFF><size=25>{cadenciaMax}</size></color>");
-                lineasMax.Add($"GOLPE: <color=#51DBFF><size=25>{golpeMax}</size></color>");
+
+                if (tipo != CodigoAlumno.TipoAlumno.Extintor)
+                {
+                    lineasMax.Add($"GOLPE: <color=#51DBFF><size=25>{golpeMax}</size></color>");
+                }
 
                 if (tipo == CodigoAlumno.TipoAlumno.Hielo && alumnoSeleccionado.zonaImpactoHielo > 0f)
                 {
@@ -165,8 +169,21 @@ public class GestionMejoras : MonoBehaviour
                         lineasMax.Add($"ATURDIR: <color=#51DBFF><size=25>{aturdirMax}</size></color>");
                     }
                 }
+                else if (tipo == CodigoAlumno.TipoAlumno.Extintor)
+                {
+                    if (alumnoSeleccionado.danoPorTickExtintor > 0f)
+                    {
+                        string tickMax = alumnoSeleccionado.danoPorTickExtintor.ToString("0.0#", CultureInfo.InvariantCulture);
+                        lineasMax.Add($"GOLPE: <color=#51DBFF><size=25>{tickMax}</size></color>");
+                    }
+                    if (alumnoSeleccionado.anguloConoExtintor > 0f)
+                    {
+                        string conoMax = alumnoSeleccionado.anguloConoExtintor.ToString("0.#", CultureInfo.InvariantCulture);
+                        lineasMax.Add($"CONO: <color=#51DBFF><size=25>{conoMax}</size></color>");
+                    }
+                }
 
-                textoInfoMejora.text = FormatearBloqueStats("<color=#F3FF00><size=25>NIVEL MAXIMO!!</size></color>", lineasMax);
+                textoInfoMejora.text = FormatearBloqueStats("<color=#F3FF00><size=25>NIVEL MAXIMO</size></color>", lineasMax);
             }
             return;
         }
@@ -210,7 +227,7 @@ public class GestionMejoras : MonoBehaviour
                 lineasMejora.Add($"CADENCIA: {cadenciaActual} -- <color=#FF5151><size=25>{cadenciaNueva}</size></color>");
             }
 
-            if (Mathf.Abs(danoSiguiente - alumnoSeleccionado.danoProyectil) > 0.001f)
+            if (tipo != CodigoAlumno.TipoAlumno.Extintor && Mathf.Abs(danoSiguiente - alumnoSeleccionado.danoProyectil) > 0.001f)
             {
                 string golpeActual = alumnoSeleccionado.danoProyectil.ToString("0.0#", CultureInfo.InvariantCulture);
                 string golpeNuevo = danoSiguiente.ToString("0.0#", CultureInfo.InvariantCulture);
@@ -259,6 +276,24 @@ public class GestionMejoras : MonoBehaviour
                     string aturdirActual = alumnoSeleccionado.duracionAturdimientoBasket.ToString("0.##", CultureInfo.InvariantCulture);
                     string aturdirNuevo = aturdimientoSiguiente.ToString("0.##", CultureInfo.InvariantCulture);
                     lineasMejora.Add($"ATURDIR: {aturdirActual}s -- <color=#FF5151><size=25>{aturdirNuevo}s</size></color>");
+                }
+            }
+            else if (tipo == CodigoAlumno.TipoAlumno.Extintor)
+            {
+                float danoTickSiguiente = alumnoSeleccionado.ObtenerDanoTickExtintorSiguiente();
+                if (danoTickSiguiente > 0f && Mathf.Abs(danoTickSiguiente - alumnoSeleccionado.danoPorTickExtintor) > 0.001f)
+                {
+                    string tickActual = alumnoSeleccionado.danoPorTickExtintor.ToString("0.0#", CultureInfo.InvariantCulture);
+                    string tickNuevo = danoTickSiguiente.ToString("0.0#", CultureInfo.InvariantCulture);
+                    lineasMejora.Add($"GOLPE: {tickActual} -- <color=#FF5151><size=25>{tickNuevo}</size></color>");
+                }
+
+                float conoSiguiente = alumnoSeleccionado.ObtenerAnguloConoExtintorSiguiente();
+                if (conoSiguiente > 0f && Mathf.Abs(conoSiguiente - alumnoSeleccionado.anguloConoExtintor) > 0.001f)
+                {
+                    string conoActual = alumnoSeleccionado.anguloConoExtintor.ToString("0.#", CultureInfo.InvariantCulture);
+                    string conoNuevo = conoSiguiente.ToString("0.#", CultureInfo.InvariantCulture);
+                    lineasMejora.Add($"CONO: {conoActual} -- <color=#FF5151><size=25>{conoNuevo}</size></color>");
                 }
             }
 

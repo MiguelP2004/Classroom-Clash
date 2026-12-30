@@ -11,8 +11,10 @@ public class GestorColocacion : MonoBehaviour
     public GameObject alumnoHieloPrefab;
     public GameObject alumnoBoomerangPrefab;
     public GameObject alumnoCañonPrefab;
+    public GameObject alumnoExtintorPrefab;
     public GameObject bombaPrefab;
     public GameObject neveraPrefab;
+    
     public Sprite spriteBasura;
     public int costeAlumno1 = 20;
 
@@ -42,7 +44,7 @@ public class GestorColocacion : MonoBehaviour
     {
         if (instancia == null) instancia = this;
 
-        if (MenuPrincipal.nivelElegido <= 1)
+        if (MenuPrincipal.nivelElegido <= 1 || MenuPrincipal.nivelElegido == 4)
         {
             colliderCaminoActual = caminoNivel1;
         }
@@ -203,6 +205,10 @@ public class GestorColocacion : MonoBehaviour
             {
                 prefabAInstanciar = neveraPrefab;
                 esNevera = true;
+            }
+            else if (nombreBoton.Contains("extintor") && alumnoExtintorPrefab != null)
+            {
+                prefabAInstanciar = alumnoExtintorPrefab;
             }
         }
 

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using System.Collections.Generic;
 
 public class codigoExamen : MonoBehaviour
 {
@@ -24,9 +25,8 @@ public class codigoExamen : MonoBehaviour
     public float velocidadBalanceo = 3f;
     private float tiempoBalanceo = 0f;
     
-    [Header("Efecto Daño y Muerte")]
-    public float duracionGolpe = 0.15f;
-    public float tiempoDesvanecer = 0.5f;
+    private float duracionGolpe = 0.15f;
+    private float tiempoDesvanecer = 0.5f;
 
     [Header("Efecto Hielo")]
     public ParticleSystem particulasHielo;
@@ -53,6 +53,20 @@ public class codigoExamen : MonoBehaviour
     [Header("Escudo")]
     public bool esEscudo = false;
 
+    [Header("Gigante")]
+    public bool esGigante = false;
+    public float offsetAlturaCamino = 0f;
+    public AudioClip sonidoAparicionGigante;
+    public AudioClip sonidoInicioGolpeGigante;
+    public AudioClip sonidoImpactoGolpeGigante;
+    public GameObject prefabParticulasGolpeGigante;
+    private string nombreAnimacionGolpe = "GolpeGigante";
+    private float momentoImpactoGolpe = 0.656f;
+    private float rangoDeteccionGigante = 0.75f;
+    private float radioImpactoGigante = 1f;
+    private float duracionAturdimientoGigante = 4f;
+    private float cooldownGolpeGigante = 0f;
+
     [HideInInspector] public bool esInvisible = false;
 
     [Header("Sombra")]
@@ -74,12 +88,18 @@ public class codigoExamen : MonoBehaviour
     private Color[] coloresBase;
     private Coroutine rutinaGolpe;
     private Coroutine rutinaCientifico;
+    private Coroutine rutinaGigante;
     private Animator miAnimator;
     private SombraExamen scriptSombra;
     private bool haciendoAnimacion = false;
     private string tagOriginal = "Examen";
 
     private generacionExamenes generador;
+
+    private bool EstaInmovilizado()
+    {
+        return tiempoRestanteCongelacionTotal > 0f || tiempoRestanteAturdimiento > 0f;
+    }
 
     void Awake()
     {
@@ -102,7 +122,27 @@ public class codigoExamen : MonoBehaviour
             bloqueHielo.SetActive(false); // Desactivado antes de GetComponentsInChildren para excluirlo de todosLosSprites
         }
 
-        desvioCamino = new Vector3(Random.Range(-0.1f, 0.1f), Random.Range(-0.2f, 0.2f), 0f);
+        if (esGigante)
+        {
+            if (prefabParticulasGolpeGigante == null)
+            {
+                Transform tGolpe = transform.Find("golpeTierra");
+                if (tGolpe != null) prefabParticulasGolpeGigante = tGolpe.gameObject;
+            }
+
+            if (prefabParticulasGolpeGigante != null && prefabParticulasGolpeGigante.transform.IsChildOf(transform))
+            {
+                prefabParticulasGolpeGigante.SetActive(false);
+            }
+        }
+
+        desvioCamino = new Vector3(
+            Random.Range(-0.1f, 0.1f),
+            Random.Range(-0.2f, 0.2f) + offsetAlturaCamino,
+            0f
+        );
+
+        cooldownGolpeGigante = 15f + Mathf.Round(Random.Range(-3f, 3f));
 
         todosLosSprites = GetComponentsInChildren<SpriteRenderer>();
         todosLosColliders = GetComponentsInChildren<Collider2D>();
@@ -110,7 +150,7 @@ public class codigoExamen : MonoBehaviour
         if (miAnimator == null) miAnimator = GetComponentInChildren<Animator>();
 
         // Desactivamos el Animator al caminar para que no interfiera con el balanceo
-        if (esCientifico && miAnimator != null) miAnimator.enabled = false;
+        if ((esCientifico || esGigante) && miAnimator != null) miAnimator.enabled = false;
 
         coloresBase = new Color[todosLosSprites.Length];
         for (int i = 0; i < todosLosSprites.Length; i++)
@@ -131,13 +171,19 @@ public class codigoExamen : MonoBehaviour
             
             if (scriptSombra != null)
             {
-                scriptSombra.Inicializar(this.transform, todosLosSprites[0]);
+                scriptSombra.Inicializar(this.transform, todosLosSprites[0], esGigante);
             }
         }
 
         if (esCientifico)
         {
             rutinaCientifico = StartCoroutine(RutinaCientifico());
+        }
+
+        if (esGigante)
+        {
+            ReproducirSonido(sonidoAparicionGigante, "Sonido_AparicionGigante");
+            rutinaGigante = StartCoroutine(RutinaGigante());
         }
     }
 
@@ -157,7 +203,18 @@ public class codigoExamen : MonoBehaviour
     public void AsignarRuta(EdgeCollider2D nuevaRuta)
     {
         ruta = nuevaRuta;
-        indicePuntoActual = 0;
+
+        if (ruta != null && ruta.pointCount > 0)
+        {
+            Vector3 puntoInicio = ruta.transform.TransformPoint(ruta.points[0]) + desvioCamino;
+            puntoInicio.z = 0f;
+            transform.position = puntoInicio;
+            indicePuntoActual = (ruta.pointCount > 1) ? 1 : 0;
+        }
+        else
+        {
+            indicePuntoActual = 0;
+        }
     }
 
     public void EstablecerVelocidad(float nuevaVelocidad)
@@ -275,7 +332,7 @@ public class codigoExamen : MonoBehaviour
         // Gestión del Aturdimiento: se queda totalmente quieto
         if (tiempoRestanteAturdimiento > 0f)
         {
-            tiempoRestanteAturdimiento -= Time.deltaTime;
+            tiempoRestanteAturdimiento = Mathf.Max(0f, tiempoRestanteAturdimiento - Time.deltaTime);
             return;
         }
 
@@ -315,6 +372,7 @@ public class codigoExamen : MonoBehaviour
         {
             estaMuriendo = true;
             if (rutinaCientifico != null) StopCoroutine(rutinaCientifico);
+            if (rutinaGigante != null) StopCoroutine(rutinaGigante);
             if (ControladorJuego.instancia != null)
             {
                 ControladorJuego.instancia.RestarVida(restarVidas);
@@ -336,7 +394,7 @@ public class codigoExamen : MonoBehaviour
     {
         if (estaMuriendo || esInvisible) return;
 
-        if (!haciendoAnimacion && tiempoRestanteAturdimiento <= 0f && tiempoRestanteCongelacionTotal <= 0f)
+        if (!haciendoAnimacion && !EstaInmovilizado())
         {
             tiempoBalanceo += Time.deltaTime;
             float anguloActual = inclinacionMaxima * Mathf.Sin(tiempoBalanceo * velocidadBalanceo);
@@ -365,14 +423,14 @@ public class codigoExamen : MonoBehaviour
             while (transcurrido < tiempoEspera)
             {
                 if (estaMuriendo) yield break;
-                if (tiempoRestanteCongelacionTotal <= 0f)
+                if (!EstaInmovilizado())
                 {
                     transcurrido += Time.deltaTime;
                 }
                 yield return null;
             }
 
-            while (tiempoRestanteCongelacionTotal > 0f)
+            while (EstaInmovilizado())
             {
                 if (estaMuriendo) yield break;
                 yield return null;
@@ -400,8 +458,8 @@ public class codigoExamen : MonoBehaviour
                     yield return null;
                     if (estaMuriendo) yield break;
 
-                    // Si está congelado total, la animación queda pausada exactamente en este frame
-                    if (tiempoRestanteCongelacionTotal > 0f) continue;
+                    // Si está congelado total o aturdido (Basket), la animación queda pausada exactamente en este frame
+                    if (EstaInmovilizado()) continue;
 
                     float factorVel = congelado ? 0.6f : 1f;
                     progreso += (Time.deltaTime * factorVel) / duracionAnim;
@@ -450,8 +508,8 @@ public class codigoExamen : MonoBehaviour
                     yield return null;
                     if (estaMuriendo) yield break;
 
-                    // Si está congelado total, la animación queda pausada exactamente en este frame
-                    if (tiempoRestanteCongelacionTotal > 0f) continue;
+                    // Si está congelado total o aturdido (Basket), la animación queda pausada exactamente en este frame
+                    if (EstaInmovilizado()) continue;
 
                     float factorVel = congelado ? 0.6f : 1f;
                     progreso -= (Time.deltaTime * factorVel) / duracionAnim;
@@ -468,6 +526,196 @@ public class codigoExamen : MonoBehaviour
             EstablecerAnimacionEspecial(false);
             tiempoEspera = 3.5f + Random.Range(0f, 1f);
         }
+    }
+
+    private IEnumerator RutinaGigante()
+    {
+        while (!estaMuriendo)
+        {
+            // Espera a estar activo y detectar algún alumno colocado dentro de su rango
+            while (EstaInmovilizado() || esInvisible || !HayAlumnoEnRangoGigante())
+            {
+                if (estaMuriendo) yield break;
+                yield return null;
+            }
+
+            if (estaMuriendo) yield break;
+
+            // Se para, corta balanceo y arranca desde rotación 0
+            EstablecerAnimacionEspecial(true);
+            ReproducirSonido(sonidoInicioGolpeGigante, "Sonido_InicioGolpeGigante");
+
+            float duracionAnim = 0.8f;
+            bool impactoAplicado = false;
+
+            if (miAnimator != null)
+            {
+                miAnimator.enabled = true;
+                miAnimator.speed = 1f;
+                miAnimator.Play(nombreAnimacionGolpe, 0, 0f);
+                miAnimator.Update(0f);
+                rotacionZAnimacion = transform.localEulerAngles.z;
+
+                if (mirandoAtras)
+                {
+                    transform.localRotation = Quaternion.Euler(0f, 0f, -rotacionZAnimacion);
+                }
+
+                duracionAnim = ObtenerDuracionAnimacion(nombreAnimacionGolpe);
+                miAnimator.speed = 0f;
+
+                float progreso = 0f;
+                while (progreso < 1f)
+                {
+                    yield return null;
+                    if (estaMuriendo) yield break;
+
+                    // Si está congelado total o aturdido (Basket), la animación queda pausada exactamente en este frame
+                    if (EstaInmovilizado()) continue;
+
+                    float factorVel = congelado ? 0.6f : 1f;
+                    progreso += (Time.deltaTime * factorVel) / duracionAnim;
+
+                    miAnimator.Play(nombreAnimacionGolpe, 0, Mathf.Clamp01(progreso));
+                    miAnimator.Update(0f);
+                    rotacionZAnimacion = transform.localEulerAngles.z;
+
+                    if (mirandoAtras)
+                    {
+                        transform.localRotation = Quaternion.Euler(0f, 0f, -rotacionZAnimacion);
+                    }
+
+                    if (!impactoAplicado && progreso >= momentoImpactoGolpe)
+                    {
+                        impactoAplicado = true;
+                        EjecutarGolpeGigante();
+                    }
+                }
+
+                miAnimator.enabled = false;
+            }
+            else
+            {
+                // Respaldo mientras todavía no tenga Animator asignado
+                float progreso = 0f;
+                while (progreso < 1f)
+                {
+                    yield return null;
+                    if (estaMuriendo) yield break;
+
+                    if (EstaInmovilizado()) continue;
+
+                    float factorVel = congelado ? 0.6f : 1f;
+                    progreso += (Time.deltaTime * factorVel) / duracionAnim;
+
+                    if (!impactoAplicado && progreso >= momentoImpactoGolpe)
+                    {
+                        impactoAplicado = true;
+                        EjecutarGolpeGigante();
+                    }
+                }
+            }
+
+            if (estaMuriendo) yield break;
+
+            if (!impactoAplicado)
+            {
+                EjecutarGolpeGigante();
+            }
+
+            // Vuelve al balanceo normal desde 0 grados
+            EstablecerAnimacionEspecial(false);
+
+            // Cooldown entre golpes (se pausa si está congelado total o aturdido)
+            float transcurrido = 0f;
+            while (transcurrido < cooldownGolpeGigante)
+            {
+                if (estaMuriendo) yield break;
+                if (!EstaInmovilizado())
+                {
+                    transcurrido += Time.deltaTime;
+                }
+                yield return null;
+            }
+        }
+    }
+
+    private bool HayAlumnoEnRangoGigante()
+    {
+        Collider2D[] detectados = Physics2D.OverlapCircleAll(transform.position, rangoDeteccionGigante);
+
+        foreach (Collider2D col in detectados)
+        {
+            CodigoAlumno alumno = col.GetComponent<CodigoAlumno>();
+            if (alumno == null) alumno = col.GetComponentInParent<CodigoAlumno>();
+
+            if (alumno != null && alumno.estaColocado)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void EjecutarGolpeGigante()
+    {
+        ReproducirSonido(sonidoImpactoGolpeGigante, "Sonido_ImpactoGolpeGigante");
+
+        if (prefabParticulasGolpeGigante != null)
+        {
+            Vector3 posicionEfecto = prefabParticulasGolpeGigante.transform.IsChildOf(transform)
+                ? prefabParticulasGolpeGigante.transform.position
+                : transform.position;
+
+            InstanciarParticulasGolpeGigante(posicionEfecto);
+        }
+
+        if (ControladorJuego.instancia != null)
+        {
+            ControladorJuego.instancia.SacudirCamara(0.25f, 0.3f);
+        }
+
+        Collider2D[] detectados = Physics2D.OverlapCircleAll(transform.position, radioImpactoGigante);
+        HashSet<CodigoAlumno> alumnosGolpeados = new HashSet<CodigoAlumno>();
+
+        foreach (Collider2D col in detectados)
+        {
+            CodigoAlumno alumno = col.GetComponent<CodigoAlumno>();
+            if (alumno == null) alumno = col.GetComponentInParent<CodigoAlumno>();
+
+            if (alumno != null && alumno.estaColocado && !alumnosGolpeados.Contains(alumno))
+            {
+                alumnosGolpeados.Add(alumno);
+                alumno.AplicarAturdimiento(duracionAturdimientoGigante);
+            }
+        }
+    }
+
+    private void InstanciarParticulasGolpeGigante(Vector3 posicion)
+    {
+        if (prefabParticulasGolpeGigante == null) return;
+
+        GameObject efecto = Instantiate(prefabParticulasGolpeGigante, posicion, Quaternion.identity);
+        efecto.SetActive(true);
+
+        ParticleSystem[] sistemas = efecto.GetComponentsInChildren<ParticleSystem>(true);
+
+        float tiempoDestruccion = 2f;
+        if (sistemas.Length > 0)
+        {
+            tiempoDestruccion = 0f;
+            foreach (ParticleSystem ps in sistemas)
+            {
+                ps.gameObject.SetActive(true);
+                ps.Clear(true);
+                ps.Play();
+                float duracion = ps.main.duration + ps.main.startLifetime.constantMax + 0.5f;
+                if (duracion > tiempoDestruccion) tiempoDestruccion = duracion;
+            }
+        }
+
+        Destroy(efecto, tiempoDestruccion);
     }
 
     private void EstablecerVisibilidad(bool visible)
@@ -619,15 +867,20 @@ public class codigoExamen : MonoBehaviour
 
     private void ReproducirSonidoTeleport()
     {
-        if (MenuPrincipal.instancia == null && sonidoTeleport != null)
+        ReproducirSonido(sonidoTeleport, "Sonido_Teleport");
+    }
+
+    private void ReproducirSonido(AudioClip clip, string nombreObjeto)
+    {
+        if (MenuPrincipal.instancia == null && clip != null)
         {
-            GameObject audioTemporal = new GameObject("Sonido_Teleport");
+            GameObject audioTemporal = new GameObject(nombreObjeto);
             AudioSource fuenteAudio = audioTemporal.AddComponent<AudioSource>();
-            fuenteAudio.clip = sonidoTeleport;
+            fuenteAudio.clip = clip;
             fuenteAudio.spatialBlend = 0f;
             fuenteAudio.volume = ControladorJuego.volumenSFXGuardado;
             fuenteAudio.Play();
-            Destroy(audioTemporal, sonidoTeleport.length + 0.1f);
+            Destroy(audioTemporal, clip.length + 0.1f);
         }
     }
 
@@ -761,8 +1014,9 @@ public class codigoExamen : MonoBehaviour
                 }
             }
 
-            // Corta cualquier rutina o animación (Científico incluido) y lo deja tieso en ese frame
+            // Corta cualquier rutina o animación (Científico y Gigante incluidos) y lo deja tieso en ese frame
             if (rutinaCientifico != null) StopCoroutine(rutinaCientifico);
+            if (rutinaGigante != null) StopCoroutine(rutinaGigante);
             if (miAnimator != null) miAnimator.enabled = false;
 
             CodigoTrofeo.posicionUltimaBaja = transform.position;
@@ -891,5 +1145,17 @@ public class codigoExamen : MonoBehaviour
     {
         yield return new WaitForSeconds(2f);
         Destroy(gameObject);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (esGigante)
+        {
+            Gizmos.color = new Color(1f, 0.85f, 0.1f, 0.6f);
+            Gizmos.DrawWireSphere(transform.position, rangoDeteccionGigante);
+
+            Gizmos.color = new Color(1f, 0.35f, 0.1f, 0.55f);
+            Gizmos.DrawWireSphere(transform.position, radioImpactoGigante);
+        }
     }
 }

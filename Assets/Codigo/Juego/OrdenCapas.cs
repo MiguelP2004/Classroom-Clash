@@ -5,6 +5,7 @@ public class OrdenarCapas : MonoBehaviour
 {
     [Header("Configuración")]
     public float offset = 0;
+    public float offsetY = 0f;
     public bool ignorarEjeY = false;
 
     private SpriteRenderer sr;
@@ -23,7 +24,7 @@ public class OrdenarCapas : MonoBehaviour
     void LateUpdate()
     {
         int ordenBase = Mathf.RoundToInt(offset * 1000f);
-        int ordenFinal = ignorarEjeY ? ordenBase : ordenBase - Mathf.RoundToInt(transform.position.y * 100f);
+        int ordenFinal = ignorarEjeY ? ordenBase : ordenBase - Mathf.RoundToInt((transform.position.y + offsetY) * 100f);
 
         if (sg != null) sg.sortingOrder = ordenFinal;
         else if (sr != null) sr.sortingOrder = ordenFinal;

@@ -22,6 +22,7 @@ public class GestorFondosNivel : MonoBehaviour
         switch (MenuPrincipal.nivelElegido)
         {
             case 1:
+            case 4:
                 ActivarEscenario(fondoNivel1);
                 break;
 

@@ -588,6 +588,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &209824879
 BoxCollider2D:
@@ -2665,6 +2666,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &779991451
 BoxCollider2D:
@@ -3768,6 +3770,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -5
+  offsetY: 0
   ignorarEjeY: 1
 --- !u!212 &1259081696
 SpriteRenderer:
@@ -4325,6 +4328,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -4
+  offsetY: 0
   ignorarEjeY: 1
 --- !u!212 &1331979909
 SpriteRenderer:
@@ -4443,8 +4447,8 @@ MonoBehaviour:
   esNivel: 1
   numeroDeNivel: 4
   esBotonEmpezar: 0
-  spriteNivelCompletado: {fileID: 0}
-  spriteNivelCompletadoIlu: {fileID: 0}
+  spriteNivelCompletado: {fileID: -2086748514353705471, guid: 01817385406b07f49a3ddff0cf7eff00, type: 3}
+  spriteNivelCompletadoIlu: {fileID: 8614564961803315020, guid: d51a9b25beb6df84f80e63692892c318, type: 3}
   sonidoBoton: {fileID: 8300000, guid: bc80ef34f457c1f4d89761e51ce07751, type: 3}
   sonidoError: {fileID: 0}
   beep: {fileID: 8300000, guid: 50463828564316343bd0ac6793bb915c, type: 3}
@@ -5081,8 +5085,8 @@ MonoBehaviour:
   esNivel: 1
   numeroDeNivel: 3
   esBotonEmpezar: 0
-  spriteNivelCompletado: {fileID: 0}
-  spriteNivelCompletadoIlu: {fileID: 0}
+  spriteNivelCompletado: {fileID: -2086748514353705471, guid: 01817385406b07f49a3ddff0cf7eff00, type: 3}
+  spriteNivelCompletadoIlu: {fileID: 8614564961803315020, guid: d51a9b25beb6df84f80e63692892c318, type: 3}
   sonidoBoton: {fileID: 8300000, guid: bc80ef34f457c1f4d89761e51ce07751, type: 3}
   sonidoError: {fileID: 0}
   beep: {fileID: 8300000, guid: 50463828564316343bd0ac6793bb915c, type: 3}
@@ -5219,6 +5223,7 @@ MonoBehaviour:
   - {fileID: 1783917996244953036, guid: b1a8b5ac942e5ab48b01240c6cf6bcfb, type: 3}
   - {fileID: 1783917996244953036, guid: b2588a07c3713d2469e327561d002f38, type: 3}
   - {fileID: 1783917996244953036, guid: f5f62efa04028194389b35e1057814fe, type: 3}
+  - {fileID: 1783917996244953036, guid: 4f2404d35f0557d408a0910cf1b5b13b, type: 3}
   cantidadAlumnosAColocar: 6
   posiblesPosiciones:
   - x: -8.747
@@ -5243,6 +5248,7 @@ MonoBehaviour:
   - {fileID: 5661411276649858762, guid: 09deac0411fee6f44b71e9ed88ba2956, type: 3}
   - {fileID: 5661411276649858762, guid: 1c4937e842412a842a00bd63262979bd, type: 3}
   - {fileID: 5661411276649858762, guid: 1c405aa293fbdad45abb5feaa8b8844f, type: 3}
+  - {fileID: 5661411276649858762, guid: 68500856f201c8d4d89ace904f92b250, type: 3}
   posX_Aparicion: -12.3
   posY_Aparicion: 0.45
   rutaCamino: {fileID: 1331979907}
@@ -5820,6 +5826,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &1754607765
 BoxCollider2D:
@@ -6222,6 +6229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: -1
+  offsetY: 0
   ignorarEjeY: 0
 --- !u!61 &1998503055
 BoxCollider2D:
@@ -6401,8 +6409,8 @@ MonoBehaviour:
   esNivel: 1
   numeroDeNivel: 5
   esBotonEmpezar: 0
-  spriteNivelCompletado: {fileID: 0}
-  spriteNivelCompletadoIlu: {fileID: 0}
+  spriteNivelCompletado: {fileID: -2086748514353705471, guid: 01817385406b07f49a3ddff0cf7eff00, type: 3}
+  spriteNivelCompletadoIlu: {fileID: 8614564961803315020, guid: d51a9b25beb6df84f80e63692892c318, type: 3}
   sonidoBoton: {fileID: 8300000, guid: bc80ef34f457c1f4d89761e51ce07751, type: 3}
   sonidoError: {fileID: 0}
   beep: {fileID: 8300000, guid: 50463828564316343bd0ac6793bb915c, type: 3}

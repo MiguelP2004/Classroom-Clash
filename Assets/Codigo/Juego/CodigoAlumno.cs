@@ -2,10 +2,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using System.Collections;
+using System.Collections.Generic;
 
 public class CodigoAlumno : MonoBehaviour
 {
-    public enum TipoAlumno { Basico, Hielo, Boomerang, Basket }
+    public enum TipoAlumno { Basico, Hielo, Boomerang, Basket, Extintor }
 
     public GameObject proyectilPrefab;
     public GameObject prefabFlechaMejora;
@@ -22,6 +23,20 @@ public class CodigoAlumno : MonoBehaviour
     public float danoAreaBasket = 0f;
     public float duracionAturdimientoBasket = 0f;
 
+    [Header("Extintor")]
+    public bool esExtintor = false;
+    public ParticleSystem particulasHumoExtintor;
+    public AudioClip sonidoExtintor;
+    public float anguloConoExtintor = 50f;
+    public float danoPorTickExtintor = 0.2f;
+    private float duracionRafagaExtintor = 2.3f;
+    private float intervaloDanoExtintor = 0.1f;
+    private float velocidadRetrocesoExtintor = 60f;
+
+    [Header("Aturdimiento")]
+    public GameObject prefabParticulasAturdimiento;
+    private Vector2 offsetParticulasAturdimiento = new Vector2(0.3f, 2.0f);
+
     [Header("Mejora Nivel 2")]
     public float rangoMejorado = 3.5f;
     public float cadenciaMejorada = 1.0f;
@@ -31,6 +46,8 @@ public class CodigoAlumno : MonoBehaviour
     public float radioZonaBasketMejorado = 0f;
     public float danoAreaBasketMejorado = 0f;
     public float duracionAturdimientoBasketMejorada = 0f;
+    public float anguloConoExtintorMejorado = 60f;
+    public float danoPorTickExtintorMejorado = 0.3f;
     public int costeMejora = 30;
 
     [Header("Mejora Nivel 3")]
@@ -42,12 +59,13 @@ public class CodigoAlumno : MonoBehaviour
     public float radioZonaBasketNivel3 = 0f;
     public float danoAreaBasketNivel3 = 0f;
     public float duracionAturdimientoBasketNivel3 = 0f;
+    public float anguloConoExtintorNivel3 = 70f;
+    public float danoPorTickExtintorNivel3 = 0.4f;
     public int costeMejoraNivel3 = 50;
 
-    [Header("Brillo Selección y Mejora")]
-    public float velocidadBrilloSeleccion = 5f;
-    public float intensidadBrilloSeleccion = 2.1f;
-    public float intensidadBrilloMejora = 2.4f;
+    private float velocidadBrilloSeleccion = 5f;
+    private float intensidadBrilloSeleccion = 2.1f;
+    private float intensidadBrilloMejora = 2.4f;
 
     private float fuerzaRetroceso = 0.1f;
     private float tiempoAtras = 0.1f;
@@ -62,10 +80,25 @@ public class CodigoAlumno : MonoBehaviour
     private bool estabaSeleccionado = false;
     private float tiempoCosenoSeleccion = 0f;
 
+    private float tiempoRestanteAturdimiento = 0f;
+    private bool estabaAturdido = false;
+    private Color colorAturdido = new Color(2.0f, 1.85f, 0.05f, 1f);
+    private GameObject instanciaParticulasAturdimiento;
+    private ParticleSystem[] sistemasParticulasAturdimiento;
+    private bool particulasAturdimientoSonHijo = false;
+    private Quaternion rotacionParticulasAturdimiento = Quaternion.Euler(-70f, 0f, 0f);
+
     private Transform objetivoActual;
     private float temporizadorDisparo;
     private Coroutine rutinaRetroceso;
     private Coroutine rutinaMejora;
+    private Coroutine rutinaExtintor;
+    private bool disparandoExtintor = false;
+    private float anguloBaseApuntado = 0f;
+    private float anguloConoInicialExtintor = 50f;
+    private float anguloShapeInicialExtintor = 16f;
+    private AudioSource fuenteAudioExtintor;
+
     private Vector3 posicionOriginal;
     private Vector3 escalaOriginal;
     private SpriteRenderer miSpriteRenderer;
@@ -75,6 +108,8 @@ public class CodigoAlumno : MonoBehaviour
 
     public TipoAlumno ObtenerTipoAlumno()
     {
+        if (esExtintor) return TipoAlumno.Extintor;
+
         if (proyectilPrefab != null)
         {
             CodigoLapiz lapiz = proyectilPrefab.GetComponent<CodigoLapiz>();
@@ -98,12 +133,56 @@ public class CodigoAlumno : MonoBehaviour
     public float ObtenerRadioBasketSiguiente() => (nivelActual == 1) ? radioZonaBasketMejorado : radioZonaBasketNivel3;
     public float ObtenerDanoAreaBasketSiguiente() => (nivelActual == 1) ? danoAreaBasketMejorado : danoAreaBasketNivel3;
     public float ObtenerAturdimientoBasketSiguiente() => (nivelActual == 1) ? duracionAturdimientoBasketMejorada : duracionAturdimientoBasketNivel3;
+    public float ObtenerAnguloConoExtintorSiguiente() => (nivelActual == 1) ? anguloConoExtintorMejorado : anguloConoExtintorNivel3;
+    public float ObtenerDanoTickExtintorSiguiente() => (nivelActual == 1) ? danoPorTickExtintorMejorado : danoPorTickExtintorNivel3;
 
     void Awake()
     {
         miSpriteRenderer = GetComponent<SpriteRenderer>();
         propBlock = new MaterialPropertyBlock();
         escalaOriginal = transform.localScale;
+        anguloBaseApuntado = transform.eulerAngles.z;
+
+        if (esExtintor)
+        {
+            anguloConoInicialExtintor = Mathf.Max(1f, anguloConoExtintor);
+
+            if (particulasHumoExtintor == null)
+            {
+                particulasHumoExtintor = GetComponentInChildren<ParticleSystem>();
+            }
+            if (particulasHumoExtintor != null)
+            {
+                anguloShapeInicialExtintor = particulasHumoExtintor.shape.angle;
+                particulasHumoExtintor.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
+        }
+
+        if (prefabParticulasAturdimiento != null && prefabParticulasAturdimiento.transform.IsChildOf(transform))
+        {
+            particulasAturdimientoSonHijo = true;
+            offsetParticulasAturdimiento = (Vector2)(prefabParticulasAturdimiento.transform.position - transform.position);
+            instanciaParticulasAturdimiento = prefabParticulasAturdimiento;
+            sistemasParticulasAturdimiento = instanciaParticulasAturdimiento.GetComponentsInChildren<ParticleSystem>();
+
+            foreach (ParticleSystem ps in sistemasParticulasAturdimiento)
+            {
+                if (ps != null) ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (fuenteAudioExtintor != null)
+        {
+            Destroy(fuenteAudioExtintor.gameObject);
+        }
+
+        if (instanciaParticulasAturdimiento != null && !particulasAturdimientoSonHijo)
+        {
+            Destroy(instanciaParticulasAturdimiento);
+        }
     }
 
     private void AplicarColorBrillo(Color colorObjetivo)
@@ -116,6 +195,105 @@ public class CodigoAlumno : MonoBehaviour
         miSpriteRenderer.SetPropertyBlock(propBlock);
     }
 
+    public void AplicarAturdimiento(float duracion)
+    {
+        if (!estaColocado) return;
+
+        // Resetea el contador al completo si ya estaba aturdido (o lo mantiene si tuviera uno mayor)
+        tiempoRestanteAturdimiento = Mathf.Max(tiempoRestanteAturdimiento, duracion);
+
+        // Si el extintor estaba en mitad de una ráfaga, la corta al instante
+        if (disparandoExtintor)
+        {
+            if (rutinaExtintor != null)
+            {
+                StopCoroutine(rutinaExtintor);
+                rutinaExtintor = null;
+            }
+
+            if (particulasHumoExtintor != null)
+            {
+                particulasHumoExtintor.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            }
+
+            DetenerSonidoExtintor();
+
+            if (inicializado)
+            {
+                transform.position = posicionOriginal;
+                transform.rotation = Quaternion.Euler(0f, 0f, anguloBaseApuntado);
+            }
+
+            disparandoExtintor = false;
+        }
+
+        if (rutinaRetroceso != null)
+        {
+            StopCoroutine(rutinaRetroceso);
+            rutinaRetroceso = null;
+            if (inicializado) transform.position = posicionOriginal;
+        }
+
+        estabaAturdido = true;
+        IniciarParticulasAturdimiento();
+
+        if (rutinaMejora == null && !seleccionado && miSpriteRenderer != null)
+        {
+            AplicarColorBrillo(colorAturdido);
+        }
+    }
+
+    private void IniciarParticulasAturdimiento()
+    {
+        if (prefabParticulasAturdimiento == null) return;
+
+        if (instanciaParticulasAturdimiento == null)
+        {
+            Vector3 centroBase = inicializado ? posicionOriginal : transform.position;
+            Vector3 posSpawn = centroBase + new Vector3(offsetParticulasAturdimiento.x, offsetParticulasAturdimiento.y, 0f);
+            instanciaParticulasAturdimiento = Instantiate(prefabParticulasAturdimiento, posSpawn, rotacionParticulasAturdimiento);
+            sistemasParticulasAturdimiento = instanciaParticulasAturdimiento.GetComponentsInChildren<ParticleSystem>();
+        }
+        else if (!instanciaParticulasAturdimiento.activeSelf)
+        {
+            instanciaParticulasAturdimiento.SetActive(true);
+        }
+
+        if (sistemasParticulasAturdimiento != null)
+        {
+            foreach (ParticleSystem ps in sistemasParticulasAturdimiento)
+            {
+                if (ps != null && !ps.isEmitting)
+                {
+                    ps.Play(true);
+                }
+            }
+        }
+    }
+
+    private void DetenerParticulasAturdimiento()
+    {
+        if (sistemasParticulasAturdimiento == null) return;
+
+        foreach (ParticleSystem ps in sistemasParticulasAturdimiento)
+        {
+            if (ps != null)
+            {
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            }
+        }
+    }
+
+    void LateUpdate()
+    {
+        if (instanciaParticulasAturdimiento != null)
+        {
+            Vector3 centroBase = inicializado ? posicionOriginal : transform.position;
+            instanciaParticulasAturdimiento.transform.position = centroBase + new Vector3(offsetParticulasAturdimiento.x, offsetParticulasAturdimiento.y, 0f);
+            instanciaParticulasAturdimiento.transform.rotation = rotacionParticulasAturdimiento;
+        }
+    }
+
     void Update()
     {
         if (!estaColocado) return;
@@ -124,6 +302,7 @@ public class CodigoAlumno : MonoBehaviour
         {
             posicionOriginal = transform.position;
             escalaOriginal = transform.localScale;
+            anguloBaseApuntado = transform.eulerAngles.z;
             temporizadorDisparo = cadenciaFuego;
             inicializado = true;
         }
@@ -183,6 +362,21 @@ public class CodigoAlumno : MonoBehaviour
             }
         }
 
+        // Gestión del Aturdimiento (Gigante)
+        bool aturdidoAhora = false;
+        if (tiempoRestanteAturdimiento > 0f)
+        {
+            tiempoRestanteAturdimiento -= Time.deltaTime;
+            if (tiempoRestanteAturdimiento <= 0f)
+            {
+                tiempoRestanteAturdimiento = 0f;
+            }
+            else
+            {
+                aturdidoAhora = true;
+            }
+        }
+
         if (seleccionado)
         {
             if (!estabaSeleccionado)
@@ -195,18 +389,46 @@ public class CodigoAlumno : MonoBehaviour
             {
                 tiempoCosenoSeleccion += Time.deltaTime * velocidadBrilloSeleccion;
                 float ondaCoseno = (1f - Mathf.Cos(tiempoCosenoSeleccion)) * 0.5f;
+                Color colorBase = aturdidoAhora ? colorAturdido : Color.white;
                 Color colorVerdeFuerte = new Color(0.6f, intensidadBrilloSeleccion, 0.45f, 1f);
-                AplicarColorBrillo(Color.Lerp(Color.white, colorVerdeFuerte, ondaCoseno));
+                AplicarColorBrillo(Color.Lerp(colorBase, colorVerdeFuerte, ondaCoseno));
             }
         }
-        else if (estabaSeleccionado)
+        else
         {
-            estabaSeleccionado = false;
-            if (rutinaMejora == null && miSpriteRenderer != null)
+            if (estabaSeleccionado)
             {
-                AplicarColorBrillo(Color.white);
+                estabaSeleccionado = false;
+                if (rutinaMejora == null && miSpriteRenderer != null)
+                {
+                    AplicarColorBrillo(aturdidoAhora ? colorAturdido : Color.white);
+                }
+            }
+            else if (aturdidoAhora)
+            {
+                if (!estabaAturdido && rutinaMejora == null && miSpriteRenderer != null)
+                {
+                    AplicarColorBrillo(colorAturdido);
+                }
+            }
+            else if (estabaAturdido)
+            {
+                if (rutinaMejora == null && miSpriteRenderer != null)
+                {
+                    AplicarColorBrillo(Color.white);
+                }
             }
         }
+
+        if (!aturdidoAhora && estabaAturdido)
+        {
+            DetenerParticulasAturdimiento();
+        }
+
+        estabaAturdido = aturdidoAhora;
+
+        // Mientras está aturdido no puede apuntar (rotación bloqueada) ni atacar
+        if (aturdidoAhora) return;
 
         BuscarObjetivo();
 
@@ -214,20 +436,45 @@ public class CodigoAlumno : MonoBehaviour
         {
             ApuntarSmooth();
 
-            temporizadorDisparo += Time.deltaTime;
-            if (temporizadorDisparo >= cadenciaFuego)
+            if (esExtintor)
             {
-                Vector3 direccion = objetivoActual.position - transform.position;
-                float anguloObjetivo = Mathf.Atan2(direccion.y, direccion.x) * Mathf.Rad2Deg;
-
-                float diferencia = Mathf.Abs(Mathf.DeltaAngle(transform.eulerAngles.z, anguloObjetivo));
-
-                if (diferencia <= 25f)
+                if (!disparandoExtintor)
                 {
-                    Disparar();
-                    temporizadorDisparo = 0f;
+                    temporizadorDisparo += Time.deltaTime;
+                    if (temporizadorDisparo >= cadenciaFuego)
+                    {
+                        Vector3 direccion = objetivoActual.position - transform.position;
+                        float anguloObjetivo = Mathf.Atan2(direccion.y, direccion.x) * Mathf.Rad2Deg;
+                        float diferencia = Mathf.Abs(Mathf.DeltaAngle(anguloBaseApuntado, anguloObjetivo));
+
+                        if (diferencia <= 25f)
+                        {
+                            rutinaExtintor = StartCoroutine(RutinaDisparoExtintor());
+                        }
+                    }
                 }
             }
+            else
+            {
+                temporizadorDisparo += Time.deltaTime;
+                if (temporizadorDisparo >= cadenciaFuego)
+                {
+                    Vector3 direccion = objetivoActual.position - transform.position;
+                    float anguloObjetivo = Mathf.Atan2(direccion.y, direccion.x) * Mathf.Rad2Deg;
+
+                    float diferencia = Mathf.Abs(Mathf.DeltaAngle(transform.eulerAngles.z, anguloObjetivo));
+
+                    if (diferencia <= 25f)
+                    {
+                        Disparar();
+                        temporizadorDisparo = 0f;
+                    }
+                }
+            }
+        }
+        else if (esExtintor && !disparandoExtintor)
+        {
+            temporizadorDisparo = Mathf.Min(temporizadorDisparo + Time.deltaTime, cadenciaFuego);
         }
     }
 
@@ -261,6 +508,12 @@ public class CodigoAlumno : MonoBehaviour
                 if (danoAreaBasketMejorado > 0f) danoAreaBasket = danoAreaBasketMejorado;
                 if (duracionAturdimientoBasketMejorada > 0f) duracionAturdimientoBasket = duracionAturdimientoBasketMejorada;
             }
+            else if (tipo == TipoAlumno.Extintor)
+            {
+                if (anguloConoExtintorMejorado > 0f) anguloConoExtintor = anguloConoExtintorMejorado;
+                if (danoPorTickExtintorMejorado > 0f) danoPorTickExtintor = danoPorTickExtintorMejorado;
+                ActualizarConoParticulasExtintor();
+            }
 
             if (prefabFlechaMejora != null)
             {
@@ -292,6 +545,12 @@ public class CodigoAlumno : MonoBehaviour
                 if (radioZonaBasketNivel3 > 0f) radioZonaBasket = radioZonaBasketNivel3;
                 if (danoAreaBasketNivel3 > 0f) danoAreaBasket = danoAreaBasketNivel3;
                 if (duracionAturdimientoBasketNivel3 > 0f) duracionAturdimientoBasket = duracionAturdimientoBasketNivel3;
+            }
+            else if (tipo == TipoAlumno.Extintor)
+            {
+                if (anguloConoExtintorNivel3 > 0f) anguloConoExtintor = anguloConoExtintorNivel3;
+                if (danoPorTickExtintorNivel3 > 0f) danoPorTickExtintor = danoPorTickExtintorNivel3;
+                ActualizarConoParticulasExtintor();
             }
 
             if (flechaInstanciada == null && prefabFlechaMejora != null)
@@ -326,6 +585,15 @@ public class CodigoAlumno : MonoBehaviour
         rutinaMejora = StartCoroutine(EfectoVisualMejora());
     }
 
+    private void ActualizarConoParticulasExtintor()
+    {
+        if (particulasHumoExtintor == null || anguloConoInicialExtintor <= 0f) return;
+
+        var shape = particulasHumoExtintor.shape;
+        float factor = anguloConoExtintor / anguloConoInicialExtintor;
+        shape.angle = Mathf.Clamp(anguloShapeInicialExtintor * factor, 1f, 89f);
+    }
+
     IEnumerator EfectoVisualMejora()
     {
         float duracionSubida = 0.2f;
@@ -350,12 +618,13 @@ public class CodigoAlumno : MonoBehaviour
             tiempo += Time.deltaTime;
             float t = Mathf.SmoothStep(0f, 1f, tiempo / duracionBajada);
             transform.localScale = Vector3.Lerp(escalaMax, escalaOriginal, t);
-            AplicarColorBrillo(Color.Lerp(colorAzulFuerte, Color.white, t));
+            Color colorDestino = (tiempoRestanteAturdimiento > 0f) ? colorAturdido : Color.white;
+            AplicarColorBrillo(Color.Lerp(colorAzulFuerte, colorDestino, t));
             yield return null;
         }
 
         transform.localScale = escalaOriginal;
-        AplicarColorBrillo(Color.white);
+        AplicarColorBrillo((tiempoRestanteAturdimiento > 0f) ? colorAturdido : Color.white);
 
         tiempoCosenoSeleccion = 0f;
         rutinaMejora = null;
@@ -363,7 +632,7 @@ public class CodigoAlumno : MonoBehaviour
 
     void BuscarObjetivo()
     {
-        Collider2D[] detectados = Physics2D.OverlapCircleAll(transform.position, rangoAtaque);
+        Collider2D[] detectados = Physics2D.OverlapCircleAll(posicionOriginal != Vector3.zero ? posicionOriginal : transform.position, rangoAtaque);
 
         float mayorProgreso = -1f;
         Transform mejorObjetivo = null;
@@ -386,14 +655,150 @@ public class CodigoAlumno : MonoBehaviour
 
     void ApuntarSmooth()
     {
-        Vector3 direccion = objetivoActual.position - transform.position;
+        Vector3 origen = inicializado ? posicionOriginal : transform.position;
+        Vector3 direccion = objetivoActual.position - origen;
         float anguloObjetivo = Mathf.Atan2(direccion.y, direccion.x) * Mathf.Rad2Deg;
-        float anguloActual = transform.eulerAngles.z;
 
-        float diferencia = Mathf.DeltaAngle(anguloActual, anguloObjetivo);
-        float nuevoAngulo = anguloActual + (diferencia * velocidadGiro * Time.deltaTime);
+        if (esExtintor)
+        {
+            float diferencia = Mathf.DeltaAngle(anguloBaseApuntado, anguloObjetivo);
+            anguloBaseApuntado += diferencia * velocidadGiro * Time.deltaTime;
 
-        transform.rotation = Quaternion.Euler(0, 0, nuevoAngulo);
+            if (!disparandoExtintor)
+            {
+                transform.rotation = Quaternion.Euler(0f, 0f, anguloBaseApuntado);
+            }
+        }
+        else
+        {
+            float anguloActual = transform.eulerAngles.z;
+            float diferencia = Mathf.DeltaAngle(anguloActual, anguloObjetivo);
+            float nuevoAngulo = anguloActual + (diferencia * velocidadGiro * Time.deltaTime);
+
+            transform.rotation = Quaternion.Euler(0, 0, nuevoAngulo);
+        }
+    }
+
+    IEnumerator RutinaDisparoExtintor()
+    {
+        disparandoExtintor = true;
+
+        if (particulasHumoExtintor != null)
+        {
+            particulasHumoExtintor.Play(true);
+        }
+
+        IniciarSonidoExtintor();
+
+        float intervaloSeguro = Mathf.Max(0.01f, intervaloDanoExtintor);
+        int totalTicks = Mathf.Max(1, Mathf.FloorToInt((duracionRafagaExtintor + 0.0001f) / intervaloSeguro));
+        int ticksAplicados = 0;
+
+        float tiempoTranscurrido = 0f;
+        float siguienteTick = intervaloSeguro;
+
+        while (tiempoTranscurrido < duracionRafagaExtintor)
+        {
+            tiempoTranscurrido += Time.deltaTime;
+
+            float rad = anguloBaseApuntado * Mathf.Deg2Rad;
+            Vector3 dirBase = new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0f);
+            float pulsoRetroceso = (1f - Mathf.Cos(tiempoTranscurrido * velocidadRetrocesoExtintor)) * 0.5f;
+
+            transform.rotation = Quaternion.Euler(0f, 0f, anguloBaseApuntado);
+            transform.position = posicionOriginal - (dirBase * (pulsoRetroceso * fuerzaRetroceso));
+
+            if (fuenteAudioExtintor != null)
+            {
+                fuenteAudioExtintor.volume = ControladorJuego.volumenSFXGuardado;
+            }
+
+            while (ticksAplicados < totalTicks && tiempoTranscurrido >= siguienteTick)
+            {
+                ticksAplicados++;
+                siguienteTick = (ticksAplicados + 1) * intervaloSeguro;
+                AplicarDanoConoExtintor(rangoAtaque, danoPorTickExtintor);
+            }
+
+            yield return null;
+        }
+
+        while (ticksAplicados < totalTicks)
+        {
+            ticksAplicados++;
+            AplicarDanoConoExtintor(rangoAtaque, danoPorTickExtintor);
+        }
+
+        if (particulasHumoExtintor != null)
+        {
+            particulasHumoExtintor.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
+
+        DetenerSonidoExtintor();
+
+        transform.position = posicionOriginal;
+        transform.rotation = Quaternion.Euler(0f, 0f, anguloBaseApuntado);
+
+        temporizadorDisparo = 0f;
+        disparandoExtintor = false;
+        rutinaExtintor = null;
+    }
+
+    private void AplicarDanoConoExtintor(float alcanceActual, float danoTick)
+    {
+        float rad = anguloBaseApuntado * Mathf.Deg2Rad;
+        Vector2 direccionCono = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
+        float mitadAngulo = anguloConoExtintor * 0.5f;
+
+        Collider2D[] candidatos = Physics2D.OverlapCircleAll(posicionOriginal, alcanceActual + 0.25f);
+        HashSet<codigoExamen> yaGolpeados = new HashSet<codigoExamen>();
+
+        foreach (Collider2D col in candidatos)
+        {
+            if (!col.CompareTag("Examen")) continue;
+
+            codigoExamen enemigo = col.GetComponent<codigoExamen>();
+            if (enemigo == null) enemigo = col.GetComponentInParent<codigoExamen>();
+            if (enemigo == null || enemigo.vida <= 0 || enemigo.esInvisible || yaGolpeados.Contains(enemigo)) continue;
+
+            Vector2 haciaEnemigo = (Vector2)(enemigo.transform.position - posicionOriginal);
+            float distancia = haciaEnemigo.magnitude;
+
+            if (distancia > alcanceActual + 0.25f) continue;
+
+            float angulo = (distancia > 0.001f) ? Vector2.Angle(direccionCono, haciaEnemigo) : 0f;
+
+            if (angulo <= mitadAngulo || (distancia <= 0.65f && Vector2.Dot(direccionCono, haciaEnemigo.normalized) > 0f))
+            {
+                yaGolpeados.Add(enemigo);
+                enemigo.RecibirImpacto(danoTick);
+            }
+        }
+    }
+
+    private void IniciarSonidoExtintor()
+    {
+        if (MenuPrincipal.instancia != null || sonidoExtintor == null) return;
+
+        DetenerSonidoExtintor();
+
+        GameObject audioTemporal = new GameObject("Sonido_Extintor");
+        fuenteAudioExtintor = audioTemporal.AddComponent<AudioSource>();
+        fuenteAudioExtintor.clip = sonidoExtintor;
+        fuenteAudioExtintor.spatialBlend = 0f;
+        fuenteAudioExtintor.loop = false;
+        fuenteAudioExtintor.volume = ControladorJuego.volumenSFXGuardado;
+        fuenteAudioExtintor.Play();
+    }
+
+    private void DetenerSonidoExtintor()
+    {
+        if (fuenteAudioExtintor != null)
+        {
+            fuenteAudioExtintor.Stop();
+            Destroy(fuenteAudioExtintor.gameObject);
+            fuenteAudioExtintor = null;
+        }
     }
 
     void Disparar()
@@ -459,6 +864,19 @@ public class CodigoAlumno : MonoBehaviour
         {
             Gizmos.color = new Color(1f, 0.3f, 0.1f, 0.5f);
             Gizmos.DrawWireSphere(transform.position, rangoAtaque);
+
+            if (esExtintor)
+            {
+                Gizmos.color = new Color(0.85f, 0.95f, 1f, 0.9f);
+                float baseAng = transform.eulerAngles.z;
+                float mitad = anguloConoExtintor * 0.5f;
+
+                Vector3 dirIzq = Quaternion.Euler(0f, 0f, baseAng + mitad) * Vector3.right;
+                Vector3 dirDer = Quaternion.Euler(0f, 0f, baseAng - mitad) * Vector3.right;
+
+                Gizmos.DrawLine(transform.position, transform.position + dirIzq * rangoAtaque);
+                Gizmos.DrawLine(transform.position, transform.position + dirDer * rangoAtaque);
+            }
         }
     }
 }

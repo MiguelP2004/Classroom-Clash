@@ -28,6 +28,7 @@ public class gestorViñetas : MonoBehaviour
         new DatosBotonViñeta { titulo = "HIELO", descripcion = "DISPARA BOLIS CONGELADOS QUE RALENTIZAN A LOS EXAMENES" },
         new DatosBotonViñeta { titulo = "BOOMERANG", descripcion = "LANZA AVIONES DE PAPEL QUE GOLPEAN A LA IDA Y A LA VUELTA" },
         new DatosBotonViñeta { titulo = "CANON", descripcion = "DISPARA BALONES QUE ATURDEN E IMPACTAN EN TODO UN AREA" },
+        new DatosBotonViñeta { titulo = "ESTINTOR", descripcion = "DISPARA HUMO QUE IMPACTA CONSTANTEMENTE EN UN AREA REDUCIDA" },
         new DatosBotonViñeta { titulo = "MEJORA PROFE", descripcion = "DESBLOQUEA EL DISPARO DOBLE PERMANENTE DEL PROFESOR" },
         new DatosBotonViñeta { titulo = "BASURA", descripcion = "RECOGE UN ALUMNO DEL AULA PARA REORGANIZAR TUS DEFENSAS" },
         new DatosBotonViñeta { titulo = "BOMBA", descripcion = "EXPLOTA EN UN AREA ENTERA, USO INSTANTANEO" },

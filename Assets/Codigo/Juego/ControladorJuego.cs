@@ -31,6 +31,12 @@ public class ControladorJuego : MonoBehaviour
 
     private Vector3 posicionObjetivoCamara;
 
+    private Vector3 posicionBaseCamara;
+    private float tiempoRestanteTemblor = 0f;
+    private float duracionTemblorActual = 0f;
+    private float intensidadTemblorActual = 0f;
+    private float semillaTemblor = 0f;
+
     [Header("Pausa y Audio")]
     public GameObject botonPausa; 
     public GameObject panelPausa; 
@@ -96,7 +102,11 @@ public class ControladorJuego : MonoBehaviour
         ActualizarTextoNivel();
         
         if (camaraPrincipal == null) camaraPrincipal = Camera.main;
-        if (camaraPrincipal != null) posicionObjetivoCamara = camaraPrincipal.transform.position;
+        if (camaraPrincipal != null)
+        {
+            posicionBaseCamara = camaraPrincipal.transform.position;
+            posicionObjetivoCamara = posicionBaseCamara;
+        }
 
         Time.timeScale = 1f;
         if (panelPausa != null) panelPausa.SetActive(false);
@@ -327,7 +337,7 @@ public class ControladorJuego : MonoBehaviour
         }
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
 
-        int progresoActual = Mathf.Max(3, PlayerPrefs.GetInt("NivelActual", 3));
+        int progresoActual = Mathf.Max(4, PlayerPrefs.GetInt("NivelActual", 4));
         PlayerPrefs.SetInt("NivelActual", progresoActual);
         PlayerPrefs.Save();
 
@@ -384,6 +394,16 @@ public class ControladorJuego : MonoBehaviour
         }
     }
 
+    public void SacudirCamara(float intensidad = 0.18f, float duracion = 0.25f)
+    {
+        if (esGameOver || enTransicion) return;
+
+        intensidadTemblorActual = Mathf.Max(intensidadTemblorActual, intensidad);
+        duracionTemblorActual = Mathf.Max(duracion, 0.01f);
+        tiempoRestanteTemblor = Mathf.Max(tiempoRestanteTemblor, duracionTemblorActual);
+        semillaTemblor = Random.Range(0f, 100f);
+    }
+
     private void ManejarCamara()
     {
         if (camaraPrincipal == null || Mouse.current == null) return;
@@ -409,13 +429,35 @@ public class ControladorJuego : MonoBehaviour
             posicionObjetivoCamara.x = Mathf.Clamp(posicionObjetivoCamara.x, limiteIzquierdo, limiteDerecho);
         }
 
-        Vector3 posicionActual = camaraPrincipal.transform.position;
-        float posXAnterior = posicionActual.x;
+        float posXAnterior = posicionBaseCamara.x;
+        posicionBaseCamara.x = Mathf.Lerp(posicionBaseCamara.x, posicionObjetivoCamara.x, Time.deltaTime * suavizadoCamara);
 
-        posicionActual.x = Mathf.Lerp(posicionActual.x, posicionObjetivoCamara.x, Time.deltaTime * suavizadoCamara); 
-        camaraPrincipal.transform.position = posicionActual;
+        Vector3 offsetTemblor = Vector3.zero;
+        if (tiempoRestanteTemblor > 0f)
+        {
+            tiempoRestanteTemblor -= Time.deltaTime;
+            if (tiempoRestanteTemblor <= 0f)
+            {
+                tiempoRestanteTemblor = 0f;
+                intensidadTemblorActual = 0f;
+            }
+            else
+            {
+                float progreso = Mathf.Clamp01(tiempoRestanteTemblor / duracionTemblorActual);
+                float decaimiento = progreso * progreso; // Impacto seco al inicio y frenado suave
+                float tiempoRuido = Time.time * 42f;
 
-        float desplazamiento = Mathf.Abs(posicionActual.x - posXAnterior);
+                float offsetX = (Mathf.PerlinNoise(semillaTemblor, tiempoRuido) - 0.5f) * 2f;
+                float offsetY = (Mathf.PerlinNoise(semillaTemblor + 37.1f, tiempoRuido) - 0.5f) * 2f;
+                float golpeInicialY = -0.45f * decaimiento * progreso;
+
+                offsetTemblor = new Vector3(offsetX, offsetY + golpeInicialY, 0f) * (intensidadTemblorActual * decaimiento);
+            }
+        }
+
+        camaraPrincipal.transform.position = posicionBaseCamara + offsetTemblor;
+
+        float desplazamiento = Mathf.Abs(posicionBaseCamara.x - posXAnterior);
         if (!camaraBloqueadaPorTutorial && desplazamiento > 0.001f && GestorTutorial.instancia != null)
         {
             GestorTutorial.instancia.RegistrarMovimientoCamara(desplazamiento);
@@ -453,6 +495,10 @@ public class ControladorJuego : MonoBehaviour
     {
         juegoPausado = true;
         Time.timeScale = 0f; 
+
+        tiempoRestanteTemblor = 0f;
+        intensidadTemblorActual = 0f;
+        if (camaraPrincipal != null) camaraPrincipal.transform.position = posicionBaseCamara;
         
         if (fuenteMusica != null)
         {
@@ -597,6 +643,10 @@ public class ControladorJuego : MonoBehaviour
     private void ActivarGameOver()
     {
         esGameOver = true;
+
+        tiempoRestanteTemblor = 0f;
+        intensidadTemblorActual = 0f;
+        if (camaraPrincipal != null) camaraPrincipal.transform.position = posicionBaseCamara;
         
         if (fuenteMusica != null) fuenteMusica.Pause();
         AudioListener.pause = true; 

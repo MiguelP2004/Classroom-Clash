@@ -4923,7 +4923,6 @@ GameObject:
   - component: {fileID: 8390310246438761784}
   - component: {fileID: 4291482824124201970}
   - component: {fileID: 1561439698371988768}
-  - component: {fileID: 2434055907949599702}
   - component: {fileID: 6796815256288631338}
   m_Layer: 0
   m_Name: Nevera
@@ -5191,19 +5190,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OrdenarCapas
   offset: 1.9
   ignorarEjeY: 0
---- !u!210 &2434055907949599702
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1783917996244953036}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_SortAtRoot: 0
-  m_Sort3DAs2D: 0
 --- !u!114 &6796815256288631338
 MonoBehaviour:
   m_ObjectHideFlags: 0
