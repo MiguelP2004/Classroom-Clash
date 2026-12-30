@@ -20,6 +20,7 @@ public class generacionExamenes : MonoBehaviour
     public EdgeCollider2D rutaNivel1;
     public EdgeCollider2D rutaNivel2;
     public EdgeCollider2D rutaNivel3;
+    public EdgeCollider2D rutaNivel4;
 
     //private EdgeCollider2D rutaCamino;
 
@@ -730,6 +731,10 @@ public class generacionExamenes : MonoBehaviour
             else if (MenuPrincipal.nivelElegido == 3)
             {
                 rutaSeleccionada = rutaNivel3;
+            }
+            else if (MenuPrincipal.nivelElegido == 4)
+            {
+                rutaSeleccionada = rutaNivel4;
             }
 
             if (rutaSeleccionada != null)

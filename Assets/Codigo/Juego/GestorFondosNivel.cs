@@ -7,6 +7,7 @@ public class GestorFondosNivel : MonoBehaviour
     public GameObject fondoNivel1;
     public GameObject fondoNivel2;
     public GameObject fondoNivel3;
+    public GameObject fondoNivel4;
 
     private void Start()
     {
@@ -18,11 +19,11 @@ public class GestorFondosNivel : MonoBehaviour
         if (fondoNivel1 != null) fondoNivel1.SetActive(false);
         if (fondoNivel2 != null) fondoNivel2.SetActive(false);
         if (fondoNivel3 != null) fondoNivel3.SetActive(false);
+        if (fondoNivel4 != null) fondoNivel4.SetActive(false);
 
         switch (MenuPrincipal.nivelElegido)
         {
             case 1:
-            case 4:
                 ActivarEscenario(fondoNivel1);
                 break;
 
@@ -32,6 +33,10 @@ public class GestorFondosNivel : MonoBehaviour
 
             case 3:
                 ActivarEscenario(fondoNivel3);
+                break;
+
+            case 4:
+                ActivarEscenario(fondoNivel4);
                 break;
 
             default:
