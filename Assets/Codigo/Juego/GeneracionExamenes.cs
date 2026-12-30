@@ -117,7 +117,7 @@ public class generacionExamenes : MonoBehaviour
                     break;
 
                 case 2:
-                    reduccionEnergia = 0f;
+                    reduccionEnergia = 0.10f;
                     yield return StartCoroutine(GenerarAlternado(examenPesado, examenBasico, 6, 0.72f));
                     yield return new WaitForSeconds(2.0f);
                     yield return StartCoroutine(GenerarRachaOrganica(examenVeloz, 5, 0.42f));
@@ -128,7 +128,7 @@ public class generacionExamenes : MonoBehaviour
                     break;
 
                 case 3:
-                    reduccionEnergia = 0f;
+                    reduccionEnergia = 0.20f;
                     yield return StartCoroutine(GenerarEscoltaPura(examenPesado, 3, examenBasico, 6, 0.65f, 0.7f, 0.45f));
                     yield return new WaitForSeconds(1.9f);
 
@@ -143,7 +143,7 @@ public class generacionExamenes : MonoBehaviour
                     break;
 
                 case 4:
-                    reduccionEnergia = 0.10f;
+                    reduccionEnergia = 0.35f;
                     int variante4 = Random.Range(0, 2);
 
                     if (variante4 == 0)
@@ -166,7 +166,7 @@ public class generacionExamenes : MonoBehaviour
                     break;
 
                 case 5:
-                    reduccionEnergia = 0.20f;
+                    reduccionEnergia = 0.50f;
                     yield return StartCoroutine(GenerarEscoltaMixta(
                         examenPesado, 4,
                         new[] { examenBasico, examenVeloz, examenCientifico },
@@ -185,7 +185,7 @@ public class generacionExamenes : MonoBehaviour
                     break;
 
                 case 6:
-                    reduccionEnergia = 0.30f;
+                    reduccionEnergia = 0.60f;
 
                     yield return StartCoroutine(GenerarEscoltaMixta(
                         examenPesado, 5,
@@ -230,7 +230,7 @@ public class generacionExamenes : MonoBehaviour
                     break;
 
                 case 2:
-                    reduccionEnergia = 0f;
+                    reduccionEnergia = 0.10f;
                     yield return StartCoroutine(GenerarAlternado(examenPesado, examenBasico, 6, 0.68f));
                     yield return new WaitForSeconds(1.9f);
                     yield return StartCoroutine(GenerarRachaOrganica(examenVeloz, 6, 0.40f));
@@ -241,7 +241,7 @@ public class generacionExamenes : MonoBehaviour
                     break;
 
                 case 3:
-                    reduccionEnergia = 0f;
+                    reduccionEnergia = 0.20f;
                     yield return StartCoroutine(GenerarEscoltaPura(examenPesado, 3, examenBasico, 6, 0.60f, 0.6f, 0.44f));
                     yield return new WaitForSeconds(1.8f);
                     yield return StartCoroutine(GenerarRachaOrganica(examenCientifico, 3, 0.70f));
@@ -252,7 +252,7 @@ public class generacionExamenes : MonoBehaviour
                     break;
 
                 case 4:
-                    reduccionEnergia = 0.10f;
+                    reduccionEnergia = 0.35f;
 
                     yield return StartCoroutine(GenerarEscoltaMixta(
                         examenEscudo, 2,
@@ -272,7 +272,7 @@ public class generacionExamenes : MonoBehaviour
                     break;
 
                 case 5:
-                    reduccionEnergia = 0.20f;
+                    reduccionEnergia = 0.50f;
 
                     yield return StartCoroutine(GenerarEscoltaPura(examenEscudo, 4, examenCientifico, 5, 0.50f, 0.65f, 0.52f));
                     yield return new WaitForSeconds(1.7f);
@@ -288,7 +288,7 @@ public class generacionExamenes : MonoBehaviour
                     break;
 
                 case 6:
-                    reduccionEnergia = 0.30f;
+                    reduccionEnergia = 0.60f;
 
                     for (int bloque = 0; bloque < 4; bloque++)
                     {
@@ -321,7 +321,7 @@ public class generacionExamenes : MonoBehaviour
                     break;
 
                 case 7:
-                    reduccionEnergia = 0.30f;
+                    reduccionEnergia = 0.70f;
 
                     yield return StartCoroutine(GenerarEscoltaMixta(
                         examenEscudo, 4,
@@ -368,7 +368,7 @@ public class generacionExamenes : MonoBehaviour
 
                 case 2:
                     // Veloces y Científicos entran ya en la oleada 2
-                    reduccionEnergia = 0f;
+                    reduccionEnergia = 0.10f;
                     yield return StartCoroutine(GenerarAlternado(examenPesado, examenBasico, 6, 0.66f));
                     yield return new WaitForSeconds(1.8f);
                     yield return StartCoroutine(GenerarRachaOrganica(examenVeloz, 6, 0.38f));
@@ -382,7 +382,7 @@ public class generacionExamenes : MonoBehaviour
 
                 case 3:
                     // Escudos entran en la oleada 3 (exactamente 3 en toda la oleada)
-                    reduccionEnergia = 0f;
+                    reduccionEnergia = 0.25f;
                     yield return StartCoroutine(GenerarEscoltaMixta(
                         examenEscudo, 1,
                         new[] { examenBasico, examenPesado },
@@ -403,7 +403,7 @@ public class generacionExamenes : MonoBehaviour
 
                 case 4:
                     // Presentación del Gigante: 1 solo -> 9s de margen -> resto de oleada -> 1 Gigante al final
-                    reduccionEnergia = 0.10f;
+                    reduccionEnergia = 0.35f;
 
                     GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
                     yield return new WaitForSeconds(9f);
@@ -428,7 +428,7 @@ public class generacionExamenes : MonoBehaviour
 
                 case 5:
                     // Gigantes ya integrados con el resto de la oleada (2 Gigantes)
-                    reduccionEnergia = 0.20f;
+                    reduccionEnergia = 0.50f;
 
                     GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
                     yield return new WaitForSeconds(1.1f);
@@ -454,7 +454,7 @@ public class generacionExamenes : MonoBehaviour
 
                 case 6:
                     // 3 Gigantes bien espaciados
-                    reduccionEnergia = 0.25f;
+                    reduccionEnergia = 0.60f;
 
                     GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
                     yield return new WaitForSeconds(1.0f);
@@ -483,7 +483,7 @@ public class generacionExamenes : MonoBehaviour
 
                 case 7:
                     // 3 Gigantes con presión alta de Escudos y Veloces
-                    reduccionEnergia = 0.30f;
+                    reduccionEnergia = 0.70f;
 
                     yield return StartCoroutine(GenerarEscoltaMixta(
                         examenEscudo, 3,
@@ -513,7 +513,7 @@ public class generacionExamenes : MonoBehaviour
 
                 case 8:
                     // Oleada final: 4 Gigantes
-                    reduccionEnergia = 0.30f;
+                    reduccionEnergia = 0.75f;
 
                     GenerarUnExamen(ObtenerPrefabSeguro(examenGigante));
                     yield return new WaitForSeconds(1.0f);

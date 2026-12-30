@@ -10553,7 +10553,7 @@ Transform:
   m_GameObject: {fileID: 6339218646916172939}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0.3, z: 0}
   m_LocalScale: {x: 0.25, y: 0.25, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15329,7 +15329,7 @@ ParticleSystemRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -15465,13 +15465,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8687621076494995845}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.36325297, w: 0.9316906}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.43000507, y: -0.34000087, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6339309510434051155}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 42.6}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &3064444894993467081
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -15555,8 +15555,8 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.95
-      minScalar: 0.55
+      scalar: 0.75
+      minScalar: 0.35
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -15609,7 +15609,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 3
       scalar: 7.2
-      minScalar: 3.5
+      minScalar: 5
       maxCurve:
         serializedVersion: 2
         m_Curve:

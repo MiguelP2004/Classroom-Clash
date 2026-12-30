@@ -706,7 +706,7 @@ public class CodigoAlumno : MonoBehaviour
             float pulsoRetroceso = (1f - Mathf.Cos(tiempoTranscurrido * velocidadRetrocesoExtintor)) * 0.5f;
 
             transform.rotation = Quaternion.Euler(0f, 0f, anguloBaseApuntado);
-            transform.position = posicionOriginal - (dirBase * (pulsoRetroceso * fuerzaRetroceso));
+            transform.position = posicionOriginal - (dirBase * (pulsoRetroceso * 0.06f));
 
             if (fuenteAudioExtintor != null)
             {
