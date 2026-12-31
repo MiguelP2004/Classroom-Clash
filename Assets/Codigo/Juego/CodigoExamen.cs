@@ -60,10 +60,9 @@ public class codigoExamen : MonoBehaviour
     public AudioClip sonidoInicioGolpeGigante;
     public AudioClip sonidoImpactoGolpeGigante;
     public GameObject prefabParticulasGolpeGigante;
-    private string nombreAnimacionGolpe = "GolpeGigante";
     private float momentoImpactoGolpe = 0.656f;
     private float rangoDeteccionGigante = 0.75f;
-    private float radioImpactoGigante = 1f;
+    private float radioImpactoGigante = 1.25f;
     private float duracionAturdimientoGigante = 4f;
     private float cooldownGolpeGigante = 0f;
 
@@ -237,6 +236,19 @@ public class codigoExamen : MonoBehaviour
         else if (dirX > 0.15f && mirandoAtras)
         {
             mirandoAtras = false;
+            AplicarOrientacion();
+        }
+    }
+
+    private void OrientarHaciaObjetivo(Vector3 posicionObjetivo)
+    {
+        float diferenciaX = posicionObjetivo.x - transform.position.x;
+        if (Mathf.Abs(diferenciaX) <= 0.01f) return;
+
+        bool objetivoALaIzquierda = diferenciaX < 0f;
+        if (mirandoAtras != objetivoALaIzquierda)
+        {
+            mirandoAtras = objetivoALaIzquierda;
             AplicarOrientacion();
         }
     }
@@ -532,14 +544,20 @@ public class codigoExamen : MonoBehaviour
     {
         while (!estaMuriendo)
         {
+            CodigoAlumno alumnoDetectado = null;
+
             // Espera a estar activo y detectar algún alumno colocado dentro de su rango
-            while (EstaInmovilizado() || esInvisible || !HayAlumnoEnRangoGigante())
+            while (EstaInmovilizado() || esInvisible || (alumnoDetectado = ObtenerAlumnoEnRangoGigante()) == null)
             {
                 if (estaMuriendo) yield break;
                 yield return null;
             }
 
             if (estaMuriendo) yield break;
+
+            // Guarda la orientación del recorrido y se gira hacia el alumno detectado para el golpe
+            bool mirandoAtrasAntesDelGolpe = mirandoAtras;
+            OrientarHaciaObjetivo(alumnoDetectado.transform.position);
 
             // Se para, corta balanceo y arranca desde rotación 0
             EstablecerAnimacionEspecial(true);
@@ -552,7 +570,7 @@ public class codigoExamen : MonoBehaviour
             {
                 miAnimator.enabled = true;
                 miAnimator.speed = 1f;
-                miAnimator.Play(nombreAnimacionGolpe, 0, 0f);
+                miAnimator.Play("GolpeGigante", 0, 0f);
                 miAnimator.Update(0f);
                 rotacionZAnimacion = transform.localEulerAngles.z;
 
@@ -561,7 +579,7 @@ public class codigoExamen : MonoBehaviour
                     transform.localRotation = Quaternion.Euler(0f, 0f, -rotacionZAnimacion);
                 }
 
-                duracionAnim = ObtenerDuracionAnimacion(nombreAnimacionGolpe);
+                duracionAnim = ObtenerDuracionAnimacion("GolpeGigante");
                 miAnimator.speed = 0f;
 
                 float progreso = 0f;
@@ -576,7 +594,7 @@ public class codigoExamen : MonoBehaviour
                     float factorVel = congelado ? 0.6f : 1f;
                     progreso += (Time.deltaTime * factorVel) / duracionAnim;
 
-                    miAnimator.Play(nombreAnimacionGolpe, 0, Mathf.Clamp01(progreso));
+                    miAnimator.Play("GolpeGigante", 0, Mathf.Clamp01(progreso));
                     miAnimator.Update(0f);
                     rotacionZAnimacion = transform.localEulerAngles.z;
 
@@ -588,7 +606,7 @@ public class codigoExamen : MonoBehaviour
                     if (!impactoAplicado && progreso >= momentoImpactoGolpe)
                     {
                         impactoAplicado = true;
-                        EjecutarGolpeGigante();
+                        EjecutarGolpeGigante(alumnoDetectado);
                     }
                 }
 
@@ -611,7 +629,7 @@ public class codigoExamen : MonoBehaviour
                     if (!impactoAplicado && progreso >= momentoImpactoGolpe)
                     {
                         impactoAplicado = true;
-                        EjecutarGolpeGigante();
+                        EjecutarGolpeGigante(alumnoDetectado);
                     }
                 }
             }
@@ -620,7 +638,14 @@ public class codigoExamen : MonoBehaviour
 
             if (!impactoAplicado)
             {
-                EjecutarGolpeGigante();
+                EjecutarGolpeGigante(alumnoDetectado);
+            }
+
+            // Recupera la orientación que llevaba por el recorrido antes de volver a caminar
+            if (mirandoAtras != mirandoAtrasAntesDelGolpe)
+            {
+                mirandoAtras = mirandoAtrasAntesDelGolpe;
+                AplicarOrientacion();
             }
 
             // Vuelve al balanceo normal desde 0 grados
@@ -640,9 +665,11 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    private bool HayAlumnoEnRangoGigante()
+    private CodigoAlumno ObtenerAlumnoEnRangoGigante()
     {
         Collider2D[] detectados = Physics2D.OverlapCircleAll(transform.position, rangoDeteccionGigante);
+        CodigoAlumno masCercano = null;
+        float menorDistSqr = float.MaxValue;
 
         foreach (Collider2D col in detectados)
         {
@@ -651,14 +678,19 @@ public class codigoExamen : MonoBehaviour
 
             if (alumno != null && alumno.estaColocado)
             {
-                return true;
+                float distSqr = ((Vector2)(alumno.transform.position - transform.position)).sqrMagnitude;
+                if (distSqr < menorDistSqr)
+                {
+                    menorDistSqr = distSqr;
+                    masCercano = alumno;
+                }
             }
         }
 
-        return false;
+        return masCercano;
     }
 
-    private void EjecutarGolpeGigante()
+    private void EjecutarGolpeGigante(CodigoAlumno alumnoPrincipal = null)
     {
         ReproducirSonido(sonidoImpactoGolpeGigante, "Sonido_ImpactoGolpeGigante");
 
@@ -678,6 +710,12 @@ public class codigoExamen : MonoBehaviour
 
         Collider2D[] detectados = Physics2D.OverlapCircleAll(transform.position, radioImpactoGigante);
         HashSet<CodigoAlumno> alumnosGolpeados = new HashSet<CodigoAlumno>();
+
+        if (alumnoPrincipal != null && alumnoPrincipal.estaColocado)
+        {
+            alumnosGolpeados.Add(alumnoPrincipal);
+            alumnoPrincipal.AplicarAturdimiento(duracionAturdimientoGigante);
+        }
 
         foreach (Collider2D col in detectados)
         {
