@@ -10,6 +10,7 @@ public class generacionExamenes : MonoBehaviour
     public GameObject examenCientifico;
     public GameObject examenEscudo;
     public GameObject examenGigante;
+    public GameObject examenJefeFinal;
     [HideInInspector] public bool generacionActiva = false;
     [HideInInspector] public float reduccionEnergia = 0f;
 
@@ -21,6 +22,7 @@ public class generacionExamenes : MonoBehaviour
     public EdgeCollider2D rutaNivel2;
     public EdgeCollider2D rutaNivel3;
     public EdgeCollider2D rutaNivel4;
+    public EdgeCollider2D rutaNivel5;
 
     //private EdgeCollider2D rutaCamino;
 
@@ -93,9 +95,13 @@ public class generacionExamenes : MonoBehaviour
         {
             yield return StartCoroutine(GenerarOleadasNivel3());
         }
-        else
+        else if (MenuPrincipal.nivelElegido == 4)
         {
             yield return StartCoroutine(GenerarOleadasNivel4());
+        }
+        else
+        {
+            yield return StartCoroutine(GenerarOleadasNivel5());
         }
     }
 
@@ -550,6 +556,39 @@ public class generacionExamenes : MonoBehaviour
         yield return StartCoroutine(FinalizarNivelConVictoria());
     }
 
+    private IEnumerator GenerarOleadasNivel5()
+    {
+        const int totalOleadas = 1;
+
+        yield return StartCoroutine(PrepararInicioOleada(1, totalOleadas));
+
+        reduccionEnergia = 0f;
+
+        // 1. Oleada de 1 exámenes básicos
+        yield return StartCoroutine(GenerarRachaOrganica(examenBasico, 1, 0.85f));
+
+        // 2. Espera a que mueran los 3 básicos
+        yield return StartCoroutine(EsperarFinOleada());
+
+        // 3. Aparece el Jefe Final
+        if (examenJefeFinal != null)
+        {
+            if (textoOleada != null)
+            {
+                textoOleada.text = "JEFE FINAL";
+            }
+
+            GenerarUnExamen(examenJefeFinal);
+            yield return StartCoroutine(EsperarFinOleada());
+        }
+        else
+        {
+            Debug.LogWarning("No se ha asignado el prefab 'examenJefeFinal' en GeneracionExamenes.");
+        }
+
+        yield return StartCoroutine(FinalizarNivelConVictoria());
+    }
+
     private IEnumerator PrepararInicioOleada(int oleada, int totalOleadas)
     {
         if (textoOleada != null)
@@ -735,6 +774,10 @@ public class generacionExamenes : MonoBehaviour
             else if (MenuPrincipal.nivelElegido == 4)
             {
                 rutaSeleccionada = rutaNivel4;
+            }
+            else if (MenuPrincipal.nivelElegido >= 5)
+            {
+                rutaSeleccionada = (rutaNivel5 != null) ? rutaNivel5 : rutaNivel1;
             }
 
             if (rutaSeleccionada != null)

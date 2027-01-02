@@ -23,6 +23,7 @@ public class GestorColocacion : MonoBehaviour
     public Collider2D caminoNivel2;
     public Collider2D caminoNivel3;
     public Collider2D caminoNivel4;
+    public Collider2D caminoNivel5;
 
     private Collider2D colliderCaminoActual;
 
@@ -57,8 +58,13 @@ public class GestorColocacion : MonoBehaviour
         {
             colliderCaminoActual = caminoNivel3;
         }
-        else {
+        else if (MenuPrincipal.nivelElegido == 4)
+        {
             colliderCaminoActual = caminoNivel4;
+        }
+        else
+        {
+            colliderCaminoActual = caminoNivel5;
         }
 
         if (colliderCaminoActual == null)

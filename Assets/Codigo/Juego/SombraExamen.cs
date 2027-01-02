@@ -14,6 +14,7 @@ public class SombraExamen : MonoBehaviour
     private float alphaBase;
     private float offsetYActual;
     private bool usandoSombraGigante = false;
+    private Vector3 escalaBaseSombraGigante = Vector3.one;
 
     void Awake()
     {
@@ -22,6 +23,7 @@ public class SombraExamen : MonoBehaviour
 
         if (sombraGigante != null)
         {
+            escalaBaseSombraGigante = sombraGigante.transform.localScale;
             sombraGigante.SetActive(false);
         }
     }
@@ -40,7 +42,7 @@ public class SombraExamen : MonoBehaviour
         }
     }
 
-    public void Inicializar(Transform nuevoObjetivo, SpriteRenderer nuevoSprite, bool esGigante = false)
+    public void Inicializar(Transform nuevoObjetivo, SpriteRenderer nuevoSprite, bool esGigante = false, float offsetPersonalizado = float.NaN, float escalaExtra = 1f)
     {
         objetivo = nuevoObjetivo;
         spriteObjetivo = nuevoSprite;
@@ -52,14 +54,15 @@ public class SombraExamen : MonoBehaviour
 
         if (usandoSombraGigante)
         {
-            offsetYActual = offsetYGigante;
+            offsetYActual = float.IsNaN(offsetPersonalizado) ? offsetYGigante : offsetPersonalizado;
             if (spriteRaiz != null) spriteRaiz.enabled = false;
             sombraGigante.SetActive(true);
+            sombraGigante.transform.localScale = escalaBaseSombraGigante * escalaExtra;
             miSprite = sombraGigante.GetComponent<SpriteRenderer>();
         }
         else
         {
-            offsetYActual = offsetY;
+            offsetYActual = float.IsNaN(offsetPersonalizado) ? offsetY : offsetPersonalizado;
             if (spriteRaiz != null) spriteRaiz.enabled = true;
             if (sombraGigante != null) sombraGigante.SetActive(false);
             miSprite = spriteRaiz;

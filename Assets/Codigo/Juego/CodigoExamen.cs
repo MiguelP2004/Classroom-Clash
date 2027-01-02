@@ -7,10 +7,10 @@ public class codigoExamen : MonoBehaviour
 {
     [Header("Estadísticas")]
     public float vida = 4f; 
-    private float vidaMaxima;
+    protected float vidaMaxima;
     public float velocidad = 1.2f; 
-    private float velocidadOriginal;
-    private bool estaMuriendo = false;
+    protected float velocidadOriginal;
+    protected bool estaMuriendo = false;
     public float energiaRecibida = 3f;
     public int restarVidas = 1;
 
@@ -23,27 +23,29 @@ public class codigoExamen : MonoBehaviour
     [Header("Balanceo")]
     public float inclinacionMaxima = 7f;
     public float velocidadBalanceo = 3f;
-    private float tiempoBalanceo = 0f;
+    protected float tiempoBalanceo = 0f;
     
-    private float duracionGolpe = 0.15f;
-    private float tiempoDesvanecer = 0.5f;
+    protected float duracionGolpe = 0.15f;
+    protected float tiempoDesvanecer = 0.5f;
 
     [Header("Efecto Hielo")]
     public ParticleSystem particulasHielo;
     public AudioClip sonidoCongelacion;
-    private bool congelado = false;
-    private float tiempoRestanteCongelacion = 0f;
-    private Color colorCongelado = new Color(0f, 171f / 255f, 1f, 1f);
+    protected bool congelado = false;
+    protected float tiempoRestanteCongelacion = 0f;
+    protected Color colorCongelado = new Color(0f, 171f / 255f, 1f, 1f);
     private static int ultimoFrameSonidoCongelacion = -1;
+    protected virtual float IntensidadColorCongelado => 0.65f;
+    protected virtual float FactorVelocidadCongelado => 0.5f;
 
     [Header("Congelación Total (Nevera)")]
     public GameObject bloqueHielo;
     public GameObject prefabParticulasRomperHielo;
-    private float tiempoRestanteCongelacionTotal = 0f;
-    private Vector3 offsetBloqueHielo;
-    private float escalaOriginalBloqueX = 1f;
+    protected float tiempoRestanteCongelacionTotal = 0f;
+    protected Vector3 offsetBloqueHielo;
+    protected float escalaOriginalBloqueX = 1f;
 
-    private float tiempoRestanteAturdimiento = 0f;
+    protected float tiempoRestanteAturdimiento = 0f;
 
     [Header("Científico")]
     public bool esCientifico = false;
@@ -74,33 +76,33 @@ public class codigoExamen : MonoBehaviour
     [HideInInspector]
     public float distanciaRecorrida = 0f; 
 
-    private EdgeCollider2D ruta;
-    private int indicePuntoActual = 0;
-    private Vector3 desvioCamino;
-    private float escalaOriginalX;
-    private float escalaOriginalBarraX = 1f;
-    private bool mirandoAtras = false;
-    private float rotacionZAnimacion = 0f;
+    protected EdgeCollider2D ruta;
+    protected int indicePuntoActual = 0;
+    protected Vector3 desvioCamino;
+    protected float escalaOriginalX;
+    protected float escalaOriginalBarraX = 1f;
+    protected bool mirandoAtras = false;
+    protected float rotacionZAnimacion = 0f;
 
-    private SpriteRenderer[] todosLosSprites;
-    private Collider2D[] todosLosColliders;
-    private Color[] coloresBase;
-    private Coroutine rutinaGolpe;
+    protected SpriteRenderer[] todosLosSprites;
+    protected Collider2D[] todosLosColliders;
+    protected Color[] coloresBase;
+    protected Coroutine rutinaGolpe;
     private Coroutine rutinaCientifico;
     private Coroutine rutinaGigante;
-    private Animator miAnimator;
-    private SombraExamen scriptSombra;
-    private bool haciendoAnimacion = false;
-    private string tagOriginal = "Examen";
+    protected Animator miAnimator;
+    protected SombraExamen scriptSombra;
+    protected bool haciendoAnimacion = false;
+    protected string tagOriginal = "Examen";
 
-    private generacionExamenes generador;
+    protected generacionExamenes generador;
 
-    private bool EstaInmovilizado()
+    protected virtual bool EstaInmovilizado()
     {
         return tiempoRestanteCongelacionTotal > 0f || tiempoRestanteAturdimiento > 0f;
     }
 
-    void Awake()
+    protected virtual void Awake()
     {
         vidaMaxima = vida;
         velocidadOriginal = velocidad;
@@ -161,18 +163,9 @@ public class codigoExamen : MonoBehaviour
         if (particulasHielo != null) particulasHielo.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
     }
 
-    void Start()
+    protected virtual void Start()
     {
-        if (prefabSombra != null && todosLosSprites.Length > 0)
-        {
-            GameObject miSombra = Instantiate(prefabSombra, transform.position, Quaternion.identity);
-            scriptSombra = miSombra.GetComponent<SombraExamen>();
-            
-            if (scriptSombra != null)
-            {
-                scriptSombra.Inicializar(this.transform, todosLosSprites[0], esGigante);
-            }
-        }
+        CrearSombra();
 
         if (esCientifico)
         {
@@ -186,7 +179,21 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    void OnDestroy()
+    protected virtual void CrearSombra()
+    {
+        if (prefabSombra != null && todosLosSprites.Length > 0)
+        {
+            GameObject miSombra = Instantiate(prefabSombra, transform.position, Quaternion.identity);
+            scriptSombra = miSombra.GetComponent<SombraExamen>();
+            
+            if (scriptSombra != null)
+            {
+                scriptSombra.Inicializar(this.transform, todosLosSprites[0], esGigante);
+            }
+        }
+    }
+
+    protected virtual void OnDestroy()
     {
         if (scriptSombra != null)
         {
@@ -222,7 +229,7 @@ public class codigoExamen : MonoBehaviour
         velocidadOriginal = nuevaVelocidad;
     }
 
-    private void ActualizarOrientacion(Vector3 desplazamiento)
+    protected void ActualizarOrientacion(Vector3 desplazamiento)
     {
         float dist = desplazamiento.magnitude;
         if (dist <= 0.0001f) return;
@@ -240,7 +247,7 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    private void OrientarHaciaObjetivo(Vector3 posicionObjetivo)
+    protected void OrientarHaciaObjetivo(Vector3 posicionObjetivo)
     {
         float diferenciaX = posicionObjetivo.x - transform.position.x;
         if (Mathf.Abs(diferenciaX) <= 0.01f) return;
@@ -253,7 +260,7 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    private void AplicarOrientacion()
+    protected virtual void AplicarOrientacion()
     {
         Vector3 escala = transform.localScale;
         escala.x = mirandoAtras ? -escalaOriginalX : escalaOriginalX;
@@ -274,7 +281,7 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    private void ActualizarTransformBloqueHielo()
+    protected void ActualizarTransformBloqueHielo()
     {
         if (bloqueHielo == null || !bloqueHielo.activeSelf) return;
 
@@ -283,7 +290,7 @@ public class codigoExamen : MonoBehaviour
         bloqueHielo.transform.position = transform.position + offsetBloqueHielo;
     }
 
-    private void EstablecerAnimacionEspecial(bool activa)
+    protected void EstablecerAnimacionEspecial(bool activa)
     {
         haciendoAnimacion = activa;
         tiempoBalanceo = 0f;
@@ -291,7 +298,7 @@ public class codigoExamen : MonoBehaviour
         transform.rotation = Quaternion.identity;
     }
 
-    private float ObtenerDuracionAnimacion(string nombreEstado)
+    protected float ObtenerDuracionAnimacion(string nombreEstado)
     {
         if (miAnimator == null) return 0f;
 
@@ -315,7 +322,7 @@ public class codigoExamen : MonoBehaviour
         return 0.5f;
     }
 
-    void Update()
+    protected virtual void Update()
     {
         if (estaMuriendo) return;
 
@@ -402,7 +409,7 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    void LateUpdate()
+    protected virtual void LateUpdate()
     {
         if (estaMuriendo || esInvisible) return;
 
@@ -756,7 +763,7 @@ public class codigoExamen : MonoBehaviour
         Destroy(efecto, tiempoDestruccion);
     }
 
-    private void EstablecerVisibilidad(bool visible)
+    protected virtual void EstablecerVisibilidad(bool visible)
     {
         esInvisible = !visible;
         gameObject.tag = visible ? tagOriginal : "Untagged";
@@ -808,7 +815,7 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    private void AvanzarPorRuta(float distanciaRestante)
+    protected void AvanzarPorRuta(float distanciaRestante)
     {
         const float limiteSeguroX = 8.8f;
 
@@ -908,7 +915,7 @@ public class codigoExamen : MonoBehaviour
         ReproducirSonido(sonidoTeleport, "Sonido_Teleport");
     }
 
-    private void ReproducirSonido(AudioClip clip, string nombreObjeto)
+    protected void ReproducirSonido(AudioClip clip, string nombreObjeto)
     {
         if (MenuPrincipal.instancia == null && clip != null)
         {
@@ -922,7 +929,7 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    public void AplicarAturdimiento(float duracion)
+    public virtual void AplicarAturdimiento(float duracion)
     {
         if (estaMuriendo || esInvisible) return;
 
@@ -932,7 +939,7 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    public void AplicarCongelacionTotal(float duracion)
+    public virtual void AplicarCongelacionTotal(float duracion)
     {
         if (estaMuriendo || esInvisible) return;
 
@@ -963,7 +970,7 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    public void AplicarCongelacion(bool ignorarEscudo = false)
+    public virtual void AplicarCongelacion(bool ignorarEscudo = false)
     {
         // El enemigo Escudo es inmune al hielo normal, pero la Nevera sí puede ralentizarlo/congelarlo
         if (estaMuriendo || esInvisible || (esEscudo && !ignorarEscudo)) return;
@@ -973,7 +980,7 @@ public class codigoExamen : MonoBehaviour
         if (!congelado)
         {
             congelado = true;
-            velocidad = velocidadOriginal * 0.5f; 
+            velocidad = velocidadOriginal * FactorVelocidadCongelado;
 
             if (particulasHielo != null) particulasHielo.Play(true);
 
@@ -995,7 +1002,7 @@ public class codigoExamen : MonoBehaviour
                 {
                     if (todosLosSprites[i] != null)
                     {
-                        todosLosSprites[i].color = Color.Lerp(coloresBase[i], colorCongelado, 0.65f);
+                        todosLosSprites[i].color = Color.Lerp(coloresBase[i], colorCongelado, IntensidadColorCongelado);
                     }
                 }
             }
@@ -1021,7 +1028,9 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    public void RecibirImpacto(float danoRecibido, bool esExplosion = false)
+    protected virtual void AlMorir(bool esExplosion) { }
+
+    public virtual void RecibirImpacto(float danoRecibido, bool esExplosion = false)
     {
         if (estaMuriendo || esInvisible) return;
 
@@ -1056,6 +1065,8 @@ public class codigoExamen : MonoBehaviour
             if (rutinaCientifico != null) StopCoroutine(rutinaCientifico);
             if (rutinaGigante != null) StopCoroutine(rutinaGigante);
             if (miAnimator != null) miAnimator.enabled = false;
+
+            AlMorir(esExplosion);
 
             CodigoTrofeo.posicionUltimaBaja = transform.position;
 
@@ -1107,7 +1118,7 @@ public class codigoExamen : MonoBehaviour
         }
     }
 
-    void ActualizarBarraVida()
+    protected void ActualizarBarraVida()
     {
         if (canvasBarraVida != null && !canvasBarraVida.activeSelf && vida > 0 && !esInvisible) 
         {
@@ -1136,7 +1147,7 @@ public class codigoExamen : MonoBehaviour
             {
                 if (todosLosSprites[i] != null)
                 {
-                    Color colorDestino = congelado ? Color.Lerp(coloresBase[i], colorCongelado, 0.7f) : coloresBase[i];
+                    Color colorDestino = congelado ? Color.Lerp(coloresBase[i], colorCongelado, IntensidadColorCongelado) : coloresBase[i];
                     todosLosSprites[i].color = Color.Lerp(colorDanio, colorDestino, t);
                 }
             }
@@ -1147,7 +1158,7 @@ public class codigoExamen : MonoBehaviour
         {
             if (todosLosSprites[i] != null)
             {
-                Color colorDestino = congelado ? Color.Lerp(coloresBase[i], colorCongelado, 0.7f) : coloresBase[i];
+                Color colorDestino = congelado ? Color.Lerp(coloresBase[i], colorCongelado, IntensidadColorCongelado) : coloresBase[i];
                 todosLosSprites[i].color = colorDestino;
             }
         }
@@ -1168,7 +1179,7 @@ public class codigoExamen : MonoBehaviour
             {
                 if (todosLosSprites[i] != null)
                 {
-                    Color colorDestino = congelado ? Color.Lerp(coloresBase[i], colorCongelado, 0.7f) : coloresBase[i];
+                    Color colorDestino = congelado ? Color.Lerp(coloresBase[i], colorCongelado, IntensidadColorCongelado) : coloresBase[i];
                     float alphaActual = Mathf.Lerp(colorDestino.a, 0f, t);
                     todosLosSprites[i].color = new Color(colorDestino.r, colorDestino.g, colorDestino.b, alphaActual);
                 }

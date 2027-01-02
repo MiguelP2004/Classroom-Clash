@@ -94,7 +94,7 @@ public class ControladorJuego : MonoBehaviour
         energia = (MenuPrincipal.nivelElegido <= 1) ? 100f : 60f;
         vidas = 12;
         bajas = 0;
-        // energia = 10000f; // Para pruebas solo
+        energia = 10000f; // Para pruebas solo
 
         ActualizarTextoEnergia();
         ActualizarTextoVidas();

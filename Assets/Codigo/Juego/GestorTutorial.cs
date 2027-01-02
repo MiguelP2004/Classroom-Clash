@@ -102,7 +102,7 @@ public class GestorTutorial : MonoBehaviour
             textoTutorial.text = "<color=#F3FF00><size=60>PREPARATE</size></color>\nLOS ENEMIGOS VENDRAN EN <color=#FF5151><size=60>10</size></color>";
             yield return StartCoroutine(MostrarTexto(textoTutorial.text, Color.white));
 
-            for (int seg = 10; seg >= 1; seg--)
+            for (int seg = 1; seg >= 1; seg--)
             {
                 textoTutorial.text = "<color=#F3FF00><size=60>PREPARATE</size></color>\nLOS ENEMIGOS VENDRAN EN <color=#FF5151><size=60>" + seg + "</size></color>";
                 textoTutorial.transform.localScale = new Vector3(1.12f, 1.12f, 1f);

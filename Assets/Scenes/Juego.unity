@@ -1742,6 +1742,7 @@ MonoBehaviour:
   examenCientifico: {fileID: 5661411276649858762, guid: 1c4937e842412a842a00bd63262979bd, type: 3}
   examenEscudo: {fileID: 5661411276649858762, guid: 1c405aa293fbdad45abb5feaa8b8844f, type: 3}
   examenGigante: {fileID: 5661411276649858762, guid: 68500856f201c8d4d89ace904f92b250, type: 3}
+  examenJefeFinal: {fileID: 6512725111032814256, guid: 571dba48daff2e34499a1e90c40116af, type: 3}
   generacionActiva: 0
   reduccionEnergia: 0
   posX_Aparicion: -14.6
@@ -1750,6 +1751,7 @@ MonoBehaviour:
   rutaNivel2: {fileID: 664047142}
   rutaNivel3: {fileID: 1419858634}
   rutaNivel4: {fileID: 2024503}
+  rutaNivel5: {fileID: 118624235}
   panelOleadas: {fileID: 746618804}
   textoOleada: {fileID: 1668970663}
   gestorTutorial: {fileID: 1357628378}
@@ -3929,6 +3931,7 @@ MonoBehaviour:
   fondoNivel2: {fileID: 1117993202}
   fondoNivel3: {fileID: 1011905483}
   fondoNivel4: {fileID: 541133859}
+  fondoNivel5: {fileID: 1806792289}
 --- !u!4 &545791534
 Transform:
   m_ObjectHideFlags: 0
@@ -6647,6 +6650,7 @@ MonoBehaviour:
   caminoNivel2: {fileID: 664047142}
   caminoNivel3: {fileID: 1419858634}
   caminoNivel4: {fileID: 2024503}
+  caminoNivel5: {fileID: 118624235}
   radioOcupacionAlumno: 0.35
   colocar: {fileID: 8300000, guid: f3ef5c6968a692f45ac51e5ab72f44ed, type: 3}
   seleccionar: {fileID: 8300000, guid: f08fc662c6f19f94e8516640f230190d, type: 3}

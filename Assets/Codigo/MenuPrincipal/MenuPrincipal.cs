@@ -7,7 +7,7 @@ using System.Collections;
 public class MenuPrincipal : MonoBehaviour
 {
     public static MenuPrincipal instancia;
-    public static int nivelElegido = 4; // Guarda el nivel seleccionado para la escena Juego
+    public static int nivelElegido = 5; // Guarda el nivel seleccionado para la escena Juego
 
     [Header("Cámara")]
     public Camera camaraPrincipal;
@@ -41,9 +41,9 @@ public class MenuPrincipal : MonoBehaviour
     {
         if (instancia == null) instancia = this;
 
-        if (PlayerPrefs.GetInt("NivelActual", 4) < 4)
+        if (PlayerPrefs.GetInt("NivelActual", 5) < 5)
         {
-            PlayerPrefs.SetInt("NivelActual", 4);
+            PlayerPrefs.SetInt("NivelActual", 5);
             PlayerPrefs.Save();
         }
 
